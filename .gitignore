@@ -16,5 +16,7 @@
 *.Administrator
 *.hp
 *.uvoptx
+README.md
+keilkill.bat
+/MDK-ARM/OutPut/
 
-MDK-ARM/OutPut/
