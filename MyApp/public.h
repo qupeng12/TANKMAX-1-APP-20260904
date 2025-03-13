@@ -59,7 +59,9 @@
 #include "myapp.h"
 /* Public define-------------------------------------------------------------*/
 //定义下位机软件固件版本号
-static const char TMVER[28]="TANK-MAX-V2.3.6-20250312"; //升温速率由每一分钟检测频率修改为每两分钟
+
+static const char TMVER[28]="TANK-MAX-V2.3.6-20250316"; //升温速率由每一分钟检测频率修改为每两分钟
+
 static const char TMSN[18]="PS1217B292xxxx";      //26沈阳化工研究院PS1217B29270002苏州海关xxx28苏州质检院 PS1217B29300001武汉海关
 #define pubHUART_DEBUG      (USART1)              //串口输出printf (ch340)
 //以下定义AT24-EEPROM各功能参数的地址
