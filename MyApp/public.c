@@ -80,8 +80,9 @@ TMPry_t TMPry=
     FALSE,          //ubool_t ubCrossChkOffTreat;               //关闭位置互锁指令是否已经被处理，0-不需要处理，1-需要处理
     FALSE,          //ubool_t ubLogFun;                         //打印日志功能是否启用，0-不启用，1-启用
     FALSE,          //ubool_t ubLogFunTreat;                    //打印日志功能设置需要处理
-    FALSE,          //ubool_t ubAliveFlag;                      //上位机生命周期标志
-    pubALIVENUM,    //uint8_t ucAliveCnt;                       //上位机生命周期计数器,使用宏定义赋初始值
+    TRUE,           //ubool_t ubAliveFlag;                      //上位机状态标志
+    TRUE,           //ubool_t ubAliveHeat;                      //上位机状态加热标志
+    pubALIVENUM,    //uint8_t ucAliveCnt;                       //上位机状态计数器,使用宏定义赋初始值
     Update,         //void(*Update)(void);                      //刷新所有气缸位置传感器状态
     EnergyPlatChk,  //ubool_t(*EnergyPlatChk)(void);            //Energy plateform check 能源平台检测
     OriginPosChk,   //ubool_t(*OriginPosChk)(void);             //Original position check 初始位置检测

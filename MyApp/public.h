@@ -124,8 +124,8 @@ static const char TMSN[18]="PS1217B292xxxx";      //26沈阳化工研究院PS1217B29270
 
 //用于测试代码时间
 #define pubNS_PER_SYS_TICK                  (13.8889f)                              //1000/72MHZ~=13.889us
-//上位机生命周期缓冲池宏定义
-#define pubALIVENUM                         ((uint8_t)5)                            //Alive Num 上位机生命周期限定数值（缓冲池）
+//上位机状态缓冲池宏定义
+#define pubALIVENUM                         ((uint8_t)10)                            //Alive Num 上位机状态缓冲池数值
 //封装printf函数
 #define Log_printf(sw, format,...)\
         do{\
@@ -200,8 +200,9 @@ typedef struct
     ubool_t ubCrossChkOffTreat;         //关闭位置互锁指令是否已经被处理，0-不需要处理，1-需要处理
     ubool_t ubLogFun;                   //打印日志功能是否启用，0-不启用，1-启用
     ubool_t ubLogFunTreat;              //打印日志功能设置需要处理
-    ubool_t ubAliveFlag;                //上位机生命周期标志
-    uint8_t ucAliveCnt;                 //上位机生命周期计数器
+    ubool_t ubAliveFlag;                //上位机状态标志
+    ubool_t ubAliveHeat;                //上位机状态加热标志
+    uint8_t ucAliveCnt;                 //上位机状态计数器
     void(*Update)(void);                //刷新所有气缸位置传感器状态
     ubool_t(*EnergyPlatChk)(void);      //Energy plateform check 能源平台检测
     ubool_t(*OriginPosChk)(void);       //Original position check 初始位置检测

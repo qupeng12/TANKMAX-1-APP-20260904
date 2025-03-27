@@ -138,6 +138,12 @@ static void HMI_SendArr(uint8_t ucCmd,uint8_t ucLen,uint16_t usData)
         
         break;
         
+        //上位机状态指令无需反馈
+//        case hmiLIFEBIT1:                                            //上位机状态 0x03
+//             ucTmpStr[6]=(uint8_t)(usData>>8); 
+//        
+//        break;
+        
         case hmiSHUTDOWNBIT1:        //上0x03位机要关机
              ucTmpStr[6]=(uint8_t)(usData>>8);        //机器状态00为正常
         break;
@@ -1049,20 +1055,24 @@ static void HMI_Handler(void)
                     STMFLASH.ubBLOFFTreat=TRUE;
             break;
             
+            case hmiLIFEBIT1:                                       //上位机状态指令 0x03
+                    TMPry.ubAliveFlag=TRUE;                         //上位机状态标志
+                    TMPry.ubAliveHeat=TRUE;                         //上位机状态加热标志
+            break;
             
-            case hmiSHUTDOWNBIT1:        //0x03 上位机要关机 
+            case hmiSHUTDOWNBIT1:        //0x0A 上位机要关机 
                //这里写to do.... 
             break;
 
-            case hmiSETSERIALBIT1:       //0x04 设置序列号18个字节
+            case hmiSETSERIALBIT1:       //0x0B 设置序列号18个字节
                 ;
             break;
 
-            case hmiSETPWDBIT1:      //0x05 设置云密码
+            case hmiSETPWDBIT1:      //0x0C 设置云密码
                 ;
             break;
 
-            case hmiREADPWDBIT1:     //0x06 读取云密码
+            case hmiREADPWDBIT1:     //0x0D 读取云密码
                 ;
             break;
 
