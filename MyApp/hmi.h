@@ -64,7 +64,7 @@
 
 #define hmiBLONBIT1          ((uint8_t)0x01)       //打开BL模式
 #define hmiBLOFFBIT1         ((uint8_t)0x02)       //关闭BL模式
-#define hmiLIFEBIT1          ((uint8_t)0x03)       //关闭BL模式
+#define hmiLIFEBIT1          ((uint8_t)0x03)       //上位机状态指令
 
 #define hmiSHUTDOWNBIT1      ((uint8_t)0x0A)       //CMD上位机要关机0A
 #define hmiSETSERIALBIT1     ((uint8_t)0x0B)       //CMD设置序列号0B

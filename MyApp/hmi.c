@@ -1056,7 +1056,7 @@ static void HMI_Handler(void)
             break;
             
             case hmiLIFEBIT1:                                       //上位机状态指令 0x03
-                    TMPry.ubAliveFlag=TRUE;                         //上位机状态标志
+                    TMPry.ucAliveCnt=pubALIVENUM;                   //上位机状态计数器赋初值
                     TMPry.ubAliveHeat=TRUE;                         //上位机状态加热标志
             break;
             

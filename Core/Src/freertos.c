@@ -445,15 +445,6 @@ void TPM_TASK(void const * argument)
            
       }
       
-      //****************************20250327增加上位机喂狗功能*****************************************
-      //如果上位机状态标志为TRUE（上位机持续发送指令），对上位机状态计数器进行赋初始值
-      if(TMPry.ubAliveFlag)
-      {
-          TMPry.ucAliveCnt=pubALIVENUM;
-      
-      }
-      //****************************20250327增加上位机喂狗功能*****************************************
-      
       
     //释放二值信号量给加热任务
      xSemaphoreGiveFromISR(tpmBinarySemHandle,&xHigherPriorityTaskWoken);
@@ -935,7 +926,7 @@ void TPM_TASK(void const * argument)
 
         /**************************************************************************************************************/
         //打印debug信息
-        Log_printf(TMPry.ubLogFun,"----------------------------------------------\r\n");
+        Log_printf(TMPry.ubLogFun,"---------------------%d-------------------------%d\r\n",TMPry.ucAliveCnt,TMPry.ubAliveHeat);
         Log_printf(TMPry.ubLogFun,"Temperature : %3.2f | %3.2f | (%1.3f)\r\n",TPSensor.fTempLiq,TPSensor.fTempLiq2,TPSensor.fTempVolLiq);
         Log_printf(TMPry.ubLogFun,"Pressure : %2.2f | %2.2f(%1.3f) | %2.2f | %1.2f\r\n",\
                 TPSensor.fPress,TPSensor.fPress2,TPSensor.fPressVol,TPSensor.fPress3,TPSensor.fPress2SensorZero);
@@ -1087,17 +1078,19 @@ void HEAT_TASK(void const * argument)
                   if(TMPry.ucAliveCnt>0)
                   {
                       TMPry.ucAliveCnt--;       //上位机状态计数器大于零,进行减一操作
-                      TMPry.ubAliveFlag=FALSE;
+                      Log_printf(TMPry.ubLogFun,"-------%d-------%d\r\n",TMPry.ucAliveCnt,TMPry.ubAliveHeat);
+                  }
+                  else
+                  {
+                      TMPry.ubAliveHeat=FALSE;  //上位机状态加热标志清零
                   }
 
-                  else
-                      TMPry.ubAliveHeat=FALSE;  //上位机状态加热标志清零
                   //****************************20250327增加上位机喂狗功能*****************************************
                   
                   
                   
                   Magnetron.HeatOn();
-                  Log_printf(TMPry.ubLogFun,"Timer of heating:%d s ---Setting:%d s---Times:%d---LiftNum:%d \r\n",(uint16_t)(Timer6.ulPrs_Heat_Timer/TIMER_1s),Magnetron.usHeatTimeLimitPara*60,Magnetron.usHTime,TMPry.ucAliveCnt);
+                  Log_printf(TMPry.ubLogFun,"Timer of heating:%d s ---Setting:%d s ---Times:%d---LiftNum:%d \r\n",(uint16_t)(Timer6.ulPrs_Heat_Timer/TIMER_1s),Magnetron.usHeatTimeLimitPara*60,Magnetron.usHTime,TMPry.ucAliveCnt);
               }
               else
               {
