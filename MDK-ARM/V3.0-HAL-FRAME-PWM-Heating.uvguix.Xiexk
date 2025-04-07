@@ -1870,9 +1870,9 @@
       </Doc>
       <Doc>
         <Name>..\MyApp\public.h</Name>
-        <ColumnNumber>35</ColumnNumber>
-        <TopLine>44</TopLine>
-        <CurrentLine>64</CurrentLine>
+        <ColumnNumber>14</ColumnNumber>
+        <TopLine>53</TopLine>
+        <CurrentLine>61</CurrentLine>
         <Folding>1</Folding>
         <ContractedFolders></ContractedFolders>
         <PaneID>0</PaneID>
