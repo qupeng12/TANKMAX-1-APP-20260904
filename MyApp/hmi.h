@@ -64,11 +64,12 @@
 
 #define hmiBLONBIT1          ((uint8_t)0x01)       //打开BL模式
 #define hmiBLOFFBIT1         ((uint8_t)0x02)       //关闭BL模式
+#define hmiLIFEBIT1          ((uint8_t)0x03)       //上位机状态指令
 
-#define hmiSHUTDOWNBIT1      ((uint8_t)0x03)       //CMD上位机要关机02
-#define hmiSETSERIALBIT1     ((uint8_t)0x04)       //CMD设置序列号03
-#define hmiSETPWDBIT1        ((uint8_t)0x05)       //CMD设置云密码05
-#define hmiREADPWDBIT1       ((uint8_t)0x06)       //CMD读取云密码06
+#define hmiSHUTDOWNBIT1      ((uint8_t)0x0A)       //CMD上位机要关机0A
+#define hmiSETSERIALBIT1     ((uint8_t)0x0B)       //CMD设置序列号0B
+#define hmiSETPWDBIT1        ((uint8_t)0x0C)       //CMD设置云密码0C
+#define hmiREADPWDBIT1       ((uint8_t)0x0D)       //CMD读取云密码0D
 
 
 
