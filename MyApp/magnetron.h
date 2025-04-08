@@ -51,7 +51,6 @@
 #define magVSTD     ((uint16_t)3600)                //定义磁控管 标准 “最大电压”（放大1000倍，3.6v对应1530w）
 #define magVC       ((uint8_t)0)                    //Voltage compensation定义磁控管电压补偿0.07V即70mv (20241007针对新电路板v1.420240830补偿值需要修改为零)
 #define magVMAX     ((uint16_t)(magVSTD+magVC))     //定义磁控管 实际 “最大电压”
-
 #define magVMIN     ((uint16_t)600)                 //Voltage min磁控管最小电压(为了迅速起震)900
 #define magTHL      ((uint16_t)(magVMAX/5))         //Pid.ROut总输出的最大限幅
 #define magTLL      ((uint16_t)(magVMIN/5))         //Pid.Rout总输出的最小限幅
@@ -61,7 +60,7 @@
 #define magHKT      ((uint8_t)60)                   //Heating Keep times 保温阶段每多少次进入检测(60次约1分钟)
 #define magCDT      ((uint8_t)60)                   //Cooling down times 冷却阶段每多少次进入温降速率检查(60次1分钟)
 #define magCDDT     ((uint8_t)120)                  //Cooling down delay times 冷却阶段后延迟多少次后开始检查(120次2分钟)
-#define magHUTTT     ((uint8_t)5)                   //Heating Up temperature to target 距离目标温度多少度后不检测压升
+#define magHUTTT    ((uint8_t)30)                    //Heating Up temperature to target 距离目标温度多少度后不检测压升
 
 //定义枚举类型
 

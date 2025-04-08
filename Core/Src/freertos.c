@@ -444,7 +444,18 @@ void TPM_TASK(void const * argument)
            
            
       }
-
+      
+      //****************************20250327增加上位机喂狗功能*****************************************
+      //如果上位机生命周期标志为TRUE（上位机持续发送指令），对上位机生命周期计数器器进行+1
+      if(TMPry.ubAliveFlag)
+      {
+          if(TMPry.ucAliveCnt<pubALIVENUM) //当且仅当上位机生命周期计数器小于上位机生命周期缓冲池
+                TMPry.ucAliveCnt++;
+      
+      }
+      //****************************20250327增加上位机喂狗功能*****************************************
+      
+      
     //释放二值信号量给加热任务
      xSemaphoreGiveFromISR(tpmBinarySemHandle,&xHigherPriorityTaskWoken);
     //如果有高优先级任务就绪，执行一次任务切换
@@ -1004,7 +1015,7 @@ void HEAT_TASK(void const * argument)
       for(;;)
       {
 
-          //获取信号量，无限等待
+          //获取采集温压数据信号量，无限等待
           xResult=xSemaphoreTake(tpmBinarySemHandle,portMAX_DELAY);
           //赋值当前压力
           CylPreChg.fCurPress=TPSensor.fPress2;
@@ -1070,10 +1081,20 @@ void HEAT_TASK(void const * argument)
               
               /*****************************************2-持续加热PID，不断的运行，进行PID调节**************************************/
 
-              if(TMPry.EnHeating()&&Magnetron.ubEnFlag) //持续加热条件：满足加热条件且可以持续加热
+              if((TMPry.EnHeating()&&Magnetron.ubEnFlag)&&TMPry.ubAliveFlag) //持续加热条件：满足加热条件且可以持续加热,且上位机生命周期标志ok(20250327增加上位机喂狗功能)
               {
+                  
+                  //****************************20250327增加上位机喂狗功能*****************************************
+                  if(TMPry.ucAliveCnt>0)
+                      TMPry.ucAliveCnt--;       //上位机生命周计数器大于零,进行减一操作
+                  else
+                      TMPry.ubAliveFlag=FALSE;  //上位机生命周计数器等于零，对上位机生命周期标志清零
+                  //****************************20250327增加上位机喂狗功能*****************************************
+                  
+                  
+                  
                   Magnetron.HeatOn();
-                  Log_printf(TMPry.ubLogFun,"Timer of heating:%d s ---Setting:%d s---Times:%d\r\n",(uint16_t)(Timer6.ulPrs_Heat_Timer/TIMER_1s),Magnetron.usHeatTimeLimitPara*60,Magnetron.usHTime);
+                  Log_printf(TMPry.ubLogFun,"Timer of heating:%d s ---Setting:%d s---Times:%d---LiftNum:%d \r\n",(uint16_t)(Timer6.ulPrs_Heat_Timer/TIMER_1s),Magnetron.usHeatTimeLimitPara*60,Magnetron.usHTime,TMPry.ucAliveCnt);
               }
               else
               {
