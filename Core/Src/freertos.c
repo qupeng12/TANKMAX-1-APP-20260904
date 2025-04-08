@@ -1078,7 +1078,7 @@ void HEAT_TASK(void const * argument)
                   if(TMPry.ucAliveCnt>0)
                   {
                       TMPry.ucAliveCnt--;       //上位机状态计数器大于零,进行减一操作
-                      Log_printf(TMPry.ubLogFun,"-------%d-------%d\r\n",TMPry.ucAliveCnt,TMPry.ubAliveHeat);
+//                      Log_printf(TMPry.ubLogFun,"-------%d-------%d\r\n",TMPry.ucAliveCnt,TMPry.ubAliveHeat);
                   }
                   else
                   {
@@ -1090,7 +1090,7 @@ void HEAT_TASK(void const * argument)
                   
                   
                   Magnetron.HeatOn();
-                  Log_printf(TMPry.ubLogFun,"Timer of heating:%d s ---Setting:%d s ---Times:%d---LiftNum:%d \r\n",(uint16_t)(Timer6.ulPrs_Heat_Timer/TIMER_1s),Magnetron.usHeatTimeLimitPara*60,Magnetron.usHTime,TMPry.ucAliveCnt);
+                  Log_printf(TMPry.ubLogFun,"Timer of heating:%d s ---Setting:%d s ---Times:%d\r\n",(uint16_t)(Timer6.ulPrs_Heat_Timer/TIMER_1s),Magnetron.usHeatTimeLimitPara*60,Magnetron.usHTime);
               }
               else
               {
