@@ -3141,6 +3141,44 @@ void DEV_TASK(void const * argument)
             SldRelay.ubWavePowerOffTreat=FALSE;
 
         }
+        // 0x48 打开罐盖冷却电机成功
+        if(FanCooling.ubCoolingOnTreat)
+        {
+
+            FanCooling.CoolingOn();
+            
+            
+            //获取互斥信号量，无限等待
+            xResult2=xSemaphoreTake(MutexSendArrHandle,portMAX_DELAY);
+            if(xResult2==pdTRUE)
+                HMI.SendArr(hmiFANCOOLINGONBIT1,0x0B,0x0000);    //指令成功被执行
+            //释放互斥信号量
+            xResult2=xSemaphoreGive(MutexSendArrHandle);
+            
+            
+            FanCooling.ubCoolingOnTreat=FALSE;
+
+        }
+
+            
+        // 0x49 关闭罐盖冷却电机成功
+        if(FanCooling.ubCoolingOffTreat)
+        {
+            
+            FanCooling.CoolingOff();
+            
+            
+            //获取互斥信号量，无限等待
+            xResult2=xSemaphoreTake(MutexSendArrHandle,portMAX_DELAY);
+            if(xResult2==pdTRUE)
+                HMI.SendArr(hmiFANCOOLINGOFFBIT1,0x0B,0x0000);    //指令成功被执行
+            //释放互斥信号量
+            xResult2=xSemaphoreGive(MutexSendArrHandle);
+            
+            
+            FanCooling.ubCoolingOffTreat=FALSE;
+        
+        }
 
 
         // 0x??预加压特殊功能

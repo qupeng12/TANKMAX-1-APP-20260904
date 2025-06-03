@@ -630,6 +630,13 @@ static void HMI_SendArr(uint8_t ucCmd,uint8_t ucLen,uint16_t usData)
             ucTmpStr[6]=(uint8_t)(usData>>8);   
         break;
         
+        case hmiFANCOOLINGONBIT1:         //打开罐盖冷却电机    48
+            ucTmpStr[6]=(uint8_t)(usData>>8);
+        break;
+        
+        case hmiFANCOOLINGOFFBIT1:         //关闭罐盖冷却电机    49
+            ucTmpStr[6]=(uint8_t)(usData>>8);
+        break;
 /***********************************0x50~0x5F***********************************/
         case hmiPRECHARGEPRSBIT1:                   //预加压流程 0x50
              ucTmpStr[6]=(uint8_t)(usData>>8);         
@@ -1227,7 +1234,13 @@ static void HMI_Handler(void)
                 SldRelay.ubWavePowerOffTreat=TRUE;
             break;
             
+            case hmiFANCOOLINGONBIT1:       //0x48 打开罐盖冷却电机成功
+                FanCooling.ubCoolingOnTreat=TRUE;
+            break;
             
+            case hmiFANCOOLINGOFFBIT1:      //0x43 关闭罐盖冷却电机成功
+                FanCooling.ubCoolingOffTreat=TRUE;
+            break;
 /***********************************0x50~0x5F***********************************/
             case hmiPRECHARGEPRSBIT1:                                        //预加压控制流程 0x50
                 //获取预加压的目标压力

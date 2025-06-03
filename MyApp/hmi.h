@@ -142,7 +142,10 @@
 #define hmiWAVEPOWERONBIT1      ((uint8_t)0x46)       //CMD打开微波电源46
 //关闭微波电源
 #define hmiWAVEPOWEROFFBIT1     ((uint8_t)0x47)       //CMD关闭微波电源47
-
+//打开罐盖冷却电机
+#define hmiFANCOOLINGONBIT1     ((uint8_t)0x48)       //CMD打开罐盖冷却电机
+//关闭罐盖冷却电机
+#define hmiFANCOOLINGOFFBIT1    ((uint8_t)0x49)       //CMD关闭罐盖冷却电机
 
 /***********************************指令0x50~0x5F***********************************/
 //预加压流程

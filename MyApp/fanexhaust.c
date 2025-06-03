@@ -90,7 +90,7 @@ static void ExhaustOn(void)
 }
 
 /*
-    * @name   AirPresOff
+    * @name   ExhaustOff
     * @brief  ¹Ø±Õ·ç»ú
     * @param  None 
     * @retval None      

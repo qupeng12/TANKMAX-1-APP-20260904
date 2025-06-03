@@ -1207,6 +1207,11 @@
               <FileType>1</FileType>
               <FilePath>..\MyApp\myiwdg.c</FilePath>
             </File>
+            <File>
+              <FileName>fancooling.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\MyApp\fancooling.c</FilePath>
+            </File>
           </Files>
         </Group>
         <Group>
