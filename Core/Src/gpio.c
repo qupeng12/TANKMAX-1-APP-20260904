@@ -58,7 +58,7 @@ void MX_GPIO_Init(void)
                           |Up_Valve_Pin|AirPress_Valve_Pin, GPIO_PIN_RESET);
 
   /*Configure GPIO pin Output Level */
-  HAL_GPIO_WritePin(GPIOF, Precharge_Valve_Pin|Unlock_Valve_Pin|WavePower_Valve_Pin|Lock_Valve_Pin
+  HAL_GPIO_WritePin(GPIOF, FanCooling_Valve_Pin|Unlock_Valve_Pin|WavePower_Valve_Pin|Lock_Valve_Pin
                           |Release_Valve_Pin|Fan_L_Valve_Pin|Fan_R_Valve_Pin, GPIO_PIN_RESET);
 
   /*Configure GPIO pin Output Level */
@@ -90,7 +90,7 @@ void MX_GPIO_Init(void)
 
   /*Configure GPIO pins : PFPin PFPin PFPin PFPin
                            PFPin PFPin PFPin */
-  GPIO_InitStruct.Pin = Precharge_Valve_Pin|Unlock_Valve_Pin|WavePower_Valve_Pin|Lock_Valve_Pin
+  GPIO_InitStruct.Pin = FanCooling_Valve_Pin|Unlock_Valve_Pin|WavePower_Valve_Pin|Lock_Valve_Pin
                           |Release_Valve_Pin|Fan_L_Valve_Pin|Fan_R_Valve_Pin;
   GPIO_InitStruct.Mode = GPIO_MODE_OUTPUT_PP;
   GPIO_InitStruct.Pull = GPIO_NOPULL;

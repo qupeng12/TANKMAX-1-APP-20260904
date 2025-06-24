@@ -67,8 +67,8 @@ void Error_Handler(void);
 #define Down_Valve_GPIO_Port GPIOE
 #define Up_Valve_Pin GPIO_PIN_6
 #define Up_Valve_GPIO_Port GPIOE
-#define Precharge_Valve_Pin GPIO_PIN_0
-#define Precharge_Valve_GPIO_Port GPIOF
+#define FanCooling_Valve_Pin GPIO_PIN_0
+#define FanCooling_Valve_GPIO_Port GPIOF
 #define Unlock_Valve_Pin GPIO_PIN_1
 #define Unlock_Valve_GPIO_Port GPIOF
 #define WavePower_Valve_Pin GPIO_PIN_3

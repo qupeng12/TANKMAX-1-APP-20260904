@@ -66,6 +66,7 @@
 #include "lightled.h"
 #include "flash.h"
 #include "myiwdg.h"
+#include "fancooling.h"
 #endif
 /********************************************************
   End Of File

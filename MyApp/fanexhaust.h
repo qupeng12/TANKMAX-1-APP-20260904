@@ -25,8 +25,8 @@
 #define EXHAUST_STA()          (HAL_GPIO_ReadPin(Fan_R_Valve_GPIO_Port,Fan_R_Valve_Pin)==GPIO_PIN_SET)             //1开，0关             
 
 
-#define COM_EXHAUST_ON()       HAL_GPIO_WritePin(Fan_R_Valve_GPIO_Port,Fan_R_Valve_Pin,GPIO_PIN_SET);HAL_GPIO_WritePin(Fan_L_Valve_GPIO_Port,Fan_L_Valve_Pin,GPIO_PIN_SET)        //打开指令：打开抽风机
-#define COM_EXHAUST_OFF()      HAL_GPIO_WritePin(Fan_R_Valve_GPIO_Port,Fan_R_Valve_Pin,GPIO_PIN_RESET);HAL_GPIO_WritePin(Fan_L_Valve_GPIO_Port,Fan_L_Valve_Pin,GPIO_PIN_RESET)    //关闭指令：关闭抽风机
+#define COM_EXHAUST_ON()       HAL_GPIO_WritePin(Fan_R_Valve_GPIO_Port,Fan_R_Valve_Pin,GPIO_PIN_SET);HAL_GPIO_WritePin(Fan_L_Valve_GPIO_Port,Fan_L_Valve_Pin,GPIO_PIN_SET)         //打开指令：打开抽风机
+#define COM_EXHAUST_OFF()      HAL_GPIO_WritePin(Fan_R_Valve_GPIO_Port,Fan_R_Valve_Pin,GPIO_PIN_RESET);HAL_GPIO_WritePin(Fan_L_Valve_GPIO_Port,Fan_L_Valve_Pin,GPIO_PIN_RESET);    //关闭指令：关闭抽风机
 
 #define fanNUM                 ((uint8_t)10)   //连续达成次数
 

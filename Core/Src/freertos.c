@@ -58,9 +58,9 @@
 #define BIT_STATASK05_EVENT         (EventBits_t)(0x0001 << 4) //设置事件掩码位5
 #define BIT_FTHTASK06_EVENT         (EventBits_t)(0x0001 << 5) //设置事件掩码位6
 #define BIT_MOVETASK07_EVENT        (EventBits_t)(0x0001 << 6) //设置事件掩码位7
-#define BIT_LED0TASK08_EVENT        (EventBits_t)(0x0001 << 7) //设置事件掩码位9
-#define BIT_DEVTASK09_EVENT         (EventBits_t)(0x0001 << 8) //设置事件掩码位10
-#define BIT_LIGHTTASK10_EVENT       (EventBits_t)(0x0001 << 9) //设置事件掩码位11
+#define BIT_LED0TASK08_EVENT        (EventBits_t)(0x0001 << 7) //设置事件掩码位8
+#define BIT_DEVTASK09_EVENT         (EventBits_t)(0x0001 << 8) //设置事件掩码位9
+#define BIT_LIGHTTASK10_EVENT       (EventBits_t)(0x0001 << 9) //设置事件掩码位10
 #define BIT_TASKALL_EVENT           (BIT_EMSTOPTASK01_EVENT | BIT_TPMTASK02_EVENT | BIT_CHKTASK03_EVENT | BIT_HEATTASK04_EVENT | BIT_STATASK05_EVENT | BIT_FTHTASK06_EVENT | BIT_MOVETASK07_EVENT | BIT_LED0TASK08_EVENT | BIT_DEVTASK09_EVENT | BIT_LIGHTTASK10_EVENT)
 /* USER CODE END PD */
 
@@ -3139,6 +3139,44 @@ void DEV_TASK(void const * argument)
             
             SldRelay.ubWavePowerOffTreat=FALSE;
 
+        }
+        // 0x48 打开罐盖冷却电机成功
+        if(FanCooling.ubCoolingOnTreat)
+        {
+
+            FanCooling.CoolingOn();
+            
+            
+            //获取互斥信号量，无限等待
+            xResult2=xSemaphoreTake(MutexSendArrHandle,portMAX_DELAY);
+            if(xResult2==pdTRUE)
+                HMI.SendArr(hmiFANCOOLINGONBIT1,0x0B,0x0000);    //指令成功被执行
+            //释放互斥信号量
+            xResult2=xSemaphoreGive(MutexSendArrHandle);
+            
+            
+            FanCooling.ubCoolingOnTreat=FALSE;
+
+        }
+
+            
+        // 0x49 关闭罐盖冷却电机成功
+        if(FanCooling.ubCoolingOffTreat)
+        {
+            
+            FanCooling.CoolingOff();
+            
+            
+            //获取互斥信号量，无限等待
+            xResult2=xSemaphoreTake(MutexSendArrHandle,portMAX_DELAY);
+            if(xResult2==pdTRUE)
+                HMI.SendArr(hmiFANCOOLINGOFFBIT1,0x0B,0x0000);    //指令成功被执行
+            //释放互斥信号量
+            xResult2=xSemaphoreGive(MutexSendArrHandle);
+            
+            
+            FanCooling.ubCoolingOffTreat=FALSE;
+        
         }
 
 
