@@ -518,7 +518,7 @@ static ubool_t OriginPosChk(void)
     //2、提升气缸正常且提升位置到达：CylLift.ucErr==0&&CylLift.ubOutOk
     //3、夹紧气缸正常且松开位置到达：CylClamp.ucErr==0&&CylClamp.ubInOk
     //4、上锁气缸正常且解锁位置到达：CylLock.ucErr==0&&CylLock.ubOutOk
-    //5、泄压气缸正常：CylDrain.ucErr==0                                // 20240722修改为只检查是否故障 5、泄压气缸正常且保压位置到达：CylDrain.ucErr==0&&CylDrain.ubCloseOk
+    //5、泄压气缸正常：CylDrain.ucErr==0&&CylDrain.ubOpenOk                                //20250911初始位置增加泄压位置为开条件// 20240722修改为只检查是否故障 5、泄压气缸正常且保压位置到达：CylDrain.ucErr==0&&CylDrain.ubCloseOk
     //6、舱门气缸正常且开门位置到达：CylDoor.ucErr==0&&CylDoor.ubOutOk
 
     if(
@@ -527,7 +527,7 @@ static ubool_t OriginPosChk(void)
             &&(CylLift.ucErr==0&&CylLift.ubOutOk) 
             &&(CylClamp.ucErr==0&&CylClamp.ubInOk) 
             &&(CylLock.ucErr==0&&CylLock.ubOutOk) 
-            &&(CylDrain.ucErr==0)                                        // 20240722修改为只检查是否故障 &&CylDrain.ubCloseOk
+            &&(CylDrain.ucErr==0&&CylDrain.ubOpenOk)                                        //20250911初始位置增加泄压位置为开条件// 20240722修改为只检查是否故障 &&CylDrain.ubCloseOk
             &&(CylDoor.ucErr==0&&CylDoor.ubOutOk)
 
       )
