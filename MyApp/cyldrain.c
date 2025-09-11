@@ -226,7 +226,7 @@ static ubool_t DisChargePrs(void)
     //异常开罐计时器开始计时标志清零
     CylDrain.ubEnAlarmPrs=FALSE;
 
-    if(CylDrain.ubDone)//1-如果泄压流程完成（之前是只判定泄压阀是否已经打开CylDrain.ubOpenOk，有BUG，现在改成是否泄压完成2023.12.26）
+    if(CylDrain.ubDone&&CylDrain.ubOpenOk)//20250911 泄压流程完成条件增加泄压阀位置状态是否为打开   //1-如果泄压流程完成（之前是只判定泄压阀是否已经打开CylDrain.ubOpenOk，有BUG，现在改成是否泄压完成2023.12.26）
     {
 //        Log_printf(TMPry.ubLogFun,"泄压流程已经结束\r\n");
         return TRUE;

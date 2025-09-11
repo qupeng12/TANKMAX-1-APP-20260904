@@ -60,7 +60,8 @@
 /* Public define-------------------------------------------------------------*/
 //定义下位机软件固件版本号
 
-static const char TMVER[28]="TANK-MAX-V2.3.7-20250527"; 
+static const char TMVER[28]="TANK-MAX-V2.3.8-20250911"; 
+//20250911-v2.3.8更新内容1-初始位置增加泄压阀位置为开的状态条件；2-泄压流程完成增加泄压阀位置为开的状态条件；3-更新AT24存储的默认参数，保持与上位机一致
 //20250407上位机发送开始加热指令之前发送一次上位机状态指令，之后，每三秒种发送上位机状态指令
 //20250327上位机发送开始加热指令之前发送一次上位机状态指令，之后，每一秒种发送上位机状态指令
 //20250316升温速率由每一分钟检测频率修改为每两分钟
@@ -102,10 +103,10 @@ static const char TMSN[18]="PS1217B292xxxx";      //26沈阳化工研究院PS1217B29270
 //以下定义仪器属性的默认初始值
 #define pubPRESSZERO_DEFVALUE               ((uint32_t)0x01000100)                  //Pressure Zero Default Value压力校准用的相对压力零点 ,存储长度4字节,初始值-0.01f
 #define pubPRECHARGETIMEOUT_DEFVALUE        ((uint16_t)120)                         //PreCharge TimeOut Default Value预加压超时参数，存储长度4字节,初始值180
-#define pubDISCHARGETIMEOUT_DEFVALUE        ((uint16_t)360)                         //DisCharge TimeOut Default Value泄压超时参数，存储长度4字节，初始值300
+#define pubDISCHARGETIMEOUT_DEFVALUE        ((uint16_t)480)                         //DisCharge TimeOut Default Value泄压超时参数，存储长度4字节，初始值480
 #define pubTEMPMAXLIMIT_DEFVALUE            ((uint16_t)285)                         //Temperature Max Limit  Default Value仪器最高温度限制，存储长度4字节，初始值300
 #define pubPRESSMAXLIMIT_DEFVALUE           ((uint16_t)20)                          //Pressure Max Limit Default Value仪器最高压力限制，存储长度4字节，初始值20
-#define pubDEFAULTTEMPOFRESET_DEFVALUE      ((uint16_t)80)                          //Default Temperature of Reset Default Value复位默认温度设定，存储长度4字节，初始值80
+#define pubDEFAULTTEMPOFRESET_DEFVALUE      ((uint16_t)60)                          //Default Temperature of Reset Default Value复位默认温度设定，存储长度4字节，初始值60
 #define pubTEMPZERO_DEFVALUE                ((uint16_t)0)                           //Temperature Zero Default Value温度校准用的相对温度零点，存储长度4字节，初始值0
 #define pubTOTALTIMEOFMAG_DEFVALUE          ((uint16_t)0)                           //Total Time Of Magnetron Default Value磁控管总使用时间，存储长度4字节，单位秒，初始值0
 #define pubHEATTIMELIMIT_DEFVALUE           ((uint16_t)180)                         //Heating Time Limit Default Value单次加热时间限制，存储长度4字节，单位分，初始值180
