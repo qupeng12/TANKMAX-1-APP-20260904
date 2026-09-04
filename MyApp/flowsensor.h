@@ -64,7 +64,7 @@
   *NVIC不启用
   ******************************************************************************
   */
-/* Header */
+  /* Header */
 #ifndef __FLOWSENSOR_H__
 #define __FLOWSENSOR_H__
 
@@ -76,8 +76,6 @@
 //#define floFSLL          ((uint8_t)18)           //Low Limit  0.3(18) 0.5(30) 0.6(36)
 #define floFRC           (60.0f)                   //计数器统计2s钟的脉冲(上+1下再+1)数量令x，那么流量L/Min=(x/2*30)/900=x/60故转换参数设置为60{流量计900个脉冲等于1L}
 #define floNUM           ((uint8_t)10)             //连续达成次数设定
-//定义枚举类型
-
 
 //定义结构体类型
 typedef struct
@@ -99,7 +97,7 @@ typedef struct
     uint8_t ucNum2Over;         //流量过大计数器2，用于屏蔽连续多次报警
     void (*Init)(void);         //初始化
     void (*FlowChk)(void);      //检测流量状态
-  
+
 } FlowSensor_t;
 
 /* extern variables-----------------------------------------------------------*/

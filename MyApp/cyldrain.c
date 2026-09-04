@@ -11,9 +11,9 @@
   * @note           :泄压（排放）气缸
   ******************************************************************************
   */
-/* Header */
+  /* Header */
 
-/* Includes ------------------------------------------------------------------*/
+  /* Includes ------------------------------------------------------------------*/
 #include "myapp.h"
 
 /* Private define-------------------------------------------------------------*/
@@ -28,7 +28,7 @@ static ubool_t DisChargePrs(void);                    //泄压过程
 static ubool_t DisChargeFoe(void);                    //强制泄压
 /* Public variables-----------------------------------------------------------*/
 
-CylDrain_t  CylDrain = 
+CylDrain_t  CylDrain =
 {
     FALSE,          //ubool_t ubComOpen;                         //打开泄压条件
     FALSE,          //ubool_t ubComClose;                        //关闭泄压条件
@@ -57,116 +57,101 @@ CylDrain_t  CylDrain =
     DisChargeFoe    //ubool_t (*DisChargeFoe)(void);             //强制泄压
 };
 
-/* Private function prototypes------------------------------------------------*/      
+/* Private function prototypes------------------------------------------------*/
 
 /*
     * @name   ChkOpenOk
     * @brief  检测气缸打开是否达到
-    * @param  None 
-    * @retval None      
+    * @param  None
+    * @retval None
 */
 static ubool_t ChkOpenOk(void)
 {
-
-    if(DRNOPEN_ACT())//打开位置传感器为Active
+    if(DRNOPEN_ACT())//打开位置传感器为Active   PG2
     {
-        CylDrain.ubOpenOk=TRUE;
+        CylDrain.ubOpenOk = TRUE;
         return TRUE;
     }
     else//否则
     {
-        CylDrain.ubOpenOk=FALSE;
+        CylDrain.ubOpenOk = FALSE;
         return FALSE;
     }
-    
 }
-
 /*
     * @name   ChkCloseOk
     * @brief  检测气缸关闭是否达到
-    * @param  None 
-    * @retval None      
+    * @param  None
+    * @retval None
 */
 static ubool_t ChkCloseOk(void)
 {
-
-    if(DRNCLOSE_ACT())  //关闭位置传感器Active
+    if(DRNCLOSE_ACT())  //关闭位置传感器Active   PG3
     {
-        CylDrain.ubCloseOk=TRUE;
+        CylDrain.ubCloseOk = TRUE;
         return TRUE;
-    } 
+    }
     else//否则
     {
-        CylDrain.ubCloseOk=FALSE;
+        CylDrain.ubCloseOk = FALSE;
         return FALSE;
     }
-    
 }
-
-
 /*
     * @name   DischargeOn
     * @brief  打开泄压
-    * @param  None 
-    * @retval None      
-    * @note   
-              
+    * @param  None
+    * @retval None
+    * @note
+
 */
 static ubool_t DisChargeOn(void)
 {
-    CylDrain.ucErr=0;//给初始值无故障
-    
+    CylDrain.ucErr = 0;//给初始值无故障
     if(CylDrain.ubOpenOk)//1-如果已经在打开泄压阀位置，直接反馈打开泄压阀成功
     {
         return TRUE;
     }
     else if(CylDrain.ubComOpen)//2-如果具备打开泄压阀条件，落实打开泄压阀指令
     {
-        //先关闭（关闭泄压）
+        //先关闭（关闭泄压）    PA5
         COM_DISCHARGEOFF_OFF();
-        CylDrain.ubValveDisOff=FALSE;
-        //再打开（打开泄压）
+        CylDrain.ubValveDisOff = FALSE;
+        //再打开（打开泄压）    PA4
         COM_DISCHARGEON_ON();
-        CylDrain.ubValveDisOn=TRUE;
+        CylDrain.ubValveDisOn = TRUE;
         //延时检查开始
-        Timer6.usCyl_Drain_Timer=0;
+        Timer6.usCyl_Drain_Timer = 0;
         do
         {
             if(Timer6.usCyl_Drain_Timer > TIMER_10s) //超时
             {
-                CylDrain.ucErr=1;                        //气缸打开故障
-//                Log_printf(TMPry.ubLogFun,"打开泄压阀未到达\r\n");
-                //return FALSE;
+                CylDrain.ucErr = 1;                        //气缸打开故障
+                //                Log_printf(TMPry.ubLogFun,"打开泄压阀未到达\r\n");
+                                //return FALSE;
                 break;
             }
-           osDelay(1000);//把HAL_Delay(1000)改成阻塞式延时osDelay(1000)释放CPU
-        
-        }
-        while(!CylDrain.ubOpenOk);
-        
+            osDelay(1000);//把HAL_Delay(1000)改成阻塞式延时osDelay(1000)释放CPU
+        } while(!CylDrain.ubOpenOk);
         return TRUE;
     }
     else                    //3-不具备指令执行条件
     {
-
-//        Log_printf(TMPry.ubLogFun,"打开泄压阀不具备执行条件\r\n");
+        //        Log_printf(TMPry.ubLogFun,"打开泄压阀不具备执行条件\r\n");
         return FALSE;
     }
-
 }
-
 /*
     * @name   DisChargeOff
     * @brief  关闭泄压
-    * @param  None 
-    * @retval None      
-    * @note   
-              
+    * @param  None
+    * @retval None
+    * @note
+
 */
 static ubool_t DisChargeOff(void)
 {
-    CylDrain.ucErr=0;//给初始值无故障
-
+    CylDrain.ucErr = 0;//给初始值无故障
     if(CylDrain.ubCloseOk)//1-如果已经在关闭泄压阀位置，直接反馈关闭泄压阀成功
     {
         return TRUE;
@@ -175,78 +160,69 @@ static ubool_t DisChargeOff(void)
     {
         //先关闭(打开泄压）
         COM_DISCHARGEON_OFF();
-        CylDrain.ubValveDisOn=FALSE;
+        CylDrain.ubValveDisOn = FALSE;
         //再打开(关闭泄压)
         COM_DISCHARGEOFF_ON();
-        CylDrain.ubValveDisOff=TRUE;
+        CylDrain.ubValveDisOff = TRUE;
         //延时检查开始
-        Timer6.usCyl_Drain_Timer=0;
-        
+        Timer6.usCyl_Drain_Timer = 0;
         do
         {
             if(Timer6.usCyl_Drain_Timer > TIMER_10s) //超时
             {
-                CylDrain.ucErr=2;                        //气缸关闭故障
-//                Log_printf(TMPry.ubLogFun,"关闭泄压阀未到达\r\n");
-                //return FALSE;
+                CylDrain.ucErr = 2;                        //气缸关闭故障
+                //                Log_printf(TMPry.ubLogFun,"关闭泄压阀未到达\r\n");
+                                //return FALSE;
                 break;
             }
-           osDelay(1000);//把HAL_Delay(1000)改成阻塞式延时osDelay(1000)释放CPU
-        
-        }
-        while(!CylDrain.ubCloseOk);
-    
+            osDelay(1000);//把HAL_Delay(1000)改成阻塞式延时osDelay(1000)释放CPU
+
+        } while(!CylDrain.ubCloseOk);
         return TRUE;
-    
     }
     else                    //3-不具备指令执行条件
     {
-//        Log_printf(TMPry.ubLogFun,"关闭泄压阀不具备执行条件！\r\n");
+        //        Log_printf(TMPry.ubLogFun,"关闭泄压阀不具备执行条件！\r\n");
         return FALSE;
     }
-
 }
 /*
     * @name   DisChargePrs
     * @brief  泄压流程
-    * @param  None 
-    * @retval None      
-    * @note   
-              
+    * @param  None
+    * @retval None
+    * @note
 */
 static ubool_t DisChargePrs(void)
 {
-    ubool_t tmp=TRUE;
+    ubool_t tmp = TRUE;
     //流程泄压故障清零
-    CylDrain.ubErrPrs=FALSE;
+    CylDrain.ubErrPrs = FALSE;
     //异常开罐警告清零
-    CylDrain.ubAlarmPrs=FALSE;
+    CylDrain.ubAlarmPrs = FALSE;
     //计数器清零
-    CylDrain.ucPressCnt=0;
+    CylDrain.ucPressCnt = 0;
     //异常开罐计时器开始计时标志清零
-    CylDrain.ubEnAlarmPrs=FALSE;
-
-    if(CylDrain.ubDone&&CylDrain.ubOpenOk)//20250911 泄压流程完成条件增加泄压阀位置状态是否为打开   //1-如果泄压流程完成（之前是只判定泄压阀是否已经打开CylDrain.ubOpenOk，有BUG，现在改成是否泄压完成2023.12.26）
+    CylDrain.ubEnAlarmPrs = FALSE;
+    if(CylDrain.ubDone && CylDrain.ubOpenOk)//20250911 泄压流程完成条件增加泄压阀位置状态是否为打开   //1-如果泄压流程完成（之前是只判定泄压阀是否已经打开CylDrain.ubOpenOk，有BUG，现在改成是否泄压完成2023.12.26）
     {
-//        Log_printf(TMPry.ubLogFun,"泄压流程已经结束\r\n");
+        //        Log_printf(TMPry.ubLogFun,"泄压流程已经结束\r\n");
         return TRUE;
     }
     else if(CylDrain.ubComOpen)//2-如果满足泄压条件
-    {                              
+    {
         //延时检查开始
-        Timer6.ulPrs_Drain_Timer=0;
+        Timer6.ulPrs_Drain_Timer = 0;
         //打开泄压阀开始泄压
-        if(!CylDrain.DisChargeOn()|| CylDrain.ucErr > 0 ) //如果 不具备泄压条件或泄压阀存在故障，结束流程
+        if(!CylDrain.DisChargeOn() || CylDrain.ucErr > 0) //如果 不具备泄压条件或泄压阀存在故障，结束流程
         {
-//            Log_printf(TMPry.ubLogFun,"不具备泄压条件或打开泄压阀存在故障\r\n");
-            //打开泄压阀存在故障
-            CylDrain.ubErrPrs=TRUE;
-            CylDrain.ubAlarmPrs=FALSE;
+            //            Log_printf(TMPry.ubLogFun,"不具备泄压条件或打开泄压阀存在故障\r\n");
+                        //打开泄压阀存在故障
+            CylDrain.ubErrPrs = TRUE;
+            CylDrain.ubAlarmPrs = FALSE;
             //如果存在故障，直接返回：后续程序将不被执行
             return TRUE;
         }
-        
-        
         //如果打开泄压阀具备条件且不存在故障，将进入循环，将对异常开罐计时器及泄压流程超时故障计时器进行统计处理
         do
         {
@@ -255,35 +231,33 @@ static ubool_t DisChargePrs(void)
             {
                 if(tmp)//如果是第一次进来
                 {
-                    Timer6.usPrs_DrainAfter_Timer=0;
-                    tmp=FALSE;
+                    Timer6.usPrs_DrainAfter_Timer = 0;
+                    tmp = FALSE;
                 }
-                if(Timer6.usPrs_DrainAfter_Timer>TIMER_3min) //如果当相对压力小于或等于0后，超过3分钟
+                if(Timer6.usPrs_DrainAfter_Timer > TIMER_3min) //如果当相对压力小于或等于0后，超过3分钟
                 {
-//                    Log_printf(TMPry.ubLogFun,"相对压力小于0后，迟迟未泄压完成，时间超过3min\r\n");
-                    CylDrain.ubEnAlarmPrs=FALSE;
-                    CylDrain.ubErrPrs=FALSE;//流程泄压故障标志清零
-                    CylDrain.ubAlarmPrs=TRUE;//异常开罐警告标志激活
+                    //                    Log_printf(TMPry.ubLogFun,"相对压力小于0后，迟迟未泄压完成，时间超过3min\r\n");
+                    CylDrain.ubEnAlarmPrs = FALSE;
+                    CylDrain.ubErrPrs = FALSE;//流程泄压故障标志清零
+                    CylDrain.ubAlarmPrs = TRUE;//异常开罐警告标志激活
                     //强制流程泄压完成
-                    CylDrain.ubDone=TRUE;
-                    Timer6.usPrs_DrainAfter_Timer=0;
-                
+                    CylDrain.ubDone = TRUE;
+                    Timer6.usPrs_DrainAfter_Timer = 0;
                 }
             }
-             /**********************************流程泄压超时计时器统计*********************************/
-            if(Timer6.ulPrs_Drain_Timer > CylDrain.usTimeOut*TIMER_1s) //超时
+            /**********************************流程泄压超时计时器统计*********************************/
+            if(Timer6.ulPrs_Drain_Timer > CylDrain.usTimeOut * TIMER_1s) //超时
             {
-                CylDrain.ubErrPrs=TRUE;                        //泄压流程超时故障
-                CylDrain.ubAlarmPrs=TRUE;                      
-//                Log_printf(TMPry.ubLogFun,"泄压流程超时！\r\n");
+                CylDrain.ubErrPrs = TRUE;                        //泄压流程超时故障
+                CylDrain.ubAlarmPrs = TRUE;
+                //                Log_printf(TMPry.ubLogFun,"泄压流程超时！\r\n");
                 break;
             }
-            Log_printf(TMPry.ubLogFun,"CylDrain.ucPressCnt:%d---CylDrain.ubDone:%d\r\n",CylDrain.ucPressCnt,CylDrain.ubDone);
+            Log_printf(TMPry.ubLogFun, "CylDrain.ucPressCnt:%d---CylDrain.ubDone:%d\r\n", CylDrain.ucPressCnt, CylDrain.ubDone);
 
-           osDelay(1000);//把HAL_Delay(1000)改成阻塞式延时osDelay(1000)释放CPU
-        
-        }
-        while(!CylDrain.ubDone);//&&CylDrain.ucFlag==3
+            osDelay(1000);//把HAL_Delay(1000)改成阻塞式延时osDelay(1000)释放CPU
+
+        } while(!CylDrain.ubDone);//&&CylDrain.ucFlag==3
         //维持泄压流程条件 1且2          [3.泄压流程超时直接退出]
         //1、泄压流程未完成
         //2、关闭泄压阀指令 没有下来时(取消通过关泄压指令来跳过流程泄压20240322)
@@ -291,25 +265,21 @@ static ubool_t DisChargePrs(void)
     }
     else
     {
-//        Log_printf(TMPry.ubLogFun,"泄压流程：不具备执行条件！\r\n");
+        //        Log_printf(TMPry.ubLogFun,"泄压流程：不具备执行条件！\r\n");
         return FALSE;
     }
-
-
 }
 /*
     * @name   DischargeFoe
     * @brief  强制泄压
-    * @param  None 
-    * @retval None      
-    * @note   
-              
+    * @param  None
+    * @retval None
+    * @note
+
 */
 static ubool_t DisChargeFoe(void)
 {
-    
-    CylDrain.ucErr=0;//给初始值无故障
-    
+    CylDrain.ucErr = 0;//给初始值无故障
     if(CylDrain.ubOpenOk)//1-如果已经在打开泄压阀位置，直接反馈打开泄压阀成功
     {
         return TRUE;
@@ -318,26 +288,23 @@ static ubool_t DisChargeFoe(void)
     {
         //先关闭(关闭泄压）
         COM_DISCHARGEOFF_OFF();
-        CylDrain.ubValveDisOff=FALSE;
+        CylDrain.ubValveDisOff = FALSE;
         //再打开(打开泄压）
         COM_DISCHARGEON_ON();
-        CylDrain.ubValveDisOn=TRUE;
+        CylDrain.ubValveDisOn = TRUE;
         //延时检查开始
-        Timer6.usCyl_Drain_Timer=0;
+        Timer6.usCyl_Drain_Timer = 0;
         do
         {
             if(Timer6.usCyl_Drain_Timer > TIMER_10s) //超时
             {
-                CylDrain.ucErr=1;                        //气缸打开故障
-//                Log_printf(TMPry.ubLogFun,"打开泄压阀未到达\r\n");
+                CylDrain.ucErr = 1;                        //气缸打开故障
+                //Log_printf(TMPry.ubLogFun,"打开泄压阀未到达\r\n");
                 break;
             }
-           osDelay(1000);//把HAL_Delay(1000)改成阻塞式延时osDelay(1000)释放CPU
-        
-        }
-        while(!CylDrain.ubOpenOk);
-        
-        if(CylDrain.ucErr==1)
+            osDelay(1000);//把HAL_Delay(1000)改成阻塞式延时osDelay(1000)释放CPU
+        } while(!CylDrain.ubOpenOk);
+        if(CylDrain.ucErr == 1)
         {
             return FALSE;
         }
@@ -345,7 +312,6 @@ static ubool_t DisChargeFoe(void)
         {
             return TRUE;
         }
-
     }
 }
 /********************************************************

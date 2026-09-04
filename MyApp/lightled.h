@@ -8,7 +8,7 @@
   * @Version        :1.0
   * @Author         :George.Xie.
   * @Date           :2023.06
-  * @note           
+  * @note
   ******************************************************************************
   *高级定时器-除具备通用定时器所有的功能外，还具备带死区控制的互补信号输出、刹车输入等功能,一般用于电机控制等
   *  TIM1-无
@@ -22,7 +22,7 @@
   *  TIM6-硬件定时器用
   *  TIM7-用于统计CPU运行情况CPU_RunInfo
   ********************************************************************************
-  
+
   *WS2811芯片数据位宽24bits，数据发送速度800K(bps),芯片内部的数据锁存器根据接收到的24bit数据，在OUTR\OUTG\OUTB控制端产生不同的占空比控制信号，等待
   *                 DIN端输入RESET信号时，所有芯片同步将接收到的数据送到各个段，芯片将在该信号结束后重新接收的数据，在接收完开始的24bit数据后
   *                 ，通过DO口转发数据，芯片在没有接收到RESET码前，OUTR\OUTG\OUTB管脚原输出保持不变，当接收到280us以上的低电平RESET码后，芯片
@@ -40,17 +40,17 @@
   *                 8、NVIC Settings: DMA1 channel5 global interrupt :Enable (DMA发送完毕后会产生中断并调用中断回调函数-HAL_DMA_IRQHandler(&hdma_tim4_ch3),这函数位于stm32f1xx_it.c的DMA1_Channel5_IRQHandler函数下，在其后必须关闭DMA(HAL_TIM_PWM_Stop_DMA(&htim4,TIM_CHANNEL_3);)，否则会多一个脉冲)
   *                 传输完成后中断回调过程如下：DMA1_Channel5_IRQHandler → HAL_DMA_IRQHandler → TIM_DMA_PulseCplt → HAL_TIM_PWM_PulseFinishedCallback（如果在这里关闭会在脉冲之前多一个脉冲）
   *                 void HAL_TIM_PWM_PulseFinishedCallback(TIM_HandleTypeDef *htim);每次PWM输出完成之后调用这个函数，在中断里面我们需要调用HAL_TIM_PWM_Stop_DMA(TIM_HandleTypeDef *htim, uint32_t Channel)停止DMA传输，否则它不会自己停止的。
-  *                 
+  *
   *                 DMA在CubeMX的设置：
   *                 1、DMA Request:TIM4_CH3;Channel:DMA1 Channel5;Direction:Memory To Peripheral;Priority:Low;
   *                 2、Mode:Circular;
   *                 3、Increment Address:Memory;
   *                 4、Peripheral Data Width:Word;
   *                 5、Memory Data Width:Word
-  *                 
+  *
   ****************************************************************************
   */
-/* Header */
+  /* Header */
 #ifndef __LIGHTLED_H__
 #define __LIGHTLED_H__
 
@@ -64,8 +64,6 @@
 //定义枚举类型
 
 //定义结构体类型
-
-
 typedef struct
 {
     uint32_t usLed_buffer[ligNUM];          //定义为uint32_t，与DMA传输格式Word保持一致
@@ -73,7 +71,7 @@ typedef struct
     ubool_t ubRedTreat;                     //开红灯指令 需要处理
     ubool_t ubGreenTreat;                   //开绿灯指令 需要处理
     ubool_t ubBlueTreat;                    //开蓝灯指令 需要处理
-    void(*RGB)(uint8_t,uint8_t,uint8_t);    //显示灯
+    void(*RGB)(uint8_t, uint8_t, uint8_t);    //显示灯
     void(*Off)(void);                       //关闭灯
 }LightLed_t;
 /* extern variables-----------------------------------------------------------*/

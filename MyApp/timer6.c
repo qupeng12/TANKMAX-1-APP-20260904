@@ -8,13 +8,13 @@
   * @Version        :1.0
   * @Author         :George.Xie.
   * @Date           :2023.06
-  * @note           
+  * @note
   ******************************************************************************
   */
-/* Header */
+  /* Header */
 
 
-/* Includes ------------------------------------------------------------------*/
+  /* Includes ------------------------------------------------------------------*/
 #include "myapp.h"
 
 /* Private define-------------------------------------------------------------*/
@@ -23,8 +23,8 @@
 static void Timer6_Start_IT(void);                                      //定时器6以中断模式启动
 
 /* Public variables-----------------------------------------------------------*/
- 
-Timer6_t Timer6 = 
+
+Timer6_t Timer6 =
 {
     0,                      //uint16_t volatile usMCU_Run_Timer;          //系统运行定时器
     0,                      //uint16_t volatile usTHS_Measure_Timeout;    //sht30温湿度传感器定时器
@@ -45,24 +45,22 @@ Timer6_t Timer6 =
     0,                      //uint16_t volatile usPre_ChgTreat_Timer;     //预加压指令定时器
     0,                      //uint16_t volatile usPre_ChgTreat_Timer2;    //预加压指令定时器2
     Timer6_Start_IT         //void (*Timer6_Start_IT)();                  //定时器6以中断模式启动
-    
+
 };
 
-/* Private function prototypes------------------------------------------------*/      
+/* Private function prototypes------------------------------------------------*/
 
 /*
     * @name   Timer6_Start_IT
     * @brief  定时器6以中断模式启动
     * @param  None
-    * @retval None      
+    * @retval None
 */
 static void Timer6_Start_IT(void)
 {
-  HAL_TIM_Base_Start_IT(&htim6);                                        //启动定时器6
-    
+    HAL_TIM_Base_Start_IT(&htim6);                                        //启动定时器6
+
 }
-
-
 
 /********************************************************
   End Of File

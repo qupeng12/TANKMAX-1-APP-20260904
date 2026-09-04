@@ -46,7 +46,7 @@
   *18、NVIC设置，DMA1 channel1 global interrupt:Enabled selected;Preemption Priority:5 ;Sub Priority:0
   ******************************************************************************
   **/
-/* Header */
+  /* Header */
 #ifndef __TPSENSOR_H__
 #define __TPSENSOR_H__
 
@@ -85,13 +85,10 @@
 #define tpsPALPHA          (0.7f)                            //LowPass Filter 系数-压力
 //定义个缓冲区用于存储DMA写过来的数据
 
-//定义枚举类型
-
-
 //定义结构体类型
 typedef struct
 {
-    uint16_t usRec_Buff[tpsADC_NCH*tpsADC_NM];          //接收DMA数据的缓冲区
+    uint16_t usRec_Buff[tpsADC_NCH * tpsADC_NM];          //接收DMA数据的缓冲区
     float fTempLiq;                                     //载荷液温度
     float fTempVolLiq;                                  //测量到的载荷液温度电压
     float fTempMcu;                                     //MCU温度
@@ -136,7 +133,7 @@ typedef struct
     void (*Init)(void);                                 //初始化
     void (*Measure)(void);                              //测量温压
     float (*GetTempMag)(uint16_t);                      //获取磁控管温度
-    ubool_t (*PressSensorZero)(void);                   //压力传感器调零
+    ubool_t(*PressSensorZero)(void);                   //压力传感器调零
 } TPSensor_t;
 
 /* extern variables-----------------------------------------------------------*/

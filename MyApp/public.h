@@ -50,21 +50,23 @@
   *                 us          unsigned short(uint16_t)
   *                 ul          unsigned long(uint32_t)
   *                 ub          (ubool_t)User-defined
-  
+
   ******************************************************************************
   */
-/* Header */
+  /* Header */
 #ifndef __PUBLIC_H_
 #define __PUBLIC_H_
 #include "myapp.h"
 /* Public define-------------------------------------------------------------*/
+#define LOG_BOOL(name, cond)  Log_printf(TMPry.ubLogFun, "%-20s:%s\r\n", name, (cond) ? "On" : "Off")
+#define LOG_OKNG(name, cond)  Log_printf(TMPry.ubLogFun, "%-20s:%s\r\n", name, (cond) ? "OK" : "NG")
 //定义下位机软件固件版本号
-static const char TMVER[28]="TANK-MAX-V2.3.8-20250911"; 
+static const char TMVER[28] = "TANK-MAX-V2.3.8-20250911";
 //20250911-v2.3.8更新内容1-初始位置增加泄压阀位置为开的状态条件；2-泄压流程完成增加泄压阀位置为开的状态条件；3-更新AT24存储的默认参数，保持与上位机一致
 //20250407上位机发送开始加热指令之前发送一次上位机状态指令，之后，每三秒种发送上位机状态指令
 //20250327上位机发送开始加热指令之前发送一次上位机状态指令，之后，每一秒种发送上位机状态指令
 //20250316升温速率由每一分钟检测频率修改为每两分钟
-static const char TMSN[18]="PS1217B292xxxx";      //26沈阳化工研究院PS1217B29270002苏州海关xxx28苏州质检院 PS1217B29300001武汉海关
+static const char TMSN[18] = "PS1217B292xxxx";      //26沈阳化工研究院PS1217B29270002苏州海关xxx28苏州质检院 PS1217B29300001武汉海关
 #define pubHUART_DEBUG      (USART1)              //串口输出printf (ch340)
 //以下定义AT24-EEPROM各功能参数的地址
 #define pubAT24MAX_ADDR     ((uint16_t)65535)     //AT24 EEPROM 的最大地址
@@ -136,41 +138,41 @@ static const char TMSN[18]="PS1217B292xxxx";      //26沈阳化工研究院PS1217B29270
           }while(0)
 
 //定义枚举类型 -> TRUE/FALSE位
-typedef enum 
+typedef enum
 {
-  FALSE = 0U, 
-  TRUE = !FALSE
+    FALSE = 0U,
+    TRUE = !FALSE
 } ubool_t;
 
-typedef enum 
+typedef enum
 {
-  FAILED = 0U, 
-  PASSED = !FAILED
+    FAILED = 0U,
+    PASSED = !FAILED
 } TestStatus_t;
 
 //定义枚举类型-> BIT位
 typedef enum
 {
-    BIT0=(uint8_t)(0x01 << 0),
-    BIT1=(uint8_t)(0x01 << 1),
-    BIT2=(uint8_t)(0x01 << 2),
-    BIT3=(uint8_t)(0x01 << 3),
-    BIT4=(uint8_t)(0x01 << 4),
-    BIT5=(uint8_t)(0x01 << 5),
-    BIT6=(uint8_t)(0x01 << 6),
-    BIT7=(uint8_t)(0x01 << 7),
-    
-    
+    BIT0 = (uint8_t)(0x01 << 0),
+    BIT1 = (uint8_t)(0x01 << 1),
+    BIT2 = (uint8_t)(0x01 << 2),
+    BIT3 = (uint8_t)(0x01 << 3),
+    BIT4 = (uint8_t)(0x01 << 4),
+    BIT5 = (uint8_t)(0x01 << 5),
+    BIT6 = (uint8_t)(0x01 << 6),
+    BIT7 = (uint8_t)(0x01 << 7),
+
+
 }BIT_t;
 //定义枚举类型-> 模拟I2C协议的应答信号
 typedef enum
- {
-     ACK=GPIO_PIN_RESET,
-     NACK=GPIO_PIN_SET,
- 
- }ACK_enum_t;
- 
- 
+{
+    ACK = GPIO_PIN_RESET,
+    NACK = GPIO_PIN_SET,
+
+}ACK_enum_t;
+
+
 //定义仪器属性结构体
 typedef struct
 {
@@ -207,18 +209,17 @@ typedef struct
     ubool_t(*EnergyPlatChk)(void);      //Energy plateform check 能源平台检测
     ubool_t(*OriginPosChk)(void);       //Original position check 初始位置检测
     ubool_t(*EnHeating)(void);          //检测是否可以加热
-    void(*SVChk)(void);                 //传感器Sensor-电磁阀Valve检测
     ubool_t(*ClosePosChk)(void);        //Close position check 闭合位置检测
     ubool_t(*ChgPosChk)(void);          //Charge Position Check 加压位置检测
-    void (*vGetStartTime)(uint32_t*,uint32_t*);                         //获取起始时间
-    void (*vGetIntervalTime)(uint32_t,uint32_t,uint32_t*,uint32_t*);    //获取时间间隔 
-    
+    void (*vGetStartTime)(uint32_t*, uint32_t*);                         //获取起始时间
+    void (*vGetIntervalTime)(uint32_t, uint32_t, uint32_t*, uint32_t*);    //获取时间间隔 
+
 }TMPry_t;
 
 extern TMPry_t TMPry;
 
 
-    
+
 /* extern variables-----------------------------------------------------------*/
 
 

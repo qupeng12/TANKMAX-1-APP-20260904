@@ -13,7 +13,7 @@
   *                 针对V1电路板，程序里面对GPIO设置为SET为不得电，RESET为得电（V2电路相反）
   ******************************************************************************
   */
-/* Header */
+  /* Header */
 
 #ifndef __CYLDRAIN_H__
 #define __CYLDRAIN_H__
@@ -34,9 +34,6 @@
 #define COM_DISCHARGEOFF_ON()           (HAL_GPIO_WritePin(DischargeOff_Valve_GPIO_Port,DischargeOff_Valve_Pin,GPIO_PIN_SET))             //打开指令：关闭泄压阀
 #define COM_DISCHARGEOFF_OFF()          (HAL_GPIO_WritePin(DischargeOff_Valve_GPIO_Port,DischargeOff_Valve_Pin,GPIO_PIN_RESET))           //关闭指令：关闭泄压阀
 
-//定义枚举类型
-
-            
 //定义结构体类型
 typedef struct
 {
@@ -59,12 +56,12 @@ typedef struct
     uint8_t ucPressCnt;                        //泄压流程中用于记录相对压力小于或等于0后的次数
     uint16_t usTimeOut;                        //泄压流程超时时间设定
     uint16_t usTimeDelay;                      //泄压流程延时定时器，单位秒（当相对压力小于零后倒计时）
-    ubool_t (*ChkOpenOk)(void);                //检测气缸打开是否达到
-    ubool_t (*ChkCloseOk)(void);               //检测气缸关闭是否达到
-    ubool_t (*DisChargeOn)(void);              //打开泄压
-    ubool_t (*DisChargeOff)(void);             //关闭泄压
-    ubool_t (*DisChargePrs)(void);             //泄压流程
-    ubool_t (*DisChargeFoe)(void);             //强制泄压
+    ubool_t(*ChkOpenOk)(void);                //检测气缸打开是否达到
+    ubool_t(*ChkCloseOk)(void);               //检测气缸关闭是否达到
+    ubool_t(*DisChargeOn)(void);              //打开泄压
+    ubool_t(*DisChargeOff)(void);             //关闭泄压
+    ubool_t(*DisChargePrs)(void);             //泄压流程
+    ubool_t(*DisChargeFoe)(void);             //强制泄压
 } CylDrain_t;
 
 /* extern variables-----------------------------------------------------------*/

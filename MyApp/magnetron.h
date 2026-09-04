@@ -41,7 +41,7 @@
   *(*)例如PSC=72'-1,ARR=1000-1->Tout=1000*72/72000000=0.001s频率是周期的倒数1/0.001=1000Hz即1KHz
   ******************************************************************************
   */
-/* Header */
+  /* Header */
 #ifndef __MAGNETRON_H__
 #define __MAGNETRON_H__
 
@@ -131,13 +131,13 @@ typedef struct
 {
     uint16_t Sv;                        //目标温度
     float Pv;                           //当前测量温度，存在小数
-    
+
     float Kp;                           //比例项系数
     float Ki;                           //积分项系数
-    
+
     float T;                            //采样时间间隔
     float Ti;                           //积分时间系数
-    
+
     float SEk;                          //累计误差
     float Ka;                           //新增1
     float Kb;                           //新增2
@@ -147,9 +147,6 @@ typedef struct
     int Pout;                           //比例项输出
     int Iout;                           //积分项输出
     int Rout;                           //总输出
-
-    float TmpRout;                      //调试观察用
-    float Tmp;                          //调试观察用
 }Pid_t;
 /* extern variables-----------------------------------------------------------*/
 extern Magnetron_t  Magnetron;

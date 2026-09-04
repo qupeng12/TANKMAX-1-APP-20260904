@@ -12,7 +12,7 @@
   *                 ：低电平有异物，高电平正常
   ******************************************************************************
   */
-/* Header */
+  /* Header */
 #ifndef __ISENSOR_H__
 #define __ISENSOR_H__
 
@@ -21,16 +21,12 @@
 //宏定义
 #define ISENSOR_ACT()      (HAL_GPIO_ReadPin(ISensor_Err_GPIO_Port,ISensor_Err_Pin)==GPIO_PIN_RESET)            //低电平有异物
 
-//定义枚举类型
-
-
 //定义结构体类型
 typedef struct
 {
     ubool_t ubTreat;                                  //FALSE-不需要处理；TRUE-需要处理
     ubool_t ubErr;                                    //FALSE-无故障；TRUE-故障
-    ubool_t (*ISensorChk)(void);                      //检查红外传感器状态
-  
+    ubool_t(*ISensorChk)(void);                      //检查红外传感器状态
 } ISensor_t;
 
 /* extern variables-----------------------------------------------------------*/

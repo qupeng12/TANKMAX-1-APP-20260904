@@ -1,0 +1,6 @@
+tool: AC5
+fileName: 'V3.0-HAL-FRAME-PWM-Heating.map'
+elfName: 'V3.0-HAL-FRAME-PWM-Heating.axf'
+compilerName: 'ARM Compiler'
+compilerFullName: 'Component: ARM Compiler 5.06 update 7 (build 960)'
+compilerPath: 'C:\Keil_v5\ARM\ARMCCv506u7\bin\armcc.exe'

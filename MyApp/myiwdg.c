@@ -8,34 +8,33 @@
   * @Version        :1.0
   * @Author         :George.Xie.
   * @Date           :2025.01
-  * @note           
-  *                 
-  *                 
+  * @note
+  *
+  *
   ******************************************************************************
   */
-/* Header */
-/* Includes ------------------------------------------------------------------*/
+  /* Header */
+  /* Includes ------------------------------------------------------------------*/
 #include "myapp.h"
 
 /* Private define-------------------------------------------------------------*/
 
 /* Private variables----------------------------------------------------------*/
 
-/* Private function prototypes------------------------------------------------*/  
+/* Private function prototypes------------------------------------------------*/
 static void FeedDog(void);
 
 /* Public variables-----------------------------------------------------------*/
-MyIWDG_t MyIWDG = 
+MyIWDG_t MyIWDG =
 {
     TRUE,
     FeedDog
-};    
-
+};
 /*
     * @name   FeedDog
     * @brief  Î¹¹·
     * @param  None
-    * @retval None      
+    * @retval None
 */
 static void FeedDog(void)
 {

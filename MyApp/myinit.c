@@ -8,37 +8,36 @@
   * @Version        :1.0
   * @Author         :George.Xie.
   * @Date           :2023.06
-  * @note           
+  * @note
   ******************************************************************************
   */
-/* Header */
-/* Includes ------------------------------------------------------------------*/
+  /* Header */
+  /* Includes ------------------------------------------------------------------*/
 #include "myapp.h"
 
 /* Private define-------------------------------------------------------------*/
 
 /* Private variables----------------------------------------------------------*/
-static void Peripheral_Set(void); 
+static void Peripheral_Set(void);
 
 /* Public variables-----------------------------------------------------------*/
-MyInit_t MyInit = 
+MyInit_t MyInit =
 {
     Peripheral_Set
 };
 
-/* Private function prototypes------------------------------------------------*/      
+/* Private function prototypes------------------------------------------------*/
 
 
 /*
-	* @name   Peripheral_Set
-	* @brief  外设设置
-	* @param  None
-	* @retval None      
+    * @name   Peripheral_Set
+    * @brief  外设设置
+    * @param  None
+    * @retval None
 */
 static void Peripheral_Set()
 {
-
-    Log_printf(TMPry.ubLogFun,"*****************TANK-MAX-APP*****************\r\n");
+    Log_printf(TMPry.ubLogFun, "*****************TANK-MAX-APP*****************\r\n");
 
     Timer6.Timer6_Start_IT();                                           //启动硬件定时器
     //1-CPU运行时间-启动定时器7用于统计CPU运行时间(不需要注释以下一行)
@@ -54,7 +53,7 @@ static void Peripheral_Set()
     //流量传感器初始化
     FlowSensor.Init();
     //状态指示灯显示蓝色
-    LightLed.RGB(0,0,255);//蓝色检修
+    LightLed.RGB(0, 0, 255);//蓝色检修
     //AT24 EEPROM芯片初始化
     AT24.Init();
 }

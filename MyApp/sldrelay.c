@@ -11,9 +11,9 @@
   * @note           :控制固态继电器
   ******************************************************************************
   */
-/* Header */
+  /* Header */
 
-/* Includes ------------------------------------------------------------------*/
+  /* Includes ------------------------------------------------------------------*/
 #include "myapp.h"
 
 /* Private define-------------------------------------------------------------*/
@@ -25,7 +25,7 @@ static void WavePowerOn(void);                        //打开微波电源
 static void WavePowerOff(void);                       //关闭微波电源
 /* Public variables-----------------------------------------------------------*/
 
-SldRelay_t  SldRelay = 
+SldRelay_t  SldRelay =
 {
     FALSE,          //ubool_t ubWavePowerOnTreat;         //打开微波电源指令 需要处理
     FALSE,          //ubool_t ubWavePowerOffTreat;        //关闭微波电源指令  需要处理
@@ -34,14 +34,14 @@ SldRelay_t  SldRelay =
 
 };
 
-/* Private function prototypes------------------------------------------------*/     
+/* Private function prototypes------------------------------------------------*/
 
 
 /*
     * @name   WavePowerOn
     * @brief  打开微波电源
-    * @param  None 
-    * @retval None      
+    * @param  None
+    * @retval None
 */
 static void WavePowerOn(void)
 {
@@ -52,8 +52,8 @@ static void WavePowerOn(void)
 /*
     * @name   WavePowerOff
     * @brief  关闭微波电源
-    * @param  None 
-    * @retval None      
+    * @param  None
+    * @retval None
 */
 static void WavePowerOff(void)
 {

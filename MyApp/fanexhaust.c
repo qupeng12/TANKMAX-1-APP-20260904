@@ -11,9 +11,9 @@
   * @note           :控制风机
   ******************************************************************************
   */
-/* Header */
+  /* Header */
 
-/* Includes ------------------------------------------------------------------*/
+  /* Includes ------------------------------------------------------------------*/
 #include "myapp.h"
 
 /* Private define-------------------------------------------------------------*/
@@ -24,7 +24,7 @@ static void ExhaustChk(void);                       //检测风机状态
 static void ExhaustOn(void);                        //打开风机
 static void ExhaustOff(void);                       //关闭风机
 /* Public variables-----------------------------------------------------------*/
-FanExhaust_t  FanExhaust = 
+FanExhaust_t  FanExhaust =
 {
     0,          //uint8_t ucNumOK;                    //正常计数器
     0,          //uint8_t ucNumNG;                    //异常计数器
@@ -38,68 +38,68 @@ FanExhaust_t  FanExhaust =
     ExhaustOff  //void (*ExhaustOff)(void);           //关闭风机
 };
 
-/* Private function prototypes------------------------------------------------*/      
+/* Private function prototypes------------------------------------------------*/
 
 /*
     * @name   ExhaustChk
     * @brief  检测风机状态
-    * @param  None                                  
-    * @retval None      
+    * @param  None
+    * @retval None
 */
 static void ExhaustChk(void)
 {
-//    Log_printf(TMPry.ubLogFun,"FanExhaust.ucNumOK:%d---FanExhaust.ucNumNG:%d\r\n",FanExhaust.ucNumOK,FanExhaust.ucNumNG);
-    if(EXHAUST_ACT())           //正常
+    //    Log_printf(TMPry.ubLogFun,"FanExhaust.ucNumOK:%d---FanExhaust.ucNumNG:%d\r\n",FanExhaust.ucNumOK,FanExhaust.ucNumNG);
+    if(EXHAUST_ACT())           //正常  PF15
     {
-        FanExhaust.ucNumNG=0;                    //只要正常一次，对异常次数统计清零
+        FanExhaust.ucNumNG = 0;                    //只要正常一次，对异常次数统计清零
         FanExhaust.ucNumOK++;
-        if(FanExhaust.ucNumOK>fanNUM)
+        if(FanExhaust.ucNumOK > fanNUM)
         {
-            FanExhaust.ubErr=FALSE;
-            FanExhaust.ucNumOK=0;
+            FanExhaust.ubErr = FALSE;
+            FanExhaust.ucNumOK = 0;
         }
     }
     else   //异常
     {
-        FanExhaust.ucNumOK=0;                    //只要异常一次，对正常次数统计清零
-//        Log_printf(TMPry.ubLogFun,"风扇堵转%d\r\n",FanExhaust.ucNumNG);
+        FanExhaust.ucNumOK = 0;                    //只要异常一次，对正常次数统计清零
+        //        Log_printf(TMPry.ubLogFun,"风扇堵转%d\r\n",FanExhaust.ucNumNG);
         FanExhaust.ucNumNG++;
-        if(FanExhaust.ucNumNG>fanNUM)
+        if(FanExhaust.ucNumNG > fanNUM)
         {
 
-            FanExhaust.ubErr=TRUE;
-            FanExhaust.ucNumNG=0;
+            FanExhaust.ubErr = TRUE;
+            FanExhaust.ucNumNG = 0;
         }
     }
 
-        
+
 
 }
 
 /*
     * @name   ExhaustOn
-    * @brief  打开风机
-    * @param  None 
-    * @retval None      
+    * @brief  打开风机  PF11、PF12
+    * @param  None
+    * @retval None
 */
 static void ExhaustOn(void)
 {
     COM_EXHAUST_ON();
-    FanExhaust.ubValve=TRUE;
+    FanExhaust.ubValve = TRUE;
 
 }
 
 /*
     * @name   ExhaustOff
-    * @brief  关闭风机
-    * @param  None 
-    * @retval None      
+    * @brief  关闭风机  PF11、PF12
+    * @param  None
+    * @retval None
 */
 static void ExhaustOff(void)
 {
 
     COM_EXHAUST_OFF();
-    FanExhaust.ubValve=FALSE;
+    FanExhaust.ubValve = FALSE;
 
 }
 /********************************************************

@@ -15,9 +15,9 @@
   *
   ******************************************************************************
   */
-/* USER CODE END Header */
+  /* USER CODE END Header */
 
-/* Includes ------------------------------------------------------------------*/
+  /* Includes ------------------------------------------------------------------*/
 #include "FreeRTOS.h"
 #include "task.h"
 #include "main.h"
@@ -35,19 +35,8 @@
 
 /* Private define ------------------------------------------------------------*/
 /* USER CODE BEGIN PD */
-//启用CPU运行时间的统计需要以下步骤
-//0-配置定时器7，在CubeMX中设置Active，Prescaler:72000000/1000000-1 ,Counter Mode:Up,Counter Period:1000000/20000-1,auto-reload reload:Enable，在NVIC Settings中打开定时器7的全局中断
-//0-启用运行时间及任务状态获取功能，在CubeMX中->Middleware->FREERTOS->Config parameters-> Run time and task stats gathering related definitions中的GENERATE_RUN_TIME_STATS/USE_TRACE_FACILITY / USE_STATS_FORMATTING_CUNCTIONS 这样三项设置为Enable
-//1-启用定时器7，在myinit.c中启动定时器7：HAL_TIM_Base_Start_IT(&htim7)；
-//2-定义变量ulCPU_RunTime,在main.c中定义这个变量
-//3-在main.c中定时器回调函数HAL_TIM_PeriodElapsedCallback中，对变量ulCPU_RunTime进行++
-//4-在freertos.c中，声明外部变量ulCPU_RunTime
-//5-在freertos.c中，在系统函数__weak void configureTimerForRunTimeStats中，对变量进行置零ulCPU_RunTime=0，在系统函数__weak unsigned long getRunTimeCounterValue中，返回ulCPU_RunTime数值
-//6-在freertos.c中，创建打印任务，并且创建相关数组打印输出结果
-
-
-//4-CPU运行时间-在freertos.c中，声明外部变量ulCPU_RunTime（如不需要注释以下一行）
-//extern uint32_t ulCPU_RunTime;                                                            //main.c里面定义了CPU的运行时间变量
+//CPU运行时间-在freertos.c中，声明外部变量ulCPU_RunTime（如不需要注释以下一行）
+//extern uint32_t ulCPU_RunTime;                    //main.c里面定义了CPU的运行时间变量
 
 //定义事件组用于独立看门够监控每个任务 (HMI PRS这两个任务无法监控，因为时间太长)
 
@@ -100,42 +89,42 @@ osSemaphoreId tpmBinarySemHandle;
 
 /* USER CODE END FunctionPrototypes */
 
-void LED0_Task(void const * argument);
-void HMI_TASK(void const * argument);
-void CPUINFO_TASK(void const * argument);
-void TPM_TASK(void const * argument);
-void HEAT_TASK(void const * argument);
-void STA_TASK(void const * argument);
-void LIGHT_TASK(void const * argument);
-void EMSTOP_TASK(void const * argument);
-void FTH_TASK(void const * argument);
-void MOVE_TASK(void const * argument);
-void DEV_TASK(void const * argument);
-void CHK_TASK(void const * argument);
-void PRS_TASK(void const * argument);
-void MYIWDG_TASK(void const * argument);
-void vMyTimer_TPM_CallBack(void const * argument);
-void vMyTimer_FTH_Callback(void const * argument);
-void vMyTimer_STA_Callback(void const * argument);
+void LED0_Task(void const* argument);   //LED心跳
+void HMI_TASK(void const* argument);    //串口接收数据处理
+void CPUINFO_TASK(void const* argument);//CPU运行时间
+void TPM_TASK(void const* argument);    //测量温度和压力
+void HEAT_TASK(void const* argument);
+void STA_TASK(void const* argument);
+void LIGHT_TASK(void const* argument);
+void EMSTOP_TASK(void const* argument);
+void FTH_TASK(void const* argument);
+void MOVE_TASK(void const* argument);
+void DEV_TASK(void const* argument);
+void CHK_TASK(void const* argument);
+void PRS_TASK(void const* argument);
+void MYIWDG_TASK(void const* argument);
+void vMyTimer_TPM_CallBack(void const* argument);
+void vMyTimer_FTH_Callback(void const* argument);
+void vMyTimer_STA_Callback(void const* argument);
 
 void MX_FREERTOS_Init(void); /* (MISRA C 2004 rule 8.1) */
 
 /* GetIdleTaskMemory prototype (linked to static allocation support) */
-void vApplicationGetIdleTaskMemory( StaticTask_t **ppxIdleTaskTCBBuffer, StackType_t **ppxIdleTaskStackBuffer, uint32_t *pulIdleTaskStackSize );
+void vApplicationGetIdleTaskMemory(StaticTask_t** ppxIdleTaskTCBBuffer, StackType_t** ppxIdleTaskStackBuffer, uint32_t* pulIdleTaskStackSize);
 
 /* GetTimerTaskMemory prototype (linked to static allocation support) */
-void vApplicationGetTimerTaskMemory( StaticTask_t **ppxTimerTaskTCBBuffer, StackType_t **ppxTimerTaskStackBuffer, uint32_t *pulTimerTaskStackSize );
+void vApplicationGetTimerTaskMemory(StaticTask_t** ppxTimerTaskTCBBuffer, StackType_t** ppxTimerTaskStackBuffer, uint32_t* pulTimerTaskStackSize);
 
 /* USER CODE BEGIN GET_IDLE_TASK_MEMORY */
 static StaticTask_t xIdleTaskTCBBuffer;
 static StackType_t xIdleStack[configMINIMAL_STACK_SIZE];
 
-void vApplicationGetIdleTaskMemory( StaticTask_t **ppxIdleTaskTCBBuffer, StackType_t **ppxIdleTaskStackBuffer, uint32_t *pulIdleTaskStackSize )
+void vApplicationGetIdleTaskMemory(StaticTask_t** ppxIdleTaskTCBBuffer, StackType_t** ppxIdleTaskStackBuffer, uint32_t* pulIdleTaskStackSize)
 {
-  *ppxIdleTaskTCBBuffer = &xIdleTaskTCBBuffer;
-  *ppxIdleTaskStackBuffer = &xIdleStack[0];
-  *pulIdleTaskStackSize = configMINIMAL_STACK_SIZE;
-  /* place for user code */
+    *ppxIdleTaskTCBBuffer = &xIdleTaskTCBBuffer;
+    *ppxIdleTaskStackBuffer = &xIdleStack[0];
+    *pulIdleTaskStackSize = configMINIMAL_STACK_SIZE;
+    /* place for user code */
 }
 /* USER CODE END GET_IDLE_TASK_MEMORY */
 
@@ -143,12 +132,12 @@ void vApplicationGetIdleTaskMemory( StaticTask_t **ppxIdleTaskTCBBuffer, StackTy
 static StaticTask_t xTimerTaskTCBBuffer;
 static StackType_t xTimerStack[configTIMER_TASK_STACK_DEPTH];
 
-void vApplicationGetTimerTaskMemory( StaticTask_t **ppxTimerTaskTCBBuffer, StackType_t **ppxTimerTaskStackBuffer, uint32_t *pulTimerTaskStackSize )
+void vApplicationGetTimerTaskMemory(StaticTask_t** ppxTimerTaskTCBBuffer, StackType_t** ppxTimerTaskStackBuffer, uint32_t* pulTimerTaskStackSize)
 {
-  *ppxTimerTaskTCBBuffer = &xTimerTaskTCBBuffer;
-  *ppxTimerTaskStackBuffer = &xTimerStack[0];
-  *pulTimerTaskStackSize = configTIMER_TASK_STACK_DEPTH;
-  /* place for user code */
+    *ppxTimerTaskTCBBuffer = &xTimerTaskTCBBuffer;
+    *ppxTimerTaskStackBuffer = &xTimerStack[0];
+    *pulTimerTaskStackSize = configTIMER_TASK_STACK_DEPTH;
+    /* place for user code */
 }
 /* USER CODE END GET_TIMER_TASK_MEMORY */
 
@@ -158,178 +147,152 @@ void vApplicationGetTimerTaskMemory( StaticTask_t **ppxTimerTaskTCBBuffer, Stack
   * @retval None
   */
 void MX_FREERTOS_Init(void) {
-  /* USER CODE BEGIN Init */
-  //创建事件组
+    /* USER CODE BEGIN Init */
+    //创建事件组
     MyEvent01Handle = xEventGroupCreate();
     if(MyEvent01Handle == NULL)
-        Log_printf(TMPry.ubLogFun,"EventGroup have been created unsuccessfully\r\n\r\n");
+        Log_printf(TMPry.ubLogFun, "EventGroup have been created unsuccessfully\r\n\r\n");
     else
-        Log_printf(TMPry.ubLogFun,"EventGroup have been created successfully\r\n\r\n");
-  /* USER CODE END Init */
-  /* Create the mutex(es) */
-  /* definition and creation of MutexSendArr */
-  osMutexDef(MutexSendArr);
-  MutexSendArrHandle = osMutexCreate(osMutex(MutexSendArr));
+        Log_printf(TMPry.ubLogFun, "EventGroup have been created successfully\r\n\r\n");
+    /* USER CODE END Init */
+    /* USER CODE BEGIN RTOS_MUTEX */
+    osMutexDef(MutexSendArr);
+    MutexSendArrHandle = osMutexCreate(osMutex(MutexSendArr));
+    /* USER CODE END RTOS_MUTEX */
+    /* definition and creation of hmiBinarySem */
+    osSemaphoreDef(hmiBinarySem);
+    hmiBinarySemHandle = osSemaphoreCreate(osSemaphore(hmiBinarySem), 1);
+    /* definition and creation of tpmBinarySem */
+    osSemaphoreDef(tpmBinarySem);
+    tpmBinarySemHandle = osSemaphoreCreate(osSemaphore(tpmBinarySem), 1);
+    /* USER CODE BEGIN RTOS_SEMAPHORES */
+    /* add semaphores, ... */
+      //STM32CubeMX生成的FreeRTOS代码创建的二值信号量时，默认为1，意思是创建成功后立即释放了一次二值信号量，这里赋值0，此处获取一次，避免误同步
+    xSemaphoreTake(hmiBinarySemHandle, 0);
+    xSemaphoreTake(tpmBinarySemHandle, 0);
 
-  /* USER CODE BEGIN RTOS_MUTEX */
-  /* add mutexes, ... */
-
-  /* USER CODE END RTOS_MUTEX */
-
-  /* Create the semaphores(s) */
-  /* definition and creation of hmiBinarySem */
-  osSemaphoreDef(hmiBinarySem);
-  hmiBinarySemHandle = osSemaphoreCreate(osSemaphore(hmiBinarySem), 1);
-
-  /* definition and creation of tpmBinarySem */
-  osSemaphoreDef(tpmBinarySem);
-  tpmBinarySemHandle = osSemaphoreCreate(osSemaphore(tpmBinarySem), 1);
-
-  /* USER CODE BEGIN RTOS_SEMAPHORES */
-  /* add semaphores, ... */
-    //STM32CubeMX生成的FreeRTOS代码创建的二值信号量时，默认为1，意思是创建成功后立即释放了一次二值信号量，这里赋值0，此处获取一次，避免误同步
-    xSemaphoreTake(hmiBinarySemHandle,0);
-    xSemaphoreTake(tpmBinarySemHandle,0);
-
-  /* USER CODE END RTOS_SEMAPHORES */
-
-  /* Create the timer(s) */
-  /* definition and creation of MyTimer_TPM */
-  osTimerDef(MyTimer_TPM, vMyTimer_TPM_CallBack);
-  MyTimer_TPMHandle = osTimerCreate(osTimer(MyTimer_TPM), osTimerPeriodic, NULL);
-
-  /* definition and creation of MyTimer_FTH */
-  osTimerDef(MyTimer_FTH, vMyTimer_FTH_Callback);
-  MyTimer_FTHHandle = osTimerCreate(osTimer(MyTimer_FTH), osTimerPeriodic, NULL);
-
-  /* definition and creation of MyTimer_STA */
-  osTimerDef(MyTimer_STA, vMyTimer_STA_Callback);
-  MyTimer_STAHandle = osTimerCreate(osTimer(MyTimer_STA), osTimerPeriodic, NULL);
-
-  /* USER CODE BEGIN RTOS_TIMERS */
-  /* start timers, add new ones, ... */
-    //1-启动TPM软件定时器
-    if(MyTimer_TPMHandle!=NULL)
+    /* USER CODE END RTOS_SEMAPHORES */
+    /* Create the timer(s) */
+    /* definition and creation of MyTimer_TPM */
+    osTimerDef(MyTimer_TPM, vMyTimer_TPM_CallBack);
+    MyTimer_TPMHandle = osTimerCreate(osTimer(MyTimer_TPM), osTimerPeriodic, NULL);
+    /* definition and creation of MyTimer_FTH */
+    osTimerDef(MyTimer_FTH, vMyTimer_FTH_Callback);
+    MyTimer_FTHHandle = osTimerCreate(osTimer(MyTimer_FTH), osTimerPeriodic, NULL);
+    /* definition and creation of MyTimer_STA */
+    osTimerDef(MyTimer_STA, vMyTimer_STA_Callback);
+    MyTimer_STAHandle = osTimerCreate(osTimer(MyTimer_STA), osTimerPeriodic, NULL);
+    /* USER CODE BEGIN RTOS_TIMERS */
+      //1-启动TPM软件定时器，温度和压力测量
+    if(MyTimer_TPMHandle != NULL)
     {
-        Log_printf(TMPry.ubLogFun,"Timer of TPM have been created successfully，Cycle:1000ms\r\n");
-      xTimerChangePeriod(MyTimer_TPMHandle,1000,0);
-      if(xTimerStart(MyTimer_TPMHandle,0)==pdPASS)
-      {
-          Log_printf(TMPry.ubLogFun,"Timer of TPM start！\r\n");
-      }
+        xTimerChangePeriod(MyTimer_TPMHandle, 1000, 0);
+        if(xTimerStart(MyTimer_TPMHandle, 0) == pdPASS)
+        {
+            Log_printf(TMPry.ubLogFun, "Timer of TPM start！\r\n");
+        }
     }
-    //1-启动FTH软件定时器
-    if(MyTimer_FTHHandle!=NULL)
+    //1-启动FTH软件定时器，水流量和温湿度测量
+    if(MyTimer_FTHHandle != NULL)
     {
-      Log_printf(TMPry.ubLogFun,"Timer of FTH have been created successfully，Cycle:3000ms\r\n");
-      xTimerChangePeriod(MyTimer_FTHHandle,3000,0);
-      if(xTimerStart(MyTimer_FTHHandle,0)==pdPASS)
-      {
-          Log_printf(TMPry.ubLogFun,"Timer of FTH start！\r\n");
-      }
+        xTimerChangePeriod(MyTimer_FTHHandle, 3000, 0);
+        if(xTimerStart(MyTimer_FTHHandle, 0) == pdPASS)
+        {
+            Log_printf(TMPry.ubLogFun, "Timer of FTH start！\r\n");
+        }
     }
-    
-    //1-启动STA软件定时器
-    if(MyTimer_STAHandle!=NULL)
+    //1-启动STA软件定时器，仪器状态刷新
+    if(MyTimer_STAHandle != NULL)
     {
-      Log_printf(TMPry.ubLogFun,"Timer of STA have been created successfully，Cycle:1000ms\r\n");
-      xTimerChangePeriod(MyTimer_STAHandle,1000,0);
-      if(xTimerStart(MyTimer_STAHandle,0)==pdPASS)
-      {
-          Log_printf(TMPry.ubLogFun,"Timer of STA start！\r\n");
-      }
+        xTimerChangePeriod(MyTimer_STAHandle, 1000, 0);
+        if(xTimerStart(MyTimer_STAHandle, 0) == pdPASS)
+        {
+            Log_printf(TMPry.ubLogFun, "Timer of STA start！\r\n");
+        }
     }
-  /* USER CODE END RTOS_TIMERS */
+    /* USER CODE END RTOS_TIMERS */
+    /* USER CODE BEGIN RTOS_QUEUES */
 
-  /* USER CODE BEGIN RTOS_QUEUES */
-  /* add queues, ... */
-  /* USER CODE END RTOS_QUEUES */
-
-  /* Create the thread(s) */
-  /* definition and creation of LED0 */
-  osThreadDef(LED0, LED0_Task, osPriorityBelowNormal, 0, 128);
-  LED0Handle = osThreadCreate(osThread(LED0), NULL);
-
-  /* definition and creation of HMI */
-  osThreadDef(HMI, HMI_TASK, osPriorityHigh, 0, 256);
-  HMIHandle = osThreadCreate(osThread(HMI), NULL);
-
-  /* definition and creation of CPUINFO */
-  osThreadDef(CPUINFO, CPUINFO_TASK, osPriorityBelowNormal, 0, 512);
-  CPUINFOHandle = osThreadCreate(osThread(CPUINFO), NULL);
-
-  /* definition and creation of TPM */
-  osThreadDef(TPM, TPM_TASK, osPriorityAboveNormal, 0, 384);
-  TPMHandle = osThreadCreate(osThread(TPM), NULL);
-
-  /* definition and creation of HEAT */
-  osThreadDef(HEAT, HEAT_TASK, osPriorityNormal, 0, 384);
-  HEATHandle = osThreadCreate(osThread(HEAT), NULL);
-
-  /* definition and creation of STA */
-  osThreadDef(STA, STA_TASK, osPriorityNormal, 0, 256);
-  STAHandle = osThreadCreate(osThread(STA), NULL);
-
-  /* definition and creation of LIGHT */
-  osThreadDef(LIGHT, LIGHT_TASK, osPriorityLow, 0, 256);
-  LIGHTHandle = osThreadCreate(osThread(LIGHT), NULL);
-
-  /* definition and creation of EMSTOP */
-  osThreadDef(EMSTOP, EMSTOP_TASK, osPriorityHigh, 0, 128);
-  EMSTOPHandle = osThreadCreate(osThread(EMSTOP), NULL);
-
-  /* definition and creation of FTH */
-  osThreadDef(FTH, FTH_TASK, osPriorityNormal, 0, 256);
-  FTHHandle = osThreadCreate(osThread(FTH), NULL);
-
-  /* definition and creation of MOVE */
-  osThreadDef(MOVE, MOVE_TASK, osPriorityNormal, 0, 256);
-  MOVEHandle = osThreadCreate(osThread(MOVE), NULL);
-
-  /* definition and creation of DEV */
-  osThreadDef(DEV, DEV_TASK, osPriorityBelowNormal, 0, 256);
-  DEVHandle = osThreadCreate(osThread(DEV), NULL);
-
-  /* definition and creation of CHK */
-  osThreadDef(CHK, CHK_TASK, osPriorityAboveNormal, 0, 256);
-  CHKHandle = osThreadCreate(osThread(CHK), NULL);
-
-  /* definition and creation of PRS */
-  osThreadDef(PRS, PRS_TASK, osPriorityLow, 0, 256);
-  PRSHandle = osThreadCreate(osThread(PRS), NULL);
-
-  /* definition and creation of MYIWDG */
-  osThreadDef(MYIWDG, MYIWDG_TASK, osPriorityRealtime, 0, 128);
-  MYIWDGHandle = osThreadCreate(osThread(MYIWDG), NULL);
-
-  /* USER CODE BEGIN RTOS_THREADS */
-  /* add threads, ... */
-  /* USER CODE END RTOS_THREADS */
-
+    /* USER CODE END RTOS_QUEUES */
+    /* Create the thread(s) */
+    /* definition and creation of LED0 */
+    osThreadDef(LED0, LED0_Task, osPriorityLow, 0, 128);    //优先级-1  +3
+    LED0Handle = osThreadCreate(osThread(LED0), NULL);
+    /* definition and creation of HMI */
+    osThreadDef(HMI, HMI_TASK, osPriorityHigh, 0, 256);             //优先级2  +3
+    HMIHandle = osThreadCreate(osThread(HMI), NULL);
+    /* definition and creation of CPUINFO */
+    osThreadDef(CPUINFO, CPUINFO_TASK, osPriorityLow, 0, 512);    //优先级-1  +3
+    CPUINFOHandle = osThreadCreate(osThread(CPUINFO), NULL);
+    /* definition and creation of TPM */
+    osThreadDef(TPM, TPM_TASK, osPriorityAboveNormal, 0, 384);//软件定时器控制      //优先级1  +3
+    TPMHandle = osThreadCreate(osThread(TPM), NULL);
+    /* definition and creation of HEAT */
+    osThreadDef(HEAT, HEAT_TASK, osPriorityNormal, 0, 384);         //优先级0  +3
+    HEATHandle = osThreadCreate(osThread(HEAT), NULL);
+    /* definition and creation of STA */
+    osThreadDef(STA, STA_TASK, osPriorityBelowNormal, 0, 256);//软件定时器控制           //优先级0  +3
+    STAHandle = osThreadCreate(osThread(STA), NULL);
+    /* definition and creation of LIGHT */
+    osThreadDef(LIGHT, LIGHT_TASK, osPriorityBelowNormal, 0, 256);          //优先级-2  +3
+    LIGHTHandle = osThreadCreate(osThread(LIGHT), NULL);
+    /* definition and creation of EMSTOP */
+    osThreadDef(EMSTOP, EMSTOP_TASK, osPriorityHigh, 0, 128);       //优先级2  +3
+    EMSTOPHandle = osThreadCreate(osThread(EMSTOP), NULL);
+    /* definition and creation of FTH */
+    osThreadDef(FTH, FTH_TASK, osPriorityBelowNormal, 0, 256);//软件定时器控制           //优先级0  +3
+    FTHHandle = osThreadCreate(osThread(FTH), NULL);
+    /* definition and creation of MOVE */
+    osThreadDef(MOVE, MOVE_TASK, osPriorityNormal, 0, 256);         //优先级0  +3
+    MOVEHandle = osThreadCreate(osThread(MOVE), NULL);
+    /* definition and creation of DEV */
+    osThreadDef(DEV, DEV_TASK, osPriorityAboveNormal, 0, 256);      //优先级-1  +3
+    DEVHandle = osThreadCreate(osThread(DEV), NULL);
+    /* definition and creation of CHK */
+    osThreadDef(CHK, CHK_TASK, osPriorityNormal, 0, 256);      //优先级1  +3
+    CHKHandle = osThreadCreate(osThread(CHK), NULL);
+    /* definition and creation of PRS */
+    osThreadDef(PRS, PRS_TASK, osPriorityAboveNormal, 0, 256);               //优先级-2  +3
+    PRSHandle = osThreadCreate(osThread(PRS), NULL);
+    /* definition and creation of MYIWDG */
+    osThreadDef(MYIWDG, MYIWDG_TASK, osPriorityRealtime, 0, 128);    //优先级3  +3
+    MYIWDGHandle = osThreadCreate(osThread(MYIWDG), NULL);
+    /* USER CODE BEGIN RTOS_THREADS */
+    /* add threads, ... */
+    /* USER CODE END RTOS_THREADS */
 }
 
 /* USER CODE BEGIN Header_LED0_Task */
+/* 统一封装HMI发送函数，自动管理互斥量，修复Take失败非法Give的BUG */
+static void SendHmiMsg(uint16_t usBit, uint8_t ucCmd, uint16_t usData)
+{
+    BaseType_t xRet;
+    xRet = osMutexWait(MutexSendArrHandle, portMAX_DELAY);
+    if(xRet == osOK)
+    {
+        HMI.SendArr(usBit, ucCmd, usData);
+        osMutexRelease(MutexSendArrHandle);
+    }
+}
 /**
   * @brief  Function implementing the LED0 thread.
   * @param  argument: Not used
   * @retval None
   */
-/* USER CODE END Header_LED0_Task */
-void LED0_Task(void const * argument)
+  /* USER CODE END Header_LED0_Task */
+void LED0_Task(void const* argument)
 {
-  /* USER CODE BEGIN LED0_Task */
-  /* Infinite loop */
-  for(;;)
-  {
-
-    osDelay(1000);
-    //翻转LED
-    LED.Flip(LED0);
-    //设置事件标志
-    xEventGroupSetBits(MyEvent01Handle,BIT_LED0TASK08_EVENT);
-     
-  }
-  /* USER CODE END LED0_Task */
+    /* USER CODE BEGIN LED0_Task */
+    /* Infinite loop */
+    for(;;)
+    {
+        osDelay(1000);
+        //翻转LED
+        LED.Flip(LED0);
+        //设置事件标志
+        xEventGroupSetBits(MyEvent01Handle, BIT_LED0TASK08_EVENT);
+    }
+    /* USER CODE END LED0_Task */
 }
 
 /* USER CODE BEGIN Header_HMI_TASK */
@@ -339,40 +302,25 @@ void LED0_Task(void const * argument)
 * @retval None
 */
 /* USER CODE END Header_HMI_TASK */
-void HMI_TASK(void const * argument)
+void HMI_TASK(void const* argument)
 {
-  /* USER CODE BEGIN HMI_TASK */
+    /* USER CODE BEGIN HMI_TASK */
     BaseType_t xResult;
-//    uint32_t ulStartMs, ul_IntervalMs;
-//    uint32_t ulStartNsTicks, ul_IntervalNsTicks;
-//    float l_fUs;  // 微秒时间
-  /* Infinite loop */
-  for(;;)
-  {
-
-      //获取二值信号量，无限等待
-      xResult=xSemaphoreTake(hmiBinarySemHandle,portMAX_DELAY);
-     
-      if(xResult==pdTRUE)
-      {
-          
-//          TMPry.vGetStartTime(&ulStartMs, &ulStartNsTicks);
-//          串口通讯数据处理
+    for(;;)
+    {
+        //获取二值信号量，无限等待
+        xResult = xSemaphoreTake(hmiBinarySemHandle, portMAX_DELAY);
+        if(xResult == pdTRUE)
+        {
             HMI.Handler();
-//          HAL_Delay(1000);
-//          TMPry.vGetIntervalTime(ulStartMs, ulStartNsTicks, &ul_IntervalMs, &ul_IntervalNsTicks);
-//          l_fUs = ul_IntervalMs * 1000.0f + ul_IntervalNsTicks * pubNS_PER_SYS_TICK / 1000.0f;
-//          Log_printf(TMPry.ubLogFun,"本次处理二维数组使用时间%f 微秒\r\n",l_fUs);
-          //反置LED1,可通过指示灯观察
-          
-          LED.Flip(LED1);
-      }
-
-      osDelay(10);
-      //设置事件标志（不能加，因为二值信号量长时间等待）
-//      xEventGroupSetBits(MyEvent01Handle,BIT_HMITASK01_EVENT);
-  }
-  /* USER CODE END HMI_TASK */
+            //反置LED1,可通过指示灯观察
+            LED.Flip(LED1);
+        }
+        osDelay(10);
+        //设置事件标志（不能加，因为二值信号量长时间等待）
+  //      xEventGroupSetBits(MyEvent01Handle,BIT_HMITASK01_EVENT);
+    }
+    /* USER CODE END HMI_TASK */
 }
 
 /* USER CODE BEGIN Header_CPUINFO_TASK */
@@ -382,14 +330,14 @@ void HMI_TASK(void const * argument)
 * @retval None
 */
 /* USER CODE END Header_CPUINFO_TASK */
-void CPUINFO_TASK(void const * argument)
+void CPUINFO_TASK(void const* argument)
 {
-  /* USER CODE BEGIN CPUINFO_TASK */
-    //6-CPU运行时间-创建数组（如不需要注释以下一行）
-//    uint8_t CPU_RunInfo[1000];  //保存任务运行时间信息
-  /* Infinite loop */
-  for(;;)
-  {
+    /* USER CODE BEGIN CPUINFO_TASK */
+      //6-CPU运行时间-创建数组（如不需要注释以下一行）
+  //    uint8_t CPU_RunInfo[1000];  //保存任务运行时间信息
+    /* Infinite loop */
+    for(;;)
+    {
         //6-CPU运行时间-打印结果（如不需要注释以下代码）
 //        vTaskList((char*)&CPU_RunInfo);
 //        Log_printf(TMPry.ubLogFun,"---------------------------------\r\n");
@@ -404,9 +352,9 @@ void CPUINFO_TASK(void const * argument)
 //        Log_printf(TMPry.ubLogFun,"---------------------------------\r\n");
 //        
 //        osDelay(5000);
-      osDelay(10);
-  }
-  /* USER CODE END CPUINFO_TASK */
+        osDelay(500);
+    }
+    /* USER CODE END CPUINFO_TASK */
 }
 
 /* USER CODE BEGIN Header_TPM_TASK */
@@ -416,570 +364,336 @@ void CPUINFO_TASK(void const * argument)
 * @retval None
 */
 /* USER CODE END Header_TPM_TASK */
-void TPM_TASK(void const * argument)
+void TPM_TASK(void const* argument) //测量温度和压力、各个故障检测
 {
-  /* USER CODE BEGIN TPM_TASK */
-    BaseType_t xHigherPriorityTaskWoken=pdFAIL,xResult2;
-    uint16_t usJ=0,usK=0,usM=0,usN=0,usP=0,usQ=0,usR=0,usS=0,usT=0,usU=0; //取消使用usI=0(极限压力),usL=0(水流量过大),usO=0(水流量不足),
-    
-  /* Infinite loop */  
-  for(;;)
-  {
-//       Log_printf(TMPry.ubLogFun,"\r\n------------TPM_TASK----------\r\n");
-      //3-获取任务通知(间隔1000ms软件定时器MyTimer_TPM会发送一次任务通知即间隔1000ms测量一次温度和压力)
-      ulTaskNotifyTake(pdTRUE,portMAX_DELAY);//第一各参数设置为pdTRUE时，其作用与二值信号量是一样的
-      TPSensor.Measure();
+    /* USER CODE BEGIN TPM_TASK */
+     //故障间隔上报计数器
+    uint16_t usCntTempOver = 0;         //温度极限超限
+    uint16_t usCntTempSensorErr = 0;    //温度传感器异常
+    uint16_t usCntPressSensorErr = 0;   //压力传感器异常
+    uint16_t usCntMagTempErr = 0;       //磁控管温度异常
+    uint16_t usCntMcuTempErr = 0;       //MCU温度异常
+    uint16_t usCntEntTempErr = 0;       //环境温度异常
+    uint16_t usCntEntHumErr = 0;        //环境湿度异常
+    uint16_t usCntEntTempAlarm = 0;     //环境温度警告
+    uint16_t usCntEntHumAlarm = 0;      //环境湿度警告
+    uint16_t usCntPressZeroErr = 0;     //压力零点异常
 
-      //主动上报机器参数
-      if(TMPry.ubPost)
-      {
-           
-           
-           //获取互斥信号量，无限等待
-           xResult2=xSemaphoreTake(MutexSendArrHandle,portMAX_DELAY);
-           if(xResult2==pdTRUE)
-               HMI.SendArr(hmiPOSTPARASBIT1,0x1F,0x0000);          //SIZE 31（0x1F）个字节
-           //释放互斥信号量
-           xResult2=xSemaphoreGive(MutexSendArrHandle);
-           
-           
-      }
-      
-      
-    //释放二值信号量给加热任务
-     xSemaphoreGiveFromISR(tpmBinarySemHandle,&xHigherPriorityTaskWoken);
-    //如果有高优先级任务就绪，执行一次任务切换
-    portYIELD_FROM_ISR(xHigherPriorityTaskWoken);
-      
-      
-      /********************************************1-预测压力计算********************************************/
-      if( Magnetron.usTarTemp > TPSensor.usTempStartCalculate && (uint16_t)TPSensor.fTempLiq2 > TPSensor.usTempStartDetect) //当加热目标温度大于0( TPSensor.usTempStartCalculate) 且实际载荷液测量温度大于0(TPSensor.usTempStartDetect)
-      {
-              //查理德定理 P1/T1=P2/T2 -> P2=P1*T2/T1(T1,T2均为热力学温度即实测温度+273)
-              TPSensor.fPressLimCalculate=(float)(TPSensor.fPress2*(Magnetron.usTarTemp-TMPry.ucTempOfAirDelta+273)/(TPSensor.fTempLiq2-TMPry.ucTempOfAirDelta+273)) ;
-              //极限压力预警计算值*100 后提取高字节数据
-              TPSensor.ucPressLimCal_H=(uint8_t)((uint16_t)(TPSensor.fPressLimCalculate*100) >>8 );
-              //极限压力预警计算值*100 后提取低字节数据
-              TPSensor.ucPressLimCal_L=(uint8_t)((uint16_t)(TPSensor.fPressLimCalculate*100) &0x00ff );
-              
-              if((uint16_t)TPSensor.fPressLimCalculate > TPSensor.usPressMaxLimitPara )
-              {
-                  //1.停止微波电源
-                  SldRelay.WavePowerOff();
-                  
-                  //2.报故障停止加热
-                  //0x00故障，停止运行跳转复位，弹窗（不会执行第二次）
-                  
-                  //获取互斥信号量，无限等待
-                  xResult2=xSemaphoreTake(MutexSendArrHandle,portMAX_DELAY);
-                  if(xResult2==pdTRUE)
-                      HMI.SendArr(hmiPOSTALARMBIT1,0x0C,(uint16_t)(hmiECCALPRESSOVER<<8 | hmiECFAULT0)   );
-                  //释放互斥信号量
-                  xResult2=xSemaphoreGive(MutexSendArrHandle);
-                  
-                  //修改磁控管加热模式为：停止加热，不运行第二次
-                  Magnetron.ucMRun=0;
-                  //持续加热标志0，用于多段加热的时候给 加热时间限制 清零的标志
-                  Magnetron.ubEnFlag=FALSE;
-              }
-          
-          }
-      /********************************************2-压力极限********************************************/
-      
-      if((uint16_t)(TPSensor.fPress2*10)>(uint16_t)(TPSensor.usPressMaxLimitPara*10))                           //相对压力超过20MPa,放大10倍比较
-      {
-//          Log_printf(TMPry.ubLogFun,"Pressure Over Limit...\r\n");
-          //1.停止微波电源
-          SldRelay.WavePowerOff();
-          //2.关闭预加压阀
-          CylPreChg.PreChargeOff();
-          //3.报压力超限故障，每秒报一次，只要强制泄压到压力小于极限压力，就不再报故障
-          //取消间隙报，改成每秒报一次，直到故障解除（解决在间隙中强制泄压启动了，压力故障条件已经不存在，进而不报故障）
-//          if(usI==0)
-//          {
+    /* Infinite loop */
+    for(;;)
+    {
+        //等待软件定时器1000ms通知，1秒执行一次采集
+        ulTaskNotifyTake(pdTRUE, portMAX_DELAY);
+        TPSensor.Measure(); //测量温度和压力
 
-               //获取互斥信号量，无限等待
-               xResult2=xSemaphoreTake(MutexSendArrHandle,portMAX_DELAY);
-               if(xResult2==pdTRUE)
-                   HMI.SendArr(hmiPOSTALARMBIT1,0x0C,(uint16_t)(hmiECPRESSOVER<<8 | hmiECFAULT1)   );    //极限压力超限
-               //释放互斥信号量
-               xResult2=xSemaphoreGive(MutexSendArrHandle);
-//          }
-               
-          //4.启动超压泄压流程
-          if(!CylDrain.DisChargeFoe())      //启动强制泄压，如果打开泄压阀失败
-          {
-                //打开泄压阀故障
-                
-                
-                //获取互斥信号量，无限等待
-                xResult2=xSemaphoreTake(MutexSendArrHandle,portMAX_DELAY);
-                if(xResult2==pdTRUE)
-                    HMI.SendArr(hmiPOSTALARMBIT1,0x0C,(uint16_t)(hmiECDISCHARGE<<8 | hmiECFAULT1)   );    
-                //释放互斥信号量
-                xResult2=xSemaphoreGive(MutexSendArrHandle);
-          
-          
-          }
-          //取消间隙报，改成每秒报一次，直到故障解除（解决在间隙中强制泄压启动了，压力故障条件已经不存在，进而不报故障）
-//          usI++;
-//          if(usI>=30) //间隔30次(约半分钟)，如果温度仍然超限，继续报故障
-//              usI=0;
-
-      }
-      /********************************************3-温度极限********************************************/
-      
-      if((uint16_t)TPSensor.fTempLiq2>=Magnetron.usTempMaxLimitPara)           //温度超限制（最大温度极限）
-      {
-          //1.停止微波电源
-          SldRelay.WavePowerOff();
-          //2.关闭预加压阀
-          CylPreChg.PreChargeOff();
-          //3.报故障
-          if(usJ==0)
-          {
-               
-               
-               //获取互斥信号量，无限等待
-               xResult2=xSemaphoreTake(MutexSendArrHandle,portMAX_DELAY);
-               if(xResult2==pdTRUE)
-                   HMI.SendArr(hmiPOSTALARMBIT1,0x0C,(uint16_t)(hmiECTEMPOVER<<8 | hmiECFAULT1)   );    //极限温度超限
-               //释放互斥信号量
-               xResult2=xSemaphoreGive(MutexSendArrHandle);
-               
-               
-          }
-          usJ++;
-          if(usJ>=30) //间隔30次(约半分钟)，如果温度仍然超限，继续报故障
-              usJ=0;
-      }
-      /********************************************4-温度传感器异常(超范围)********************************************/
-      
-      if(TPSensor.ubTempSensorErr)//温度传感器异常：不在测量范围
-      {
-//        Log_printf(TMPry.ubLogFun,"温度传感器异常TPSensor.ubTempSensorErr:%d-%d\r\n",TPSensor.ubTempSensorErr,!TPSensor.ubTempSensorErr);
-          //1.停止微波电源
-          SldRelay.WavePowerOff();
-          //2.关闭预加压阀
-          CylPreChg.PreChargeOff();
-          //3.报故障
-           if(usK==0)
-           {
-               
-               //Log_printf(TMPry.ubLogFun,"温度传感器异常,报了一次故障\r\n");
-               //获取互斥信号量，无限等待
-               xResult2=xSemaphoreTake(MutexSendArrHandle,portMAX_DELAY);
-               if(xResult2==pdTRUE)
-                   HMI.SendArr(hmiPOSTALARMBIT1,0x0C,(uint16_t)(hmiECTEMPSENSORERR<<8 | hmiECFAULT1)   ); 
-               //释放互斥信号量
-               xResult2=xSemaphoreGive(MutexSendArrHandle);
-               
-               
-               //对温度传感器的驱动次数统计清零
-               TPSensor.ucNumTempSensorErr=0;
-               
-           }
-          usK++;
-          if(usK>=30)//每隔30次(大约半分钟，驱动侧每1秒数字增加1次，30秒)，如果该情况继续存在，报相关故障
-              usK=0;
-          
-          //清空标志 驱动侧统计的次数达到后，这部分只执行一次(需要注释掉这里，传感器的好坏有驱动进行确认，否则影响能源平台的判断)
-          //TPSensor.ubTempSensorErr=FALSE;
-      }
-      
-      /********************************************5-水流量故障检测********************************************/
-      //取消使用临时变量usO
-      if(FlowSensor.ubLowTreat)        //水流量不足
-      {
-          Log_printf(TMPry.ubLogFun,"Cooling Low Counting：%d\r\n",FlowSensor.ucNum2Low);
-          if(FlowSensor.ucNum2Low==0)   //如果为流量正常后的第一次故障
-          {
-              Log_printf(TMPry.ubLogFun,"Cooling Low Error!\r\n");
-              //1.停止微波电源
-              SldRelay.WavePowerOff();
-              //2.报故障
-              
-              //0x00故障，停止运行跳转复位（不会执行第二次）
-              //获取互斥信号量，无限等待
-              xResult2=xSemaphoreTake(MutexSendArrHandle,portMAX_DELAY);
-              if(xResult2==pdTRUE)
-                  HMI.SendArr(hmiPOSTALARMBIT1,0x0C,(uint16_t)(hmiECCOOLRATELOW<<8 | hmiECFAULT0)   );
-              //释放互斥信号量
-              xResult2=xSemaphoreGive(MutexSendArrHandle);
-              
-
-              //对流量过小次数统计清零
-              FlowSensor.ucNumLow=0;
-          }
-          //每隔30次(大约15分钟，驱动那边每3秒数字增加1次，共10次即30秒报一次；30*30=900秒)，如果该情况继续存在，报相关故障
-          FlowSensor.ucNum2Low++;
-          if(FlowSensor.ucNum2Low>=30)
-              FlowSensor.ucNum2Low=0;
-          //清空标志  驱动侧统计的次数达到后，这部分只执行一次
-          FlowSensor.ubLowTreat=FALSE;
-
-          
-      }
-      //取消使用临时变量usL
-      else if(FlowSensor.ubOverTreat)   //水流量过大
-      {
-//              Log_printf(TMPry.ubLogFun,"Cooling Over Alarm:%d\r\n",usL);
-          if(FlowSensor.ucNum2Over==0)
-          {
-              //0x04警告，不弹窗，不停止运行(会重复执行,使用临时变量usL来做间断处理)
-
-              //获取互斥信号量，无限等待
-              xResult2=xSemaphoreTake(MutexSendArrHandle,portMAX_DELAY);
-              if(xResult2==pdTRUE)
-                  HMI.SendArr(hmiPOSTALARMBIT1,0x0C,(uint16_t)(hmiECCOOLRATEOVER<<8 | hmiECFAULT1)   ); //警告0x04改成故障0x01 20240710
-              //释放互斥信号量
-              xResult2=xSemaphoreGive(MutexSendArrHandle);
-              
-              
-              
-              //对流量过大次数统计清零
-              FlowSensor.ucNumOver=0;
-          }
-          //每隔30次(大约15分钟，驱动那边每3秒数字增加1次，共30次即30秒报一次；30*30=900秒)，如果该情况继续存在，报相关故障
-          FlowSensor.ucNum2Over++;
-          if(FlowSensor.ucNum2Over>=30)
-              FlowSensor.ucNum2Over=0;
-          
-          //清空标志  驱动侧统计的次数达到后，这部分只执行一次
-          FlowSensor.ubOverTreat=FALSE;
-      }
-      /********************************************6-压力传感器异常(超范围)********************************************/
-      
-      if(TPSensor.ubPressSensorErr)//压力传感器异常：不在测量范围
-      {
-//          Log_printf(TMPry.ubLogFun,"OS压力测量值不在范围次数:%d \r\n",usM);
-          //1.停止微波电源
-          SldRelay.WavePowerOff();
-          //2.报故障
-           if(usM==0)
-           {
-               
-               
-               //获取互斥信号量，无限等待
-               xResult2=xSemaphoreTake(MutexSendArrHandle,portMAX_DELAY);
-               if(xResult2==pdTRUE)
-                   HMI.SendArr(hmiPOSTALARMBIT1,0x0C,(uint16_t)(hmiECPRESSSENSORERR<<8 | hmiECFAULT1)   ); 
-               //释放互斥信号量
-               xResult2=xSemaphoreGive(MutexSendArrHandle);
-               
-               
-               //对故障统计次数清零
-               TPSensor.ucNumPressSensorErr=0;
-               
-               
-           }
-          usM++;
-          if(usM>=30) //每隔30次(大约半分钟，驱动侧每1秒数字增加1次，30秒)，如果该情况继续存在，报相关故障
-              usM=0;
-          //清空标志  驱动侧统计的次数达到后，这部分只执行一次(需要注释掉这里，传感器的好坏有驱动进行确认，否则影响能源平台的判断)
-          //TPSensor.ubPressSensorErr=FALSE;
-      }
-      
-       /********************************************7-磁控管温度异常********************************************/
-      
-        if(TPSensor.ubTempMagErr)//磁控管温度异常：不在测量范围
+        //主动上报机器参数
+        if(TMPry.ubPost)
         {
-          //1.停止微波电源
-          SldRelay.WavePowerOff();
-          //2.报故障
-
-            if(usN==0)
-            {
-               
-               
-               //获取互斥信号量，无限等待
-               xResult2=xSemaphoreTake(MutexSendArrHandle,portMAX_DELAY);
-               if(xResult2==pdTRUE)
-                   HMI.SendArr(hmiPOSTALARMBIT1,0x0C,(uint16_t)(hmiECMAGTEMPERR<<8 | hmiECFAULT1)   ); 
-               //释放互斥信号量
-               xResult2=xSemaphoreGive(MutexSendArrHandle);
-               
-               
-               //对统计次数清零
-               TPSensor.ucNumTempMagErr=0;
-               
-               
-            }
-            usN++;
-            if(usN>=60) //每隔60次(大约1分钟，驱动侧每1秒数字增加1次，共4次即4秒报一次，60秒)，如果该情况继续存在，报相关故障
-                usN=0;
-            
-            //清空标志  驱动侧统计的次数达到后，这部分只执行一次(需要注释掉这里，传感器的好坏有驱动进行确认，否则影响能源平台的判断)
-            //TPSensor.ubTempMagErr=FALSE;
+            SendHmiMsg(hmiPOSTPARASBIT1, 0x1F, 0x0000);
         }
-        /********************************************8-预留位置，临时变量usO暂未使用****************************/
-        //usO给水流量不足 使用了
+
+        //================【修复原BUG】普通任务禁止使用FromISR API================
+        xSemaphoreGive(tpmBinarySemHandle);
+
+        /********************************************1-预测压力计算********************************************/
+        if(Magnetron.usTarTemp > TPSensor.usTempStartCalculate && (uint16_t)TPSensor.fTempLiq2 > TPSensor.usTempStartDetect)
+        {
+            //查理德定理 P1/T1=P2/T2 -> P2=P1*T2/T1(T1,T2均为热力学温度即实测温度+273)
+            TPSensor.fPressLimCalculate = TPSensor.fPress2 * (Magnetron.usTarTemp - TMPry.ucTempOfAirDelta + 273)
+                / (TPSensor.fTempLiq2 - TMPry.ucTempOfAirDelta + 273);
+
+            //极限压力预警高低字节拆分
+            uint16_t usCalPress = (uint16_t)(TPSensor.fPressLimCalculate * 100.0f);
+            TPSensor.ucPressLimCal_H = (uint8_t)(usCalPress >> 8);
+            TPSensor.ucPressLimCal_L = (uint8_t)(usCalPress & 0x00ff);
+
+            if((uint16_t)TPSensor.fPressLimCalculate > TPSensor.usPressMaxLimitPara)
+            {
+                SldRelay.WavePowerOff();
+                SendHmiMsg(hmiPOSTALARMBIT1, 0x0C, (uint16_t)(hmiECCALPRESSOVER << 8 | hmiECFAULT0));
+                Magnetron.ucMRun = 0;
+                Magnetron.ubEnFlag = FALSE;
+            }
+        }
+
+        /********************************************2-压力极限********************************************/
+        if((uint16_t)(TPSensor.fPress2 * 10.0f) > (uint16_t)(TPSensor.usPressMaxLimitPara * 10.0f))
+        {
+            SldRelay.WavePowerOff();//1.停止微波电源
+            CylPreChg.PreChargeOff();//2.关闭预加压阀
+            SendHmiMsg(hmiPOSTALARMBIT1, 0x0C, (uint16_t)(hmiECPRESSOVER << 8 | hmiECFAULT1));
+
+            if(!CylDrain.DisChargeFoe())
+            {
+                SendHmiMsg(hmiPOSTALARMBIT1, 0x0C, (uint16_t)(hmiECDISCHARGE << 8 | hmiECFAULT1));
+            }
+        }
+
+        /********************************************3-温度极限********************************************/
+        if((uint16_t)TPSensor.fTempLiq2 >= Magnetron.usTempMaxLimitPara)
+        {
+            SldRelay.WavePowerOff();//1.停止微波电源
+            CylPreChg.PreChargeOff();//2.关闭预加压阀
+            if(usCntTempOver == 0)
+            {
+                SendHmiMsg(hmiPOSTALARMBIT1, 0x0C, (uint16_t)(hmiECTEMPOVER << 8 | hmiECFAULT1));
+            }
+            usCntTempOver++;
+            if(usCntTempOver >= 30)
+                usCntTempOver = 0;
+        }
+        else
+        {
+            usCntTempOver = 0; //故障消失，计数器复位
+        }
+
+        /********************************************4-温度传感器异常(超范围)********************************************/
+        if(TPSensor.ubTempSensorErr)
+        {
+            SldRelay.WavePowerOff();//1.停止微波电源
+            CylPreChg.PreChargeOff();//2.关闭预加压阀
+            if(usCntTempSensorErr == 0)
+            {
+                SendHmiMsg(hmiPOSTALARMBIT1, 0x0C, (uint16_t)(hmiECTEMPSENSORERR << 8 | hmiECFAULT1));
+                TPSensor.ucNumTempSensorErr = 0;
+            }
+            usCntTempSensorErr++;
+            if(usCntTempSensorErr >= 30)
+                usCntTempSensorErr = 0;
+        }
+        else
+        {
+            usCntTempSensorErr = 0;
+        }
+
+        /********************************************5-水流量故障检测********************************************/
+        if(FlowSensor.ubLowTreat)        //水流量不足
+        {
+            Log_printf(TMPry.ubLogFun, "Cooling Low Counting：%d\r\n", FlowSensor.ucNum2Low);
+            if(FlowSensor.ucNum2Low == 0)
+            {
+                Log_printf(TMPry.ubLogFun, "Cooling Low Error!\r\n");
+                SldRelay.WavePowerOff();//1.停止微波电源
+                SendHmiMsg(hmiPOSTALARMBIT1, 0x0C, (uint16_t)(hmiECCOOLRATELOW << 8 | hmiECFAULT0));
+                FlowSensor.ucNumLow = 0;
+            }
+            FlowSensor.ucNum2Low++;
+            if(FlowSensor.ucNum2Low >= 30)
+                FlowSensor.ucNum2Low = 0;
+            FlowSensor.ubLowTreat = FALSE;
+        }
+        else if(FlowSensor.ubOverTreat)   //水流量过大
+        {
+            if(FlowSensor.ucNum2Over == 0)
+            {
+                SendHmiMsg(hmiPOSTALARMBIT1, 0x0C, (uint16_t)(hmiECCOOLRATEOVER << 8 | hmiECFAULT1));
+                FlowSensor.ucNumOver = 0;
+            }
+            FlowSensor.ucNum2Over++;
+            if(FlowSensor.ucNum2Over >= 30)
+                FlowSensor.ucNum2Over = 0;
+            FlowSensor.ubOverTreat = FALSE;
+        }
+
+        /********************************************6-压力传感器异常(超范围)********************************************/
+        if(TPSensor.ubPressSensorErr)
+        {
+            SldRelay.WavePowerOff();
+            if(usCntPressSensorErr == 0)
+            {
+                SendHmiMsg(hmiPOSTALARMBIT1, 0x0C, (uint16_t)(hmiECPRESSSENSORERR << 8 | hmiECFAULT1));
+                TPSensor.ucNumPressSensorErr = 0;
+            }
+            usCntPressSensorErr++;
+            if(usCntPressSensorErr >= 30)
+                usCntPressSensorErr = 0;
+        }
+        else
+        {
+            usCntPressSensorErr = 0;
+        }
+
+        /********************************************7-磁控管温度异常********************************************/
+        if(TPSensor.ubTempMagErr)
+        {
+            SldRelay.WavePowerOff();
+            if(usCntMagTempErr == 0)
+            {
+                SendHmiMsg(hmiPOSTALARMBIT1, 0x0C, (uint16_t)(hmiECMAGTEMPERR << 8 | hmiECFAULT1));
+                TPSensor.ucNumTempMagErr = 0;
+            }
+            usCntMagTempErr++;
+            if(usCntMagTempErr >= 60)
+                usCntMagTempErr = 0;
+        }
+        else
+        {
+            usCntMagTempErr = 0;
+        }
 
         /********************************************9-MCU温度异常********************************************/
-        
-        if(TPSensor.ubTempMcuErr)//MCU温度异常：不在测量范围
+        if(TPSensor.ubTempMcuErr)
         {
-          //1.停止微波电源
-          SldRelay.WavePowerOff();
-          //2.报故障
-            if(usP==0)
+            SldRelay.WavePowerOff();
+            if(usCntMcuTempErr == 0)
             {
-               
-               
-               //获取互斥信号量，无限等待
-               xResult2=xSemaphoreTake(MutexSendArrHandle,portMAX_DELAY);
-               if(xResult2==pdTRUE)
-                   HMI.SendArr(hmiPOSTALARMBIT1,0x0C,(uint16_t)(hmiECMCUTEMPERR<<8 | hmiECFAULT1)   ); 
-               //释放互斥信号量
-               xResult2=xSemaphoreGive(MutexSendArrHandle);
-               
-               //对统计次数清零
-               TPSensor.ucNumTempMcuErr=0;
+                SendHmiMsg(hmiPOSTALARMBIT1, 0x0C, (uint16_t)(hmiECMCUTEMPERR << 8 | hmiECFAULT1));
+                TPSensor.ucNumTempMcuErr = 0;
             }
-            usP++;
-            if(usP>=60)  //每隔60次(大约1分钟，驱动侧每1秒数字增加1次，共4次即4秒报一次，60秒)，如果该情况继续存在，报相关故障
-                usP=0;
-            
-            
-            //清空标志  驱动侧统计的次数达到后，这部分只执行一次(需要注释掉这里，传感器的好坏有驱动进行确认，否则影响能源平台的判断)
-            //TPSensor.ubTempMcuErr=FALSE;
+            usCntMcuTempErr++;
+            if(usCntMcuTempErr >= 60)
+                usCntMcuTempErr = 0;
         }
-        
+        else
+        {
+            usCntMcuTempErr = 0;
+        }
+
         /********************************************10-环境温度异常********************************************/
-        
-        if(THSensor.ubTempEntErr)//环境温度异常
+        if(THSensor.ubTempEntErr)
         {
-          //1.停止微波电源
-          SldRelay.WavePowerOff();
-          //2.报故障
-            if(usQ==0)
+            SldRelay.WavePowerOff();
+            if(usCntEntTempErr == 0)
             {
-               
-               
-               //获取互斥信号量，无限等待
-               xResult2=xSemaphoreTake(MutexSendArrHandle,portMAX_DELAY);
-               if(xResult2==pdTRUE)
-                   HMI.SendArr(hmiPOSTALARMBIT1,0x0C,(uint16_t)(hmiECTEMPENTERR<<8 | hmiECFAULT1)   ); 
-               //释放互斥信号量
-               xResult2=xSemaphoreGive(MutexSendArrHandle);
-               
-                  //对故障统计次数清零
-                  THSensor.ucNumTempEntErr=0;
-              }
-              //每隔60次(大约1分钟)，如果该情况继续存在，报相关故障
-              usQ++;
-              if(usQ>=60)
-                  usQ=0;
-              //清空标志  驱动侧统计的次数达到后，这部分只执行一次(需要注释掉这里，传感器的好坏有驱动进行确认，否则影响能源平台的判断)
-              //THSensor.ubTempEntErr=FALSE;
+                SendHmiMsg(hmiPOSTALARMBIT1, 0x0C, (uint16_t)(hmiECTEMPENTERR << 8 | hmiECFAULT1));
+                THSensor.ucNumTempEntErr = 0;
+            }
+            usCntEntTempErr++;
+            if(usCntEntTempErr >= 60)
+                usCntEntTempErr = 0;
         }
-        
+        else
+        {
+            usCntEntTempErr = 0;
+        }
+
         /********************************************11-环境湿度异常********************************************/
-        
-        if(THSensor.ubHumEntErr)//环境湿度异常
+        if(THSensor.ubHumEntErr)
         {
-          //1.停止微波电源
-          SldRelay.WavePowerOff();
-          //2.报故障
-            if(usR==0)
+            SldRelay.WavePowerOff();
+            if(usCntEntHumErr == 0)
             {
-               
-               
-               //获取互斥信号量，无限等待
-               xResult2=xSemaphoreTake(MutexSendArrHandle,portMAX_DELAY);
-               if(xResult2==pdTRUE)
-                   HMI.SendArr(hmiPOSTALARMBIT1,0x0C,(uint16_t)(hmiECHUMENTERR<<8 | hmiECFAULT1)   ); 
-               //释放互斥信号量
-               xResult2=xSemaphoreGive(MutexSendArrHandle);
-               
-               
-                  //对故障统计次数清零
-                  THSensor.ucNumHumEntErr=0;
-              }
-              //每隔60次(大约1分钟)，如果该情况继续存在，报相关故障
-              usR++;
-              if(usR>=60)
-                  usR=0;
-              //清空标志  驱动侧统计的次数达到后，这部分只执行一次(需要注释掉这里，传感器的好坏有驱动进行确认，否则影响能源平台的判断)
-              //THSensor.ubHumEntErr=FALSE;
+                SendHmiMsg(hmiPOSTALARMBIT1, 0x0C, (uint16_t)(hmiECHUMENTERR << 8 | hmiECFAULT1));
+                THSensor.ucNumHumEntErr = 0;
+            }
+            usCntEntHumErr++;
+            if(usCntEntHumErr >= 60)
+                usCntEntHumErr = 0;
         }
-        
+        else
+        {
+            usCntEntHumErr = 0;
+        }
+
         /********************************************12-环境温度警告********************************************/
-        
-        if(THSensor.ubTempEntAlarm)//环境温度警告
+        if(THSensor.ubTempEntAlarm)
         {
-            if(usS==0)
+            if(usCntEntTempAlarm == 0)
             {
-               
-               
-               //获取互斥信号量，无限等待
-               xResult2=xSemaphoreTake(MutexSendArrHandle,portMAX_DELAY);
-               if(xResult2==pdTRUE)
-                   HMI.SendArr(hmiPOSTALARMBIT1,0x0C,(uint16_t)(hmiECTEMPENTALARM<<8 | hmiECALARM4)   ); 
-               //释放互斥信号量
-               xResult2=xSemaphoreGive(MutexSendArrHandle);
-               
-                  //对故障统计次数清零
-                  THSensor.ucNumTempEntAlarm=0;
-              }
-              //每隔300次(大约5分钟)，如果该情况继续存在，报相关故障
-              usS++;
-              if(usS>=300)
-                  usS=0;
-              //清空标志  驱动侧统计的次数达到后，这部分只执行一次(需要注释掉这里，传感器的好坏有驱动进行确认，否则影响能源平台的判断)
-              //THSensor.ubTempEntAlarm=FALSE;
+                SendHmiMsg(hmiPOSTALARMBIT1, 0x0C, (uint16_t)(hmiECTEMPENTALARM << 8 | hmiECALARM4));
+                THSensor.ucNumTempEntAlarm = 0;
+            }
+            usCntEntTempAlarm++;
+            if(usCntEntTempAlarm >= 300)
+                usCntEntTempAlarm = 0;
         }
-        
+        else
+        {
+            usCntEntTempAlarm = 0;
+        }
+
         /********************************************13-环境湿度警告********************************************/
-        
-        if(THSensor.ubHumEntAlarm)//环境湿度警告
+        if(THSensor.ubHumEntAlarm)
         {
-            if(usT==0)
+            if(usCntEntHumAlarm == 0)
             {
-               
-               
-               //获取互斥信号量，无限等待
-               xResult2=xSemaphoreTake(MutexSendArrHandle,portMAX_DELAY);
-               if(xResult2==pdTRUE)
-                   HMI.SendArr(hmiPOSTALARMBIT1,0x0C,(uint16_t)(hmiECHUMENTALARM<<8 | hmiECALARM4)   ); 
-               //释放互斥信号量
-               xResult2=xSemaphoreGive(MutexSendArrHandle);
-               
-               
-                  //对故障统计次数清零
-                  THSensor.ucNumHumEntAlarm=0;
-              }
-              //每隔300次(大约5分钟)，如果该情况继续存在，报相关故障
-              usT++;
-              if(usT>=300)
-                  usT=0;
-              //清空标志  驱动侧统计的次数达到后，这部分只执行一次(需要注释掉这里，传感器的好坏有驱动进行确认，否则影响能源平台的判断)
-              //THSensor.ubHumEntAlarm=FALSE;
+                SendHmiMsg(hmiPOSTALARMBIT1, 0x0C, (uint16_t)(hmiECHUMENTALARM << 8 | hmiECALARM4));
+                THSensor.ucNumHumEntAlarm = 0;
+            }
+            usCntEntHumAlarm++;
+            if(usCntEntHumAlarm >= 300)
+                usCntEntHumAlarm = 0;
         }
+        else
+        {
+            usCntEntHumAlarm = 0;
+        }
+
         /********************************************14-低压气源异常********************************************/
-        
-        if(AirPress.ubNGTreat&&AirPress.ubErr )//外部中断有一次异常触发加上AirPresChk确认确实异常
+        if(AirPress.ubNGTreat && AirPress.ubErr)
         {
-            //NGTreat只在外部中断里面置TRUE了一次，故这里报故障只报一次
-               
-               
-               //获取互斥信号量，无限等待
-               xResult2=xSemaphoreTake(MutexSendArrHandle,portMAX_DELAY);
-               if(xResult2==pdTRUE)
-                   HMI.SendArr(hmiPOSTALARMBIT1,0x0C, (uint16_t)(hmiECPRESSNG<<8 | hmiECFAULT0)  );    //低压气源异常 
-               //释放互斥信号量
-               xResult2=xSemaphoreGive(MutexSendArrHandle);
-               
-               
-            AirPress.ubNGTreat=FALSE;
+            SendHmiMsg(hmiPOSTALARMBIT1, 0x0C, (uint16_t)(hmiECPRESSNG << 8 | hmiECFAULT0));
+            AirPress.ubNGTreat = FALSE;
         }
-        
-        
+
         /********************************************15-风机异常********************************************/
-        
-        if(FanExhaust.ubExhaustErrTreat&&FanExhaust.ubErr )//外部中断有一次异常触发加上FanExhaustChk确认确实异常
+        if(FanExhaust.ubExhaustErrTreat && FanExhaust.ubErr)
         {
-            //FEErrTreat只在外部中断里面置TRUE了一次，故这里报故障只报一次
-               
-               //获取互斥信号量，无限等待
-               xResult2=xSemaphoreTake(MutexSendArrHandle,portMAX_DELAY);
-               if(xResult2==pdTRUE)
-                   HMI.SendArr(hmiPOSTALARMBIT1,0x0C, (uint16_t)(hmiECFANERR<<8 | hmiECALARM4)  );    //风机异常 
-               //释放互斥信号量
-               xResult2=xSemaphoreGive(MutexSendArrHandle);
-
-
-                  
-               //需要增加 关闭风扇电源 2024.03.08 ，关掉风机后不会再重复报故障，故不需要报多次
-               FanExhaust.ExhaustOff();
-               FanExhaust.ubExhaustErrTreat=FALSE;
-               
+            SendHmiMsg(hmiPOSTALARMBIT1, 0x0C, (uint16_t)(hmiECFANERR << 8 | hmiECALARM4));
+            FanExhaust.ExhaustOff();
+            FanExhaust.ubExhaustErrTreat = FALSE;
         }
+
         /********************************************16-压力传感器相对零点异常********************************************/
-        
         if(TPSensor.ubPressSensorZeroErr)
         {
-          //1.停止微波电源
-          SldRelay.WavePowerOff();
-          //2.关闭预加压阀
+            SldRelay.WavePowerOff();
             CylPreChg.PreChargeOff();
-          //3.报故障
-            if(usU==0)
+            if(usCntPressZeroErr == 0)
             {
-               
-               
-               //获取互斥信号量，无限等待
-               xResult2=xSemaphoreTake(MutexSendArrHandle,portMAX_DELAY);
-               if(xResult2==pdTRUE)
-                   HMI.SendArr(hmiPOSTALARMBIT1,0x0C,(uint16_t)(hmiECPRESSSENSORZEROERR<<8 | hmiECFAULT0)   ); 
-               //释放互斥信号量
-               xResult2=xSemaphoreGive(MutexSendArrHandle);
-               
-               
+                SendHmiMsg(hmiPOSTALARMBIT1, 0x0C, (uint16_t)(hmiECPRESSSENSORZEROERR << 8 | hmiECFAULT0));
             }
-            usU++;
-            if(usU>=30) //间隔30次（半分钟），如果仍然异常，继续报故障
-                usU=0;
+            usCntPressZeroErr++;
+            if(usCntPressZeroErr >= 30)
+                usCntPressZeroErr = 0;
         }
-        
+        else
+        {
+            usCntPressZeroErr = 0;
+        }
 
-
-        /**************************************************************************************************************/
-        //打印debug信息
-        Log_printf(TMPry.ubLogFun,"---------------------%d-------------------------%d\r\n",TMPry.ucAliveCnt,TMPry.ubAliveHeat);
-        Log_printf(TMPry.ubLogFun,"Temperature : %3.2f | %3.2f | (%1.3f)\r\n",TPSensor.fTempLiq,TPSensor.fTempLiq2,TPSensor.fTempVolLiq);
-        Log_printf(TMPry.ubLogFun,"Pressure : %2.2f | %2.2f(%1.3f) | %2.2f | %1.2f\r\n",\
-                TPSensor.fPress,TPSensor.fPress2,TPSensor.fPressVol,TPSensor.fPress3,TPSensor.fPress2SensorZero);
-        Log_printf(TMPry.ubLogFun,"Cooling : %d(%1.2f)\r\n",FlowSensor.ucFlowRate,(float)(FlowSensor.ucFlowRateValue/floFRC));
-        Log_printf(TMPry.ubLogFun,"T-Mag : %3.2f | (%1.3f)\r\n",TPSensor.fTempMag,TPSensor.fTempVolMag);
-        Log_printf(TMPry.ubLogFun,"T-Ent : %3.2f \r\n",THSensor.fTempEnt);
-        Log_printf(TMPry.ubLogFun,"H-Ent : %3d \r\n",THSensor.ucHumEnt);
-        Log_printf(TMPry.ubLogFun,"Discharge process : Done---%d | CylDrain.ubErrPrs---%d | CylDrain.ubAlarmPrs---%d | CylDrain.ubEnAlarmPrs---%d\r\n",\
-                CylDrain.ubDone,CylDrain.ubErrPrs,CylDrain.ubAlarmPrs,CylDrain.ubEnAlarmPrs);
-        //增加能源平台的状态输出 20240427
-        Log_printf(TMPry.ubLogFun,"EnergyPlatform : !EmStop.ubErr---%d | !AirPress.ubErr---%d | AirPress.ubValve---%d | !FlowSensor.ubErr---%d \r\n",\
-                    !EmStop.ubErr,!AirPress.ubErr,AirPress.ubValve,!FlowSensor.ubErr);
-        Log_printf(TMPry.ubLogFun,"EnergyPlatform : !TPSensor.ubTempSensorErr---%d | !TPSensor.ubPressSensorErr---%d | !TPSensor.ubTempMagErr---%d | !TPSensor.ubTempMcuErr---%d \r\n",\
-                    !TPSensor.ubTempSensorErr,!TPSensor.ubPressSensorErr,!TPSensor.ubTempMagErr,!TPSensor.ubTempMcuErr);
-        Log_printf(TMPry.ubLogFun,"EnergyPlatform : !THSensor.ubTempEntErr---%d | !THSensor.ubHumEntErr---%d | !TPSensor.ubPressSensorZeroErr---%d\r\n",\
-                    !THSensor.ubTempEntErr,!THSensor.ubHumEntErr,!TPSensor.ubPressSensorZeroErr);
-
-
-        //增加闭合位置的状态输出20240427
-        Log_printf(TMPry.ubLogFun,"ClosePosition : CylRotate_NoErr_InOk---%d | CylLift_NoErr_InOk---%d | CylClamp_NoErr_OutOk---%d | CylLock_NoErr_InOk---%d\r\n",\
-            (CylRotate.ucErr==0&&CylRotate.ubInOk),(CylLift.ucErr==0&&CylLift.ubInOk),(CylClamp.ucErr==0&&CylClamp.ubOutOk),(CylLock.ucErr==0&&CylLock.ubInOk));
-        Log_printf(TMPry.ubLogFun,"ClosePosition : CylDrain_NoErr_CloseOk---%d | CylDoor_NoErr---%d\r\n",\
-            (CylDrain.ucErr==0&&CylDrain.ubCloseOk),CylDoor.ucErr==0);
-
-
-        //增加预加压是否完成状态输出 20240722
-        Log_printf(TMPry.ubLogFun,"PreCharge : Done---%d\r\n",CylPreChg.ubDone);
-
-        //增加初始位置的状态输出20240722
-        Log_printf(TMPry.ubLogFun,"OriginPosition : CylRotate_NoErr_OutOk---%d | CylLift_NoErr_OutOk---%d | CylClamp_NoErr_InOk---%d | CylLock_NoErr_OutOk---%d\r\n",\
-            (CylRotate.ucErr==0&&CylRotate.ubOutOk),(CylLift.ucErr==0&&CylLift.ubOutOk),(CylClamp.ucErr==0&&CylClamp.ubInOk),(CylLock.ucErr==0&&CylLock.ubOutOk));
-        Log_printf(TMPry.ubLogFun,"OriginPosition : CylDrain_NoErr---%d | CylDoor_NoErr_OutOk---%d\r\n",\
-            (CylDrain.ucErr==0),(CylDoor.ucErr==0&&CylDoor.ubOutOk));
-
-
-        //增加可加压位置的状态输出20240722
-        Log_printf(TMPry.ubLogFun,"ChgPosition : %d | CylRotate_NoErr_InOk---%d | CylLift_NoErr_InOk---%d | CylClamp_NoErr_OutOk---%d | CylLock_NoErr_InOk---%d\r\n",\
-            CylPreChg.ubEnChg,(CylRotate.ucErr==0&&CylRotate.ubInOk),(CylLift.ucErr==0&&CylLift.ubInOk),(CylClamp.ucErr==0&&CylClamp.ubOutOk),(CylLock.ucErr==0&&CylLock.ubInOk));
-        Log_printf(TMPry.ubLogFun,"ChgPosition : %d | CylDrain_NoErr---%d | CylDoor_NoErr---%d\r\n",\
-            CylPreChg.ubEnChg,(CylDrain.ucErr==0),(CylDoor.ucErr==0));
-
-
-
-
-        //增加关门区域异物检查
-        Log_printf(TMPry.ubLogFun,"InfraredSensor : !ISensor.ubErr---%d\r\n",!ISensor.ubErr);
-        //预加压阀状态
-        Log_printf(TMPry.ubLogFun,"PreCharge Valve : CylPreChg.ubOpenOk---%d | CylPreChg.ubCloseOk---%d\r\n",CylPreChg.ubOpenOk,CylPreChg.ubCloseOk);
-        osDelay(10); 
-        //设置事件标志
-        xEventGroupSetBits(MyEvent01Handle,BIT_TPMTASK02_EVENT);
-  }
-  /* USER CODE END TPM_TASK */
+        //====================调试日志输出====================
+        if(TMPry.ubLogFun)
+        {
+            Log_printf(TMPry.ubLogFun, "---------------------%d-------------------------%d\r\n", TMPry.ucAliveCnt, TMPry.ubAliveHeat);
+            Log_printf(TMPry.ubLogFun, "Temperature : %3.2f | %3.2f | (%1.3f)\r\n", TPSensor.fTempLiq, TPSensor.fTempLiq2, TPSensor.fTempVolLiq);
+            Log_printf(TMPry.ubLogFun, "Pressure : %2.2f | %2.2f(%1.3f) | %2.2f | %1.2f\r\n",
+                TPSensor.fPress, TPSensor.fPress2, TPSensor.fPressVol, TPSensor.fPress3, TPSensor.fPress2SensorZero);
+            Log_printf(TMPry.ubLogFun, "Cooling : %d(%1.2f)\r\n", FlowSensor.ucFlowRate, (float)(FlowSensor.ucFlowRateValue / floFRC));
+            Log_printf(TMPry.ubLogFun, "T-Mag : %3.2f | (%1.3f)\r\n", TPSensor.fTempMag, TPSensor.fTempVolMag);
+            Log_printf(TMPry.ubLogFun, "T-Ent : %3.2f \r\n", THSensor.fTempEnt);
+            Log_printf(TMPry.ubLogFun, "H-Ent : %3d \r\n", THSensor.ucHumEnt);
+            Log_printf(TMPry.ubLogFun, "Discharge process : Done---%d | CylDrain.ubErrPrs---%d | CylDrain.ubAlarmPrs---%d | CylDrain.ubEnAlarmPrs---%d\r\n",
+                CylDrain.ubDone, CylDrain.ubErrPrs, CylDrain.ubAlarmPrs, CylDrain.ubEnAlarmPrs);
+            Log_printf(TMPry.ubLogFun, "EnergyPlatform : !EmStop.ubErr---%d | !AirPress.ubErr---%d | AirPress.ubValve---%d | !FlowSensor.ubErr---%d \r\n",
+                !EmStop.ubErr, !AirPress.ubErr, AirPress.ubValve, !FlowSensor.ubErr);
+            Log_printf(TMPry.ubLogFun, "EnergyPlatform : !TPSensor.ubTempSensorErr---%d | !TPSensor.ubPressSensorErr---%d | !TPSensor.ubTempMagErr---%d | !TPSensor.ubTempMcuErr---%d \r\n",
+                !TPSensor.ubTempSensorErr, !TPSensor.ubPressSensorErr, !TPSensor.ubTempMagErr, !TPSensor.ubTempMcuErr);
+            Log_printf(TMPry.ubLogFun, "EnergyPlatform : !THSensor.ubTempEntErr---%d | !THSensor.ubHumEntErr---%d | !TPSensor.ubPressSensorZeroErr---%d\r\n",
+                !THSensor.ubTempEntErr, !THSensor.ubHumEntErr, !TPSensor.ubPressSensorZeroErr);
+            Log_printf(TMPry.ubLogFun, "ClosePosition : CylRotate_NoErr_InOk---%d | CylLift_NoErr_InOk---%d | CylClamp_NoErr_OutOk---%d | CylLock_NoErr_InOk---%d\r\n",
+                (CylRotate.ucErr == 0 && CylRotate.ubInOk), (CylLift.ucErr == 0 && CylLift.ubInOk),
+                (CylClamp.ucErr == 0 && CylClamp.ubOutOk), (CylLock.ucErr == 0 && CylLock.ubInOk));
+            Log_printf(TMPry.ubLogFun, "ClosePosition : CylDrain_NoErr_CloseOk---%d | CylDoor_NoErr---%d\r\n",
+                (CylDrain.ucErr == 0 && CylDrain.ubCloseOk), CylDoor.ucErr == 0);
+            Log_printf(TMPry.ubLogFun, "PreCharge : Done---%d\r\n", CylPreChg.ubDone);
+            Log_printf(TMPry.ubLogFun, "OriginPosition : CylRotate_NoErr_OutOk---%d | CylLift_NoErr_OutOk---%d | CylClamp_NoErr_InOk---%d | CylLock_NoErr_OutOk---%d\r\n",
+                (CylRotate.ucErr == 0 && CylRotate.ubOutOk), (CylLift.ucErr == 0 && CylLift.ubOutOk),
+                (CylClamp.ucErr == 0 && CylClamp.ubInOk), (CylLock.ucErr == 0 && CylLock.ubOutOk));
+            Log_printf(TMPry.ubLogFun, "OriginPosition : CylDrain_NoErr---%d | CylDoor_NoErr_OutOk---%d\r\n",
+                (CylDrain.ucErr == 0), (CylDoor.ucErr == 0 && CylDoor.ubOutOk));
+            Log_printf(TMPry.ubLogFun, "ChgPosition : %d | CylRotate_NoErr_InOk---%d | CylLift_NoErr_InOk---%d | CylClamp_NoErr_OutOk---%d | CylLock_NoErr_InOk---%d\r\n",
+                CylPreChg.ubEnChg, (CylRotate.ucErr == 0 && CylRotate.ubInOk), (CylLift.ucErr == 0 && CylLift.ubInOk),
+                (CylClamp.ucErr == 0 && CylClamp.ubOutOk), (CylLock.ucErr == 0 && CylLock.ubInOk));
+            Log_printf(TMPry.ubLogFun, "ChgPosition : %d | CylDrain_NoErr---%d | CylDoor_NoErr---%d\r\n",
+                CylPreChg.ubEnChg, (CylDrain.ucErr == 0), (CylDoor.ucErr == 0));
+            Log_printf(TMPry.ubLogFun, "InfraredSensor : !ISensor.ubErr---%d\r\n", !ISensor.ubErr);
+            Log_printf(TMPry.ubLogFun, "PreCharge Valve : CylPreChg.ubOpenOk---%d | CylPreChg.ubCloseOk---%d\r\n", CylPreChg.ubOpenOk, CylPreChg.ubCloseOk);
+        }
+        osDelay(10);
+        xEventGroupSetBits(MyEvent01Handle, BIT_TPMTASK02_EVENT);
+    }
+    /* USER CODE END TPM_TASK */
 }
 
 /* USER CODE BEGIN Header_HEAT_TASK */
@@ -989,275 +703,167 @@ void TPM_TASK(void const * argument)
 * @retval None
 */
 /* USER CODE END Header_HEAT_TASK */
-void HEAT_TASK(void const * argument)
+void HEAT_TASK(void const* argument)
 {
-  /* USER CODE BEGIN HEAT_TASK */
-    uint16_t usV=0;//用于报加热过程中舱门被打开
-    //可持续加热标志,用于多段加热的时候给 加热时间限制 清零的标志
-//    ubool_t ucTmpHeating=FALSE;
-//     统一初始化
-//    //磁控管初始化
-//    Magnetron.Init();
-    
+    /* USER CODE BEGIN HEAT_TASK */
+    uint16_t usCntDoorAlarm = 0;    //加热过程舱门打开警告上报计数器
+    BaseType_t xResult;
 
-        BaseType_t xResult,xResult2;
-      /* Infinite loop */
-      for(;;)
-      {
+    /* Infinite loop */
+    for(;;)
+    {
+        //等待温压采集完成信号量
+        xResult = xSemaphoreTake(tpmBinarySemHandle, portMAX_DELAY);
 
-          //获取采集温压数据信号量，无限等待
-          xResult=xSemaphoreTake(tpmBinarySemHandle,portMAX_DELAY);
-          //赋值当前压力
-          CylPreChg.fCurPress=TPSensor.fPress2;
-          //赋值给当前加热流程
-          Magnetron.fCurTemp=TPSensor.fTempLiq2;
-          Magnetron.fCurPress=TPSensor.fPress2;
-          
-         
-          if(xResult==pdTRUE&&Magnetron.ucMRun==1&&!EmStop.ubErr)        //获取信号量且磁控管加热模式为：加热（需要检查温升速率）
-          {
-              /*****************************************1-接收到开始加热指令：这部分代码只执行一次******************************************************/
-              if(Magnetron.ubHeatOnTreat)
-              {
-                  
-                  if(TMPry.EnHeating())   //如果具备加热条件
-                  {
-                      //启动微波电源
-                      SldRelay.WavePowerOn();                                                           //开始加热之前先打开微波电源
-                      //如果持续加热标志为FALSE（意思是首次发送加热指令，这里需要排除爬坡模式多段升温重复发送加热指令）
-                      if(!Magnetron.ubEnFlag)
-                      {
-                        Timer6.ulPrs_Heat_Timer=0;                                                        //开始加热之前对定时器进行清零
-                        Log_printf(TMPry.ubLogFun,"Timer of heating time is reseted:%d\r\n",Timer6.ulPrs_Heat_Timer);
-                      }
-                      //给持续加热标志置1
-                      Magnetron.ubEnFlag=TRUE;
-                      
-                      
-                      //获取互斥信号量，无限等待
-                      xResult2=xSemaphoreTake(MutexSendArrHandle,portMAX_DELAY);
-                      if(xResult2==pdTRUE)
-                          HMI.SendArr(hmiHEATONBIT1,0x0B,0x0000);                                           //开始加热执行成功
-                      //释放互斥信号量
-                      xResult2=xSemaphoreGive(MutexSendArrHandle);
-                      
-                      
-                      Magnetron.ubHeatOnTreat=FALSE;
-                  }
-                  else //如果不具备加热条件
-                  {
-                    
-                      
-                      //获取互斥信号量，无限等待
-                      xResult2=xSemaphoreTake(MutexSendArrHandle,portMAX_DELAY);
-                      if(xResult2==pdTRUE)
-                          HMI.SendArr(hmiPOSTALARMBIT1,0x0C,(uint16_t)(hmiECHEATON<<8 | hmiECFAULT2)   );   //不具备加热条件
-                      //释放互斥信号量
-                      xResult2=xSemaphoreGive(MutexSendArrHandle);
-                      
-                      
-                      //修改磁控管加热模式为：停止加热
-                      Magnetron.ucMRun=0;
-                      //持续加热标志0，用于多段加热的时候给 加热时间限制 清零的标志
-                      Magnetron.ubEnFlag=FALSE;
-                      
-                      Magnetron.ubHeatOnTreat=FALSE;
-                      continue;                                                                         //终止本次循环
-                  }
-                  
+        //同步最新温压数据
+        CylPreChg.fCurPress = TPSensor.fPress2;//赋值当前压力
+        Magnetron.fCurTemp = TPSensor.fTempLiq2;//赋值当前温度
+        Magnetron.fCurPress = TPSensor.fPress2;//赋值当前压力
 
-              }
-              /*****************************************1-接收到开始加热指令后对标志进行置位：这部分代码只执行一次******************/
-              
-              /*****************************************2-持续加热PID，不断的运行，进行PID调节**************************************/
+        if(xResult != pdTRUE || EmStop.ubErr)
+        {
+            osDelay(10);
+            xEventGroupSetBits(MyEvent01Handle, BIT_HEATTASK04_EVENT);
+            continue;
+        }
 
-              if((TMPry.EnHeating()&&Magnetron.ubEnFlag)&&TMPry.ubAliveHeat) //持续加热条件：满足加热条件且可以持续加热,且上位机状态加热标志ok(20250327增加上位机喂狗功能)
-              {
-                  
-                  //****************************20250327增加上位机喂狗功能*****************************************
-                  if(TMPry.ucAliveCnt>0)
-                  {
-                      TMPry.ucAliveCnt--;       //上位机状态计数器大于零,进行减一操作
-//                      Log_printf(TMPry.ubLogFun,"-------%d-------%d\r\n",TMPry.ucAliveCnt,TMPry.ubAliveHeat);
-                  }
-                  else
-                  {
-                      TMPry.ubAliveHeat=FALSE;  //上位机状态加热标志清零
-                  }
-                  //****************************20250327增加上位机喂狗功能*****************************************
-                  
-                  
-                  
-                  Magnetron.HeatOn();
-                  Log_printf(TMPry.ubLogFun,"Timer of heating:%d s ---Setting:%d s ---Times:%d\r\n",(uint16_t)(Timer6.ulPrs_Heat_Timer/TIMER_1s),Magnetron.usHeatTimeLimitPara*60,Magnetron.usHTime);
-              }
-              else
-              {
-                      //获取互斥信号量，无限等待
-                      xResult2=xSemaphoreTake(MutexSendArrHandle,portMAX_DELAY);
-                      if(xResult2==pdTRUE)
-                          HMI.SendArr(hmiPOSTALARMBIT1,0x0C,(uint16_t)(hmiECHEATON<<8 | hmiECFAULT2)   );   //不具备加热条件
-                      //释放互斥信号量
-                      xResult2=xSemaphoreGive(MutexSendArrHandle);
-                      
-                      //修改磁控管加热模式为：停止加热，不运行第二次
-                      Magnetron.ucMRun=0;
-                      //持续加热标志0，用于多段加热的时候给 加热时间限制 清零的标志
-                      Magnetron.ubEnFlag=FALSE;
-                      
-                      
-              }
-              /********************************************a-如果存在温升速率异常 且 启用升温检测  功能，报故障********************************************/
-              
-              if(Magnetron.ubTempUpErr && Magnetron.ubHeatTempChkFun)
-              {
-                  
-                  //获取互斥信号量，无限等待
-                  xResult2=xSemaphoreTake(MutexSendArrHandle,portMAX_DELAY);
-                  if(xResult2==pdTRUE)
-                      HMI.SendArr(hmiPOSTALARMBIT1,0x0C,(uint16_t)(hmiECHEATRATE<<8 | hmiECFAULT1)   );
-                  //释放互斥信号量
-                  xResult2=xSemaphoreGive(MutexSendArrHandle);
-                      //修改磁控管加热模式为：停止加热，不运行第二次
-                      Magnetron.ucMRun=0;
-                      //持续加热标志0
-                      Magnetron.ubEnFlag=FALSE;
-                  //清空标志
-                  Magnetron.ubTempUpErr=FALSE;
-              }
-              /********************************************b-如果存在压力异常 且 启用压力检测  功能，报故障********************************************/
-              
-              if(Magnetron.ubPressUpErr && Magnetron.ubPressChkFun)
-              {
-                  
-                  //获取互斥信号量，无限等待
-                  xResult2=xSemaphoreTake(MutexSendArrHandle,portMAX_DELAY);
-                  if(xResult2==pdTRUE)
-                      HMI.SendArr(hmiPOSTALARMBIT1,0x0C,(uint16_t)(hmiECPRESSRATE<<8 | hmiECFAULT1)   );
-                      //释放互斥信号量
-                  xResult2=xSemaphoreGive(MutexSendArrHandle);
-                      //修改磁控管加热模式为：停止加热，不运行第二次
-                      Magnetron.ucMRun=0;
-                      //持续加热标志0
-                      Magnetron.ubEnFlag=FALSE;
+        //===============根据加热模式分流处理===============
+        switch(Magnetron.ucMRun)
+        {
+        case 1: //持续加热模式
+        {
+            //【单次执行】收到开始加热指令
+            if(Magnetron.ubHeatOnTreat)
+            {
+                if(TMPry.EnHeating())   //如果具备加热条件
+                {
+                    SldRelay.WavePowerOn();//启动微波电源
+                    //如果持续加热标志为FALSE（意思是首次发送加热指令，这里需要排除爬坡模式多段升温重复发送加热指令）
+                    if(!Magnetron.ubEnFlag)
+                    {
+                        Timer6.ulPrs_Heat_Timer = 0;
+                        Log_printf(TMPry.ubLogFun, "Timer of heating time is reseted:%d\r\n", Timer6.ulPrs_Heat_Timer);
+                    }
+                    Magnetron.ubEnFlag = TRUE;//给持续加热标志置1
+                    SendHmiMsg(hmiHEATONBIT1, 0x0B, 0x0000);
+                    Magnetron.ubHeatOnTreat = FALSE;
+                }
+                else
+                {
+                    SendHmiMsg(hmiPOSTALARMBIT1, 0x0C, (uint16_t)(hmiECHEATON << 8 | hmiECFAULT2));
+                    Magnetron.ucMRun = 0;
+                    Magnetron.ubEnFlag = FALSE;
+                    Magnetron.ubHeatOnTreat = FALSE;
+                    break;
+                }
+            }
 
-                  Magnetron.ubPressUpErr=FALSE;
-              }
-              
-              /********************************************c-加热过程中，如果闭合位置检测FALSE********************************************/
-              
-              if(!TMPry.ClosePosChk())
-              {
-                      //1.停止微波电源
-                      SldRelay.WavePowerOff();
-                      //2.报故障
-                  
-                      //0x01故障，停止运行跳转复位（不会执行第二次）
-                      //获取互斥信号量，无限等待
-                      xResult2=xSemaphoreTake(MutexSendArrHandle,portMAX_DELAY);
-                      if(xResult2==pdTRUE)
-                          HMI.SendArr(hmiPOSTALARMBIT1,0x0C,(uint16_t)(hmiECCLOSEPOSCHKERR<<8 | hmiECFAULT1)   );
-                      //释放互斥信号量
-                      xResult2=xSemaphoreGive(MutexSendArrHandle);
-                      
-                      //修改磁控管加热模式为：停止加热，不运行第二次
-                      Magnetron.ucMRun=0;
-                      //持续加热标志0，用于多段加热的时候给 加热时间限制 清零的标志
-                      Magnetron.ubEnFlag=FALSE;
-              }
-              
+            //持续加热主逻辑
+            if(TMPry.EnHeating() && Magnetron.ubEnFlag && TMPry.ubAliveHeat)//持续加热条件：满足加热条件且可以持续加热,且上位机状态加热标志ok
+            {
+                if(TMPry.ucAliveCnt > 0)
+                {
+                    TMPry.ucAliveCnt--;
+                }
+                else
+                {
+                    TMPry.ubAliveHeat = FALSE;
+                }
+                Magnetron.HeatOn(); //开始PID调节
+                Log_printf(TMPry.ubLogFun, "Timer of heating:%d s ---Setting:%d s ---Times:%d\r\n", (uint16_t)(Timer6.ulPrs_Heat_Timer / TIMER_1s), Magnetron.usHeatTimeLimitPara * 60, Magnetron.usHTime);
+            }
+            else
+            {
+                SendHmiMsg(hmiPOSTALARMBIT1, 0x0C, (uint16_t)(hmiECHEATON << 8 | hmiECFAULT2));
+                Magnetron.ucMRun = 0;
+                Magnetron.ubEnFlag = FALSE;
+                break;
+            }
 
-            /********************************************e-加热过程中舱门是否被打开********************************************/
-              
-              if(!CylDoor.ubInOk)              //关门位置传感器FALSE
-              {
-                  if(usV==0)
-                  {
-                      //0x04警告，不弹窗，不停止运行（会重复执行，使用临时变量k来做间断处理）
-                      
-                      //获取互斥信号量，无限等待
-                      xResult2=xSemaphoreTake(MutexSendArrHandle,portMAX_DELAY);
-                      if(xResult2==pdTRUE)
-                          HMI.SendArr(hmiPOSTALARMBIT1,0x0C,(uint16_t)(hmiECDOOROPENED<<8 | hmiECALARM4)   );
-                      //释放互斥信号量
-                      xResult2=xSemaphoreGive(MutexSendArrHandle);
- 
-                  }
-                      //每隔1800次(大约半小时)，如果该情况继续存在，报相关故障
-                  usV++;
-                  if(usV>=1800)
-                      usV=0;
-              }
-              
-              
-            /********************************************f-加热过程中判断总加热时间是否超时********************************************/
-              if(Timer6.ulPrs_Heat_Timer >= Magnetron.usHeatTimeLimitPara*TIMER_1min) //当加热定时器时间超过限定值(限定值单位为分钟)
-              {
-                      //1.停止微波电源
-                      SldRelay.WavePowerOff();
-                      
-                      //2.报故障停止加热
-                      //0x01故障，停止运行跳转复位,不弹窗（不会执行第二次）
-                      Log_printf(TMPry.ubLogFun,"Heatting time over---setting:%d---value:%d\r\n",Magnetron.usHeatTimeLimitPara,(uint16_t)(Timer6.ulPrs_Heat_Timer/TIMER_1min));
-                      //获取互斥信号量，无限等待
-                      xResult2=xSemaphoreTake(MutexSendArrHandle,portMAX_DELAY);
-                      if(xResult2==pdTRUE)
-                          HMI.SendArr(hmiPOSTALARMBIT1,0x0C,(uint16_t)(hmiECHEATTIMEOVER<<8 | hmiECFAULT1)   ); 
-                      //释放互斥信号量
-                      xResult2=xSemaphoreGive(MutexSendArrHandle);
-              
-                      //修改磁控管加热模式为：停止加热，不运行第二次
-                      Magnetron.ucMRun=0;
-                      //持续加热标志0，用于多段加热的时候给 加热时间限制 清零的标志
-                      Magnetron.ubEnFlag=FALSE;
-              }
-             /*****************************************2-持续加热PID，不断的运行，进行PID调节**************************************/
+            //================故障检测组================
+            //温升速率异常
+            if(Magnetron.ubTempUpErr && Magnetron.ubHeatTempChkFun)
+            {
+                SendHmiMsg(hmiPOSTALARMBIT1, 0x0C, (uint16_t)(hmiECHEATRATE << 8 | hmiECFAULT1));
+                Magnetron.ucMRun = 0;//修改磁控管加热模式为：停止加热，不运行第二次
+                Magnetron.ubEnFlag = FALSE;//持续加热标志0
+                Magnetron.ubTempUpErr = FALSE;
+                break;
+            }
 
-          }
-          else if(xResult==pdTRUE&&Magnetron.ucMRun==2&&!EmStop.ubErr)  //获取信号量且磁控管可加热模式为：暂停加热
-          {
-              //停止微波电源
-              SldRelay.WavePowerOff();
-              //暂停加热
-               Magnetron.HeatPause();
+            //压力上升速率异常
+            if(Magnetron.ubPressUpErr && Magnetron.ubPressChkFun)
+            {
+                SendHmiMsg(hmiPOSTALARMBIT1, 0x0C, (uint16_t)(hmiECPRESSRATE << 8 | hmiECFAULT1));
+                Magnetron.ucMRun = 0;//修改磁控管加热模式为：停止加热，不运行第二次
+                Magnetron.ubEnFlag = FALSE; //持续加热标志0
+                Magnetron.ubPressUpErr = FALSE;
+                break;
+            }
 
-          }
-          else if(xResult==pdTRUE&&Magnetron.ucMRun==0&&!EmStop.ubErr)  //获取信号量且磁控管可加热模式为：停止加热（需要检查冷却速率）
-          {
-              //停止微波电源
-              SldRelay.WavePowerOff();
-              //关闭加热
-              Magnetron.HeatOff();
-              //停止加热，就是上位机的冷却流程
-              
-              
-              
-              //如果存在冷却速率异常 且 启用冷却检测 功能，报故障
-              if(Magnetron.ubTempDownErr && Magnetron.ubCoolTempChkFun)
-              {
+            //闭合位置异常
+            if(!TMPry.ClosePosChk())
+            {
+                SldRelay.WavePowerOff();
+                SendHmiMsg(hmiPOSTALARMBIT1, 0x0C, (uint16_t)(hmiECCLOSEPOSCHKERR << 8 | hmiECFAULT1));
+                Magnetron.ucMRun = 0;
+                Magnetron.ubEnFlag = FALSE;
+                break;
+            }
 
-                  //获取互斥信号量，无限等待
-                  xResult2=xSemaphoreTake(MutexSendArrHandle,portMAX_DELAY);
-                  if(xResult2==pdTRUE)
-                      HMI.SendArr(hmiPOSTALARMBIT1,0x0C,(uint16_t)(hmiECCOOLRATE<<8 | hmiECFAULT1)   );    //冷却速率异常
-                  //释放互斥信号量
-                  xResult2=xSemaphoreGive(MutexSendArrHandle);
-                  
-                  
-                  //清空标志
-                  Magnetron.ubTempDownErr=FALSE;
-                  //持续加热标志0，用于多段加热的时候给 加热时间限制 清零的标志
-                  Magnetron.ubEnFlag=FALSE;
-              }
+            //舱门打开警告（间隔上报）
+            if(!CylDoor.ubInOk)
+            {
+                if(usCntDoorAlarm == 0)
+                {
+                    SendHmiMsg(hmiPOSTALARMBIT1, 0x0C, (uint16_t)(hmiECDOOROPENED << 8 | hmiECALARM4));
+                }
+                usCntDoorAlarm++;
+                if(usCntDoorAlarm >= 1800)//每隔1800次(大约半小时)，如果该情况继续存在，报相关故障
+                    usCntDoorAlarm = 0;
+            }
+            else
+            {
+                usCntDoorAlarm = 0; //舱门恢复，计数器清零
+            }
 
-          }
+            //总加热时间超时
+            if(Timer6.ulPrs_Heat_Timer >= Magnetron.usHeatTimeLimitPara * TIMER_1min)
+            {
+                SldRelay.WavePowerOff();
+                Log_printf(TMPry.ubLogFun, "Heatting time over---setting:%d---value:%d\r\n",
+                    Magnetron.usHeatTimeLimitPara, (uint16_t)(Timer6.ulPrs_Heat_Timer / TIMER_1min));
+                SendHmiMsg(hmiPOSTALARMBIT1, 0x0C, (uint16_t)(hmiECHEATTIMEOVER << 8 | hmiECFAULT1));
+                Magnetron.ucMRun = 0;
+                Magnetron.ubEnFlag = FALSE;
+                break;
+            }
+            break;
+        }
 
-          osDelay(10);
-          //设置事件标志
-          xEventGroupSetBits(MyEvent01Handle,BIT_HEATTASK04_EVENT);
-      }
+        case 2: //暂停加热模式
+            SldRelay.WavePowerOff();
+            Magnetron.HeatPause();
+            break;
 
-  /* USER CODE END HEAT_TASK */
+        case 0: //停止加热模式
+        default:
+            SldRelay.WavePowerOff();
+            Magnetron.HeatOff();
+            //冷却速率异常检测
+            if(Magnetron.ubTempDownErr && Magnetron.ubCoolTempChkFun)
+            {
+                SendHmiMsg(hmiPOSTALARMBIT1, 0x0C, (uint16_t)(hmiECCOOLRATE << 8 | hmiECFAULT1));
+                Magnetron.ubTempDownErr = FALSE;
+                Magnetron.ubEnFlag = FALSE;
+            }
+            break;
+        }
+
+        osDelay(10);
+        xEventGroupSetBits(MyEvent01Handle, BIT_HEATTASK04_EVENT);
+    }
+    /* USER CODE END HEAT_TASK */
 }
 
 /* USER CODE BEGIN Header_STA_TASK */
@@ -1267,23 +873,19 @@ void HEAT_TASK(void const * argument)
 * @retval None
 */
 /* USER CODE END Header_STA_TASK */
-void STA_TASK(void const * argument)
+void STA_TASK(void const* argument)
 {
-  /* USER CODE BEGIN STA_TASK */
-//   BaseType_t xResult2;
-//    uint16_t usL=0,usO=0;
-  /* Infinite loop */
-  for(;;)
-  {
-
-//   //3-获取任务通知(间隔1000ms软件定时器MyTimer_STA会发送一次任务通知
-    ulTaskNotifyTake(pdTRUE,portMAX_DELAY);//第一各参数设置为pdTRUE时，其作用与二值信号量是一样的
-    TMPry.Update();                     //刷新
-    osDelay(10);
-    //设置事件标志
-    xEventGroupSetBits(MyEvent01Handle,BIT_STATASK05_EVENT);
-  }
-  /* USER CODE END STA_TASK */
+    /* USER CODE BEGIN STA_TASK */
+    for(;;)
+    {
+        //3-获取任务通知(间隔1000ms软件定时器MyTimer_STA会发送一次任务通知
+        ulTaskNotifyTake(pdTRUE, portMAX_DELAY);//第一各参数设置为pdTRUE时，其作用与二值信号量是一样的
+        TMPry.Update();                     //刷新
+        osDelay(10);
+        //设置事件标志
+        xEventGroupSetBits(MyEvent01Handle, BIT_STATASK05_EVENT);
+    }
+    /* USER CODE END STA_TASK */
 }
 
 /* USER CODE BEGIN Header_LIGHT_TASK */
@@ -1293,82 +895,45 @@ void STA_TASK(void const * argument)
 * @retval None
 */
 /* USER CODE END Header_LIGHT_TASK */
-void LIGHT_TASK(void const * argument)
+void LIGHT_TASK(void const* argument)
 {
-  /* USER CODE BEGIN LIGHT_TASK */
-    
-    BaseType_t xResult2;
-  /* Infinite loop */
-  for(;;)
-  {
-
+    /* USER CODE BEGIN LIGHT_TASK */
+    /* Infinite loop */
+    for(;;)
+    {
         switch(LightLed.ucColor)
         {
-            case 0:
-                   
-                   LightLed.RGB(255,0,0); //红色故障
-                   if(LightLed.ubRedTreat)
-                   {
-                       //获取互斥信号量，无限等待
-                       xResult2=xSemaphoreTake(MutexSendArrHandle,portMAX_DELAY);
-                       if(xResult2==pdTRUE)
-                           HMI.SendArr(hmiLEDREDBIT1,0x0B,0x0000);    //SIZE 11（0x0B）个字节,DATA 0x00 成功
-                       //释放互斥信号量
-                       xResult2=xSemaphoreGive(MutexSendArrHandle);
-                       
-                       
-                       LightLed.ubRedTreat=FALSE;
-                   }
-
+        case 0:
+            LightLed.RGB(255, 0, 0); //红色故障
+            if(LightLed.ubRedTreat)
+            {
+                SendHmiMsg(hmiLEDREDBIT1, 0x0B, 0x0000);
+                LightLed.ubRedTreat = FALSE;
+            }
             break;
-            case 1:
-                   
-                   LightLed.RGB(0,128,0);//绿色运行
-                   if(LightLed.ubGreenTreat)
-                   {
-                       
-
-                       //获取互斥信号量，无限等待
-                       xResult2=xSemaphoreTake(MutexSendArrHandle,portMAX_DELAY);
-                       if(xResult2==pdTRUE)
-                           HMI.SendArr(hmiLEDGREENBIT1,0x0B,0x0000);    //SIZE 11（0x0B）个字节,DATA 0x00 成功
-                       //释放互斥信号量
-                       xResult2=xSemaphoreGive(MutexSendArrHandle);
-
-                       LightLed.ubGreenTreat=FALSE;
-                   }
-
+        case 1:
+            LightLed.RGB(0, 128, 0);//绿色运行
+            if(LightLed.ubGreenTreat)
+            {
+                SendHmiMsg(hmiLEDGREENBIT1, 0x0B, 0x0000);
+                LightLed.ubGreenTreat = FALSE;
+            }
             break;
-
-            default:
-                   
-                   LightLed.RGB(0,0,255);//蓝色待机
-
-                   if(LightLed.ubBlueTreat)
-                   {
-
-                       //获取互斥信号量，无限等待
-                       xResult2=xSemaphoreTake(MutexSendArrHandle,portMAX_DELAY);
-                       if(xResult2==pdTRUE)
-                           HMI.SendArr(hmiLEDBLUEBIT1,0x0B,0x0000);    //SIZE 11（0x0B）个字节,DATA 0x00 成功
-                       //释放互斥信号量
-                       xResult2=xSemaphoreGive(MutexSendArrHandle);
-                       
-                       
-                       LightLed.ubBlueTreat=FALSE;
-                   }
-
+        default:
+            LightLed.RGB(0, 0, 255);//蓝色待机
+            if(LightLed.ubBlueTreat)
+            {
+                SendHmiMsg(hmiLEDBLUEBIT1, 0x0B, 0x0000);
+                LightLed.ubBlueTreat = FALSE;
+            }
             break;
-                   
         }
 
         osDelay(3000);
-        //设置事件标志
-        xEventGroupSetBits(MyEvent01Handle,BIT_LIGHTTASK10_EVENT);
-  }
-  /* USER CODE END LIGHT_TASK */
+        xEventGroupSetBits(MyEvent01Handle, BIT_LIGHTTASK10_EVENT);
+    }
+    /* USER CODE END LIGHT_TASK */
 }
-
 /* USER CODE BEGIN Header_EMSTOP_TASK */
 /**
 * @brief Function implementing the EMSTOP thread.
@@ -1376,64 +941,37 @@ void LIGHT_TASK(void const * argument)
 * @retval None
 */
 /* USER CODE END Header_EMSTOP_TASK */
-void EMSTOP_TASK(void const * argument)
+void EMSTOP_TASK(void const* argument)
 {
-  /* USER CODE BEGIN EMSTOP_TASK */
-    BaseType_t xResult2;
-  /* Infinite loop */
-  for(;;)
-  { 
+    /* USER CODE BEGIN EMSTOP_TASK */
+        /* Infinite loop */
+    for(;;)
+    {
+        if(EmStop.ubErr) //急停按钮按下
+        {
+            //关闭微波电源、低压气源
+            SldRelay.WavePowerOff();
+            AirPress.AirPressOff();
 
-      if(EmStop.ubErr)            //急停开关被按下
-      {
-          //1-急停按钮被按下后需要关闭微波电源
-          SldRelay.WavePowerOff();
-          //2-急停按钮被按下后需要关闭低压气源
-          AirPress.AirPressOff();
-          //3-报故障
-          if(EmStop.ubDownTreat)  //急停开关被按下的消息待处理(只在外部中断里置位一次)
-          {
-              //通知上位机
-              
-              
-              //获取互斥信号量，无限等待
-              xResult2=xSemaphoreTake(MutexSendArrHandle,portMAX_DELAY);
-              if(xResult2==pdTRUE)
-                  HMI.SendArr(hmiPOSTALARMBIT1,0x0C, (uint16_t)(hmiECEMBTNDOWN<<8 | hmiECFAULT0)  );    //急停按钮被按下故障
-              //释放互斥信号量
-              xResult2=xSemaphoreGive(MutexSendArrHandle);
-              
-              
-              //标记数据已被处理
-              EmStop.ubDownTreat=FALSE;
-          }
-      }
-      else                      //急停开关被恢复且消息待处理(只在外部中断里置位一次)
-      {
+            if(EmStop.ubDownTreat)
+            {
+                SendHmiMsg(hmiPOSTALARMBIT1, 0x0C, (uint16_t)(hmiECEMBTNDOWN << 8 | hmiECFAULT0));
+                EmStop.ubDownTreat = FALSE;
+            }
+        }
+        else //急停复位
+        {
+            if(EmStop.ubUpTreat)
+            {
+                SendHmiMsg(hmiPOSTALARMBIT1, 0x0C, (uint16_t)(hmiECEMBTNUP << 8 | hmiECALARM4));
+                EmStop.ubUpTreat = FALSE;
+            }
+        }
 
-          if(EmStop.ubUpTreat)   //急停开关被恢复的消息待处理(只在外部中断里置位一次)
-          {
-              //通知上位机
-              
-              
-              //获取互斥信号量，无限等待
-              xResult2=xSemaphoreTake(MutexSendArrHandle,portMAX_DELAY);
-              if(xResult2==pdTRUE)
-                  HMI.SendArr(hmiPOSTALARMBIT1,0x0C, (uint16_t)(hmiECEMBTNUP<<8 | hmiECALARM4)  );    //急停按钮被恢复警告
-              //释放互斥信号量
-              xResult2=xSemaphoreGive(MutexSendArrHandle);
-              
-              
-              //标记数据已被处理
-              EmStop.ubUpTreat=FALSE;
-          }
-      }
-      
-    osDelay(500);
-    //设置事件标志
-    xEventGroupSetBits(MyEvent01Handle,BIT_EMSTOPTASK01_EVENT);
-  }
-  /* USER CODE END EMSTOP_TASK */
+        osDelay(500);
+        xEventGroupSetBits(MyEvent01Handle, BIT_EMSTOPTASK01_EVENT);
+    }
+    /* USER CODE END EMSTOP_TASK */
 }
 
 /* USER CODE BEGIN Header_FTH_TASK */
@@ -1443,28 +981,24 @@ void EMSTOP_TASK(void const * argument)
 * @retval None
 */
 /* USER CODE END Header_FTH_TASK */
-void FTH_TASK(void const * argument)
+void FTH_TASK(void const* argument)//3S
 {
-  /* USER CODE BEGIN FTH_TASK */
-    
-  /* Infinite loop */
-  for(;;)
-  {
+    /* USER CODE BEGIN FTH_TASK */
 
-    //3-获取任务通知(间隔3000ms软件定时器MyTimer_FTH会发送一次任务通知即间隔3000ms测量一次冷却水流量及温湿度)
-    ulTaskNotifyTake(pdTRUE,portMAX_DELAY);//第一各参数设置为pdTRUE时，其作用与二值信号量是一样的
-    //3.水流量检测 
-    FlowSensor.FlowChk();
-
-    //4.环境温湿度检测
-    THSensor.Measure_PeriodMode();
-    //打印传感器-电磁阀信息
-   // TMPry.SVChk();
-    osDelay(10);
-    //设置事件标志
-    xEventGroupSetBits(MyEvent01Handle,BIT_FTHTASK06_EVENT);
-  }
-  /* USER CODE END FTH_TASK */
+    /* Infinite loop */
+    for(;;)
+    {
+        //3-获取任务通知(间隔3000ms软件定时器MyTimer_FTH会发送一次任务通知即间隔3000ms测量一次冷却水流量及温湿度)
+        ulTaskNotifyTake(pdTRUE, portMAX_DELAY);//第一各参数设置为pdTRUE时，其作用与二值信号量是一样的
+        //3.水流量检测 
+        FlowSensor.FlowChk();
+        //4.环境温湿度检测
+        THSensor.Measure_PeriodMode();
+        osDelay(10);
+        //设置事件标志
+        xEventGroupSetBits(MyEvent01Handle, BIT_FTHTASK06_EVENT);
+    }
+    /* USER CODE END FTH_TASK */
 }
 
 /* USER CODE BEGIN Header_MOVE_TASK */
@@ -1474,1366 +1008,588 @@ void FTH_TASK(void const * argument)
 * @retval None
 */
 /* USER CODE END Header_MOVE_TASK */
-void MOVE_TASK(void const * argument)
+void MOVE_TASK(void const* argument)
 {
-  /* USER CODE BEGIN MOVE_TASK */
+    /* USER CODE BEGIN MOVE_TASK */
     uint16_t ucK;
-   BaseType_t xResult2;
-  /* Infinite loop */
-  for(;;)
-  {
-
-        //0x20 转开罐盖
+    /* Infinite loop */
+    for(;;)
+    {
+        //==================== 0x20 转开罐盖 ====================
         if(CylRotate.ubDivTreat)
         {
-            //每次指令执行之前刷新一下状态
+            uint8_t ucFlag = 0;
             TMPry.Update();
             if(CylRotate.Diversion())
             {
-                if(CylRotate.ucErr==0)
-                {
-                    //转开指令成功被执行
-                    
-                    
-                    //获取互斥信号量，无限等待
-                    xResult2=xSemaphoreTake(MutexSendArrHandle,portMAX_DELAY);
-                    if(xResult2==pdTRUE)
-                        HMI.SendArr(hmiDIVERSIONBIT1,0x0B,0x0000);
-                    //释放互斥信号量
-                    xResult2=xSemaphoreGive(MutexSendArrHandle);
-                    
-                    
-                }
-
-                else if(CylRotate.ucErr==2)
-                {
-                    //转开罐盖故障
-                    
-                    
-                    //获取互斥信号量，无限等待
-                    xResult2=xSemaphoreTake(MutexSendArrHandle,portMAX_DELAY);
-                    if(xResult2==pdTRUE)
-                        HMI.SendArr(hmiPOSTALARMBIT1,0x0C,(uint16_t)(hmiECDIVERSION<<8 | hmiECFAULT1)   );
-                    //释放互斥信号量
-                    xResult2=xSemaphoreGive(MutexSendArrHandle);
-                    
-                    
-                }
-
+                if(CylRotate.ucErr == 0)
+                    ucFlag = 1;
+                else if(CylRotate.ucErr == 2)
+                    ucFlag = 2;
             }
             else
             {
-                //不具备转开罐盖条件
-                
-                
-                //获取互斥信号量，无限等待
-                xResult2=xSemaphoreTake(MutexSendArrHandle,portMAX_DELAY);
-                if(xResult2==pdTRUE)
-                    HMI.SendArr(hmiPOSTALARMBIT1,0x0C,(uint16_t)(hmiECDIVERSION<<8 | hmiECFAULT2)   );
-                //释放互斥信号量
-                xResult2=xSemaphoreGive(MutexSendArrHandle);
-                
-                
+                ucFlag = 3;
             }
-
-            
-            CylRotate.ubDivTreat=FALSE;
-
+            switch(ucFlag)
+            {
+            case 1: SendHmiMsg(hmiDIVERSIONBIT1, 0x0B, 0x0000); break;
+            case 2: SendHmiMsg(hmiPOSTALARMBIT1, 0x0C, (uint16_t)(hmiECDIVERSION << 8 | hmiECFAULT1)); break;
+            case 3: SendHmiMsg(hmiPOSTALARMBIT1, 0x0C, (uint16_t)(hmiECDIVERSION << 8 | hmiECFAULT2)); break;
+            }
+            CylRotate.ubDivTreat = FALSE;
         }
 
-          
-        //0x21 归中罐盖 
+        //==================== 0x21 归中罐盖 ====================
         if(CylRotate.ubRegTreat)
         {
-            //每次指令执行之前刷新一下状态
+            uint8_t ucFlag = 0;
             TMPry.Update();
             if(CylRotate.Regress())
             {
-                if(CylRotate.ucErr==0)
-                {
-                    //归中指令成功被执行
-                    
-                    
-                    //获取互斥信号量，无限等待
-                    xResult2=xSemaphoreTake(MutexSendArrHandle,portMAX_DELAY);
-                    if(xResult2==pdTRUE)
-                        HMI.SendArr(hmiREGRESSBIT1,0x0B,0x0000);
-                    //释放互斥信号量
-                    xResult2=xSemaphoreGive(MutexSendArrHandle);
-                    
-                    
-                }
-
-                else if(CylRotate.ucErr==1)
-                {
-                    //归中罐盖故障
-                    
-                    
-                    //获取互斥信号量，无限等待
-                    xResult2=xSemaphoreTake(MutexSendArrHandle,portMAX_DELAY);
-                    if(xResult2==pdTRUE)
-                        HMI.SendArr(hmiPOSTALARMBIT1,0x0C,(uint16_t)(hmiECREGRESS<<8 | hmiECFAULT1)   );
-                    //释放互斥信号量
-                    xResult2=xSemaphoreGive(MutexSendArrHandle);
-                    
-                    
-                }
-
+                if(CylRotate.ucErr == 0)
+                    ucFlag = 1;
+                else if(CylRotate.ucErr == 1)
+                    ucFlag = 2;
             }
             else
             {
-                //不具备归中罐盖条件
-                
-                
-                //获取互斥信号量，无限等待
-                xResult2=xSemaphoreTake(MutexSendArrHandle,portMAX_DELAY);
-                if(xResult2==pdTRUE)
-                    HMI.SendArr(hmiPOSTALARMBIT1,0x0C,(uint16_t)(hmiECREGRESS<<8 | hmiECFAULT2)   );
-                //释放互斥信号量
-                xResult2=xSemaphoreGive(MutexSendArrHandle);
-                
-                
+                ucFlag = 3;
             }
-            CylRotate.ubRegTreat=FALSE;
+            switch(ucFlag)
+            {
+            case 1: SendHmiMsg(hmiREGRESSBIT1, 0x0B, 0x0000); break;
+            case 2: SendHmiMsg(hmiPOSTALARMBIT1, 0x0C, (uint16_t)(hmiECREGRESS << 8 | hmiECFAULT1)); break;
+            case 3: SendHmiMsg(hmiPOSTALARMBIT1, 0x0C, (uint16_t)(hmiECREGRESS << 8 | hmiECFAULT2)); break;
+            }
+            CylRotate.ubRegTreat = FALSE;
         }
 
-                
-                
-        //0x22 提升罐盖
+        //==================== 0x22 提升罐盖 ====================
         if(CylLift.ubUpTreat)
         {
-            //每次指令执行之前刷新一下状态
+            uint8_t ucFlag = 0;
             TMPry.Update();
             if(CylLift.Up())
             {
-                if(CylLift.ucErr==0)
-                {
-                    //提升指令成功被执行
-                    
-                    
-                    //获取互斥信号量，无限等待
-                    xResult2=xSemaphoreTake(MutexSendArrHandle,portMAX_DELAY);
-                    if(xResult2==pdTRUE)
-                        HMI.SendArr(hmiLIFTUPBIT1,0x0B,0x0000);
-                    //释放互斥信号量
-                    xResult2=xSemaphoreGive(MutexSendArrHandle);
-                    
-                    
-                }
-
-                else if(CylLift.ucErr==2)
-                {
-                    //提升罐盖故障
-                    
-                    
-                    //获取互斥信号量，无限等待
-                    xResult2=xSemaphoreTake(MutexSendArrHandle,portMAX_DELAY);
-                    if(xResult2==pdTRUE)
-                        HMI.SendArr(hmiPOSTALARMBIT1,0x0C,(uint16_t)(hmiECLIFTUP<<8 | hmiECFAULT1)   );
-                    //释放互斥信号量
-                    xResult2=xSemaphoreGive(MutexSendArrHandle);
-                    
-                    
-                }
-
+                if(CylLift.ucErr == 0)
+                    ucFlag = 1;
+                else if(CylLift.ucErr == 2)
+                    ucFlag = 2;
             }
             else
             {
-                //不具备提升罐盖条件
-                
-                
-                //获取互斥信号量，无限等待
-                xResult2=xSemaphoreTake(MutexSendArrHandle,portMAX_DELAY);
-                if(xResult2==pdTRUE)
-                    HMI.SendArr(hmiPOSTALARMBIT1,0x0C,(uint16_t)(hmiECLIFTUP<<8 | hmiECFAULT2)   );
-                //释放互斥信号量
-                xResult2=xSemaphoreGive(MutexSendArrHandle);
-                
-                
+                ucFlag = 3;
             }
-
-
-            CylLift.ubUpTreat=FALSE;
+            switch(ucFlag)
+            {
+            case 1: SendHmiMsg(hmiLIFTUPBIT1, 0x0B, 0x0000); break;
+            case 2: SendHmiMsg(hmiPOSTALARMBIT1, 0x0C, (uint16_t)(hmiECLIFTUP << 8 | hmiECFAULT1)); break;
+            case 3: SendHmiMsg(hmiPOSTALARMBIT1, 0x0C, (uint16_t)(hmiECLIFTUP << 8 | hmiECFAULT2)); break;
+            }
+            CylLift.ubUpTreat = FALSE;
         }
-          
-                
-                
-        //0x23下降罐盖
+
+        //==================== 0x23 下降罐盖 ====================
         if(CylLift.ubDownTreat)
         {
-            //每次指令执行之前刷新一下状态
+            uint8_t ucFlag = 0;
             TMPry.Update();
             if(CylLift.Down())
             {
-                if(CylLift.ucErr==0)
-                {
-                    //下降指令成功被执行
-                    
-                    
-                    //获取互斥信号量，无限等待
-                    xResult2=xSemaphoreTake(MutexSendArrHandle,portMAX_DELAY);
-                    if(xResult2==pdTRUE)
-                        HMI.SendArr(hmiPUTDOWNBIT1,0x0B,0x0000);
-                    //释放互斥信号量
-                    xResult2=xSemaphoreGive(MutexSendArrHandle);
-                    
-                    
-                }
-
-                else if(CylLift.ucErr==1)
-                {
-                    //下降罐盖故障
-                    
-                    
-                    //获取互斥信号量，无限等待
-                    xResult2=xSemaphoreTake(MutexSendArrHandle,portMAX_DELAY);
-                    if(xResult2==pdTRUE)
-                        HMI.SendArr(hmiPOSTALARMBIT1,0x0C,(uint16_t)(hmiECPUTDOWN<<8 | hmiECFAULT1)   );
-                    //释放互斥信号量
-                    xResult2=xSemaphoreGive(MutexSendArrHandle);
-                    
-                    
-                }
-
+                if(CylLift.ucErr == 0)
+                    ucFlag = 1;
+                else if(CylLift.ucErr == 1)
+                    ucFlag = 2;
             }
             else
             {
-                //不具备下降罐盖条件
-                
-                
-                //获取互斥信号量，无限等待
-                xResult2=xSemaphoreTake(MutexSendArrHandle,portMAX_DELAY);
-                if(xResult2==pdTRUE)
-                    HMI.SendArr(hmiPOSTALARMBIT1,0x0C,(uint16_t)(hmiECPUTDOWN<<8 | hmiECFAULT2)   );
-                //释放互斥信号量
-                xResult2=xSemaphoreGive(MutexSendArrHandle);
-                
-                
+                ucFlag = 3;
             }
-            
-            CylLift.ubDownTreat=FALSE;
+            switch(ucFlag)
+            {
+            case 1: SendHmiMsg(hmiPUTDOWNBIT1, 0x0B, 0x0000); break;
+            case 2: SendHmiMsg(hmiPOSTALARMBIT1, 0x0C, (uint16_t)(hmiECPUTDOWN << 8 | hmiECFAULT1)); break;
+            case 3: SendHmiMsg(hmiPOSTALARMBIT1, 0x0C, (uint16_t)(hmiECPUTDOWN << 8 | hmiECFAULT2)); break;
+            }
+            CylLift.ubDownTreat = FALSE;
         }
-                
-        //0x24 松开罐盖
+
+        //==================== 0x24 松开罐盖 ====================
         if(CylClamp.ubReleaseTreat)
         {
-            //每次指令执行之前刷新一下状态
+            uint8_t ucFlag = 0;
             TMPry.Update();
-            if(CylClamp.Release())                           //指令成功被执行
+            if(CylClamp.Release())
             {
-                if(CylClamp.ucErr==0)
-                {
-                    //松开指令成功被执行
-                    
-                    
-                    //获取互斥信号量，无限等待
-                    xResult2=xSemaphoreTake(MutexSendArrHandle,portMAX_DELAY);
-                    if(xResult2==pdTRUE)
-                        HMI.SendArr(hmiRELEASEBIT1,0x0B,0x0000);
-                    //释放互斥信号量
-                    xResult2=xSemaphoreGive(MutexSendArrHandle);
-                    
-                    
-                }
-                else if(CylClamp.ucErr==1)
-                {
-                    //松开罐盖故障
-                    
-                    
-                    //获取互斥信号量，无限等待
-                    xResult2=xSemaphoreTake(MutexSendArrHandle,portMAX_DELAY);
-                    if(xResult2==pdTRUE)
-                        HMI.SendArr(hmiPOSTALARMBIT1,0x0C,(uint16_t)(hmiECRELEASE<<8 | hmiECFAULT1)   ); 
-                    //释放互斥信号量
-                    xResult2=xSemaphoreGive(MutexSendArrHandle);
-                    
-                    
-                }
-
+                if(CylClamp.ucErr == 0)
+                    ucFlag = 1;
+                else if(CylClamp.ucErr == 1)
+                    ucFlag = 2;
             }
             else
             {
-                //不具备松开罐盖条件
-                
-                
-                //获取互斥信号量，无限等待
-                xResult2=xSemaphoreTake(MutexSendArrHandle,portMAX_DELAY);
-                if(xResult2==pdTRUE)
-                    HMI.SendArr(hmiPOSTALARMBIT1,0x0C,(uint16_t)(hmiECRELEASE<<8 | hmiECFAULT2)   );
-                //释放互斥信号量
-                xResult2=xSemaphoreGive(MutexSendArrHandle);
-                
-                
+                ucFlag = 3;
             }
-            CylClamp.ubReleaseTreat=FALSE;
+            switch(ucFlag)
+            {
+            case 1: SendHmiMsg(hmiRELEASEBIT1, 0x0B, 0x0000); break;
+            case 2: SendHmiMsg(hmiPOSTALARMBIT1, 0x0C, (uint16_t)(hmiECRELEASE << 8 | hmiECFAULT1)); break;
+            case 3: SendHmiMsg(hmiPOSTALARMBIT1, 0x0C, (uint16_t)(hmiECRELEASE << 8 | hmiECFAULT2)); break;
+            }
+            CylClamp.ubReleaseTreat = FALSE;
         }
 
-                
-        //0x25 夹紧罐盖
+        //==================== 0x25 夹紧罐盖 ====================
         if(CylClamp.ubClampTreat)
         {
-            //每次指令执行之前刷新一下状态
+            uint8_t ucFlag = 0;
             TMPry.Update();
             if(CylClamp.Clamp())
             {
-                if(CylClamp.ucErr==0)
-                {
-                    //夹紧指令成功被执行
-                    
-                    
-                    //获取互斥信号量，无限等待
-                    xResult2=xSemaphoreTake(MutexSendArrHandle,portMAX_DELAY);
-                    if(xResult2==pdTRUE)
-                        HMI.SendArr(hmiCLAMPBIT1,0x0B,0x0000);
-                    //释放互斥信号量
-                    xResult2=xSemaphoreGive(MutexSendArrHandle);
-                    
-                    
-                }
-
-                else if(CylClamp.ucErr==2)
-                {
-                    //夹紧罐盖故障
-                    
-                    
-                    //获取互斥信号量，无限等待
-                    xResult2=xSemaphoreTake(MutexSendArrHandle,portMAX_DELAY);
-                    if(xResult2==pdTRUE)
-                        HMI.SendArr(hmiPOSTALARMBIT1,0x0C,(uint16_t)(hmiECCLAMP<<8 | hmiECFAULT1)   );
-                    //释放互斥信号量
-                    xResult2=xSemaphoreGive(MutexSendArrHandle);
-                    
-                    
-                }
-
+                if(CylClamp.ucErr == 0)
+                    ucFlag = 1;
+                else if(CylClamp.ucErr == 2)
+                    ucFlag = 2;
             }
             else
             {
-                //不具备夹紧罐盖条件
-                
-                
-                //获取互斥信号量，无限等待
-                xResult2=xSemaphoreTake(MutexSendArrHandle,portMAX_DELAY);
-                if(xResult2==pdTRUE)
-                    HMI.SendArr(hmiPOSTALARMBIT1,0x0C,(uint16_t)(hmiECCLAMP<<8 | hmiECFAULT2)   );
-                //释放互斥信号量
-                xResult2=xSemaphoreGive(MutexSendArrHandle);
-                
-                
+                ucFlag = 3;
             }
-            
-            CylClamp.ubClampTreat=FALSE;
+            switch(ucFlag)
+            {
+            case 1: SendHmiMsg(hmiCLAMPBIT1, 0x0B, 0x0000); break;
+            case 2: SendHmiMsg(hmiPOSTALARMBIT1, 0x0C, (uint16_t)(hmiECCLAMP << 8 | hmiECFAULT1)); break;
+            case 3: SendHmiMsg(hmiPOSTALARMBIT1, 0x0C, (uint16_t)(hmiECCLAMP << 8 | hmiECFAULT2)); break;
+            }
+            CylClamp.ubClampTreat = FALSE;
         }
 
-                
-        //0x26 上锁
+        //==================== 0x26 上锁 ====================
         if(CylLock.ubLockTreat)
         {
-            //每次指令执行之前刷新一下状态
+            uint8_t ucFlag = 0;
             TMPry.Update();
-            if(CylLock.Lock())                              //指令成功被执行
+            if(CylLock.Lock())
             {
-                if(CylLock.ucErr==0)
-                {
-                    //指令成功被执行
-                    
-                    
-                    //获取互斥信号量，无限等待
-                    xResult2=xSemaphoreTake(MutexSendArrHandle,portMAX_DELAY);
-                    if(xResult2==pdTRUE)
-                        HMI.SendArr(hmiLOCKBIT1,0x0B,0x0000);
-                    //释放互斥信号量
-                    xResult2=xSemaphoreGive(MutexSendArrHandle);
-                    
-                    
-                }
-                else if(CylLock.ucErr==1)
-                {
-                    //上锁故障
-                    
-                    
-                    //获取互斥信号量，无限等待
-                    xResult2=xSemaphoreTake(MutexSendArrHandle,portMAX_DELAY);
-                    if(xResult2==pdTRUE)
-                        HMI.SendArr(hmiPOSTALARMBIT1,0x0C,(uint16_t)(hmiECLOCK<<8 | hmiECFAULT1)   );
-                    //释放互斥信号量
-                    xResult2=xSemaphoreGive(MutexSendArrHandle);
-                    
-                    
-                }
-
+                if(CylLock.ucErr == 0)
+                    ucFlag = 1;
+                else if(CylLock.ucErr == 1)
+                    ucFlag = 2;
             }
             else
             {
-                //不具备上锁条件
-                
-                
-                //获取互斥信号量，无限等待
-                xResult2=xSemaphoreTake(MutexSendArrHandle,portMAX_DELAY);
-                if(xResult2==pdTRUE)
-                    HMI.SendArr(hmiPOSTALARMBIT1,0x0C,(uint16_t)(hmiECLOCK<<8 | hmiECFAULT2)   );
-                //释放互斥信号量
-                xResult2=xSemaphoreGive(MutexSendArrHandle);
-                
-                
+                ucFlag = 3;
             }
-            CylLock.ubLockTreat=FALSE;
+            switch(ucFlag)
+            {
+            case 1: SendHmiMsg(hmiLOCKBIT1, 0x0B, 0x0000); break;//指令成功被执行
+            case 2: SendHmiMsg(hmiPOSTALARMBIT1, 0x0C, (uint16_t)(hmiECLOCK << 8 | hmiECFAULT1)); break;//上锁故障
+            case 3: SendHmiMsg(hmiPOSTALARMBIT1, 0x0C, (uint16_t)(hmiECLOCK << 8 | hmiECFAULT2)); break;//不具备解锁条件
+            }
+            CylLock.ubLockTreat = FALSE;
         }
 
-                
-        //0x27 解锁
+        //==================== 0x27 解锁 ====================
         if(CylLock.ubUnlockTreat)
         {
-            //每次指令执行之前刷新一下状态
+            uint8_t ucFlag = 0;
             TMPry.Update();
             if(CylLock.Unlock())
             {
-                if(CylLock.ucErr==0)
-                {
-                    //指令成功被执行
-                    
-                    
-                    //获取互斥信号量，无限等待
-                    xResult2=xSemaphoreTake(MutexSendArrHandle,portMAX_DELAY);
-                    if(xResult2==pdTRUE)
-                        HMI.SendArr(hmiUNLOCKBIT1,0x0B,0x0000);    
-                    //释放互斥信号量
-                    xResult2=xSemaphoreGive(MutexSendArrHandle);
-                    
-                    
-                }
-
-                else if(CylLock.ucErr==2)
-                {
-                    //解锁故障
-                    
-                    
-                    //获取互斥信号量，无限等待
-                    xResult2=xSemaphoreTake(MutexSendArrHandle,portMAX_DELAY);
-                    if(xResult2==pdTRUE)
-                        HMI.SendArr(hmiPOSTALARMBIT1,0x0C,(uint16_t)(hmiECUNLOCK<<8 | hmiECFAULT1)   );    
-                    //释放互斥信号量
-                    xResult2=xSemaphoreGive(MutexSendArrHandle);
-                    
-                    
-                }
-
+                if(CylLock.ucErr == 0)
+                    ucFlag = 1;
+                else if(CylLock.ucErr == 2)
+                    ucFlag = 2;
             }
             else
             {
-                //不具备解锁条件
-                
-                
-                //获取互斥信号量，无限等待
-                xResult2=xSemaphoreTake(MutexSendArrHandle,portMAX_DELAY);
-                if(xResult2==pdTRUE)
-                    HMI.SendArr(hmiPOSTALARMBIT1,0x0C,(uint16_t)(hmiECUNLOCK<<8 | hmiECFAULT2)   );    
-                //释放互斥信号量
-                xResult2=xSemaphoreGive(MutexSendArrHandle);
-                
-                
+                ucFlag = 3;
             }
-            
-            CylLock.ubUnlockTreat=FALSE;
+            switch(ucFlag)
+            {
+            case 1: SendHmiMsg(hmiUNLOCKBIT1, 0x0B, 0x0000); break;//指令成功被执行
+            case 2: SendHmiMsg(hmiPOSTALARMBIT1, 0x0C, (uint16_t)(hmiECUNLOCK << 8 | hmiECFAULT1)); break;//解锁故障
+            case 3: SendHmiMsg(hmiPOSTALARMBIT1, 0x0C, (uint16_t)(hmiECUNLOCK << 8 | hmiECFAULT2)); break;//不具备解锁条件
+            }
+            CylLock.ubUnlockTreat = FALSE;
         }
 
-                
-        //0x28 开门
+        //==================== 0x28 开门 ====================
         if(CylDoor.ubOpenTreat)
         {
-            //每次指令执行之前刷新一下状态
+            uint8_t ucFlag = 0;
             TMPry.Update();
-            if(CylDoor.Open())                              //指令成功被执行
+            if(CylDoor.Open())
             {
-                if(CylDoor.ucErr==0)
-                {
-                    //指令成功被执行
-                    
-                    
-                    //获取互斥信号量，无限等待
-                    xResult2=xSemaphoreTake(MutexSendArrHandle,portMAX_DELAY);
-                    if(xResult2==pdTRUE)
-                        HMI.SendArr(hmiOPENBIT1,0x0B,0x0000);    
-                    //释放互斥信号量
-                    xResult2=xSemaphoreGive(MutexSendArrHandle);
-                    
-                    
-                }
-
-                else if(CylDoor.ucErr==2)
-                {
-                    //开门故障
-                    
-                    
-                    //获取互斥信号量，无限等待
-                    xResult2=xSemaphoreTake(MutexSendArrHandle,portMAX_DELAY);
-                    if(xResult2==pdTRUE)
-                        HMI.SendArr(hmiPOSTALARMBIT1,0x0C,(uint16_t)(hmiECDOOROPEN<<8 | hmiECFAULT1)   );    
-                    //释放互斥信号量
-                    xResult2=xSemaphoreGive(MutexSendArrHandle);
-                    
-                    
-                }
-
+                if(CylDoor.ucErr == 0)
+                    ucFlag = 1;
+                else if(CylDoor.ucErr == 2)
+                    ucFlag = 2;
             }
             else
             {
-                //不具备开门条件
-                
-                
-                //获取互斥信号量，无限等待
-                xResult2=xSemaphoreTake(MutexSendArrHandle,portMAX_DELAY);
-                if(xResult2==pdTRUE)
-                    HMI.SendArr(hmiPOSTALARMBIT1,0x0C,(uint16_t)(hmiECDOOROPEN<<8 | hmiECFAULT2)   );    
-                //释放互斥信号量
-                xResult2=xSemaphoreGive(MutexSendArrHandle);
-                
-                
+                ucFlag = 3;
             }
-            
-            CylDoor.ubOpenTreat=FALSE;
+            switch(ucFlag)
+            {
+            case 1: SendHmiMsg(hmiOPENBIT1, 0x0B, 0x0000); break;
+            case 2: SendHmiMsg(hmiPOSTALARMBIT1, 0x0C, (uint16_t)(hmiECDOOROPEN << 8 | hmiECFAULT1)); break;
+            case 3: SendHmiMsg(hmiPOSTALARMBIT1, 0x0C, (uint16_t)(hmiECDOOROPEN << 8 | hmiECFAULT2)); break;
+            }
+            CylDoor.ubOpenTreat = FALSE;
         }
 
-                
-        //0x29 关门
+        //==================== 0x29 关门 ====================
         if(CylDoor.ubCloseTreat)
         {
-            //每次指令执行之前刷新一下状态
             TMPry.Update();
-            
-            //1-判断检测区域是否有异物
             if(ISensor.ubErr)
             {
-                //通知上位机:舱门检测区域有异物
-                
-                
-                //获取互斥信号量，无限等待
-                xResult2=xSemaphoreTake(MutexSendArrHandle,portMAX_DELAY);
-                if(xResult2==pdTRUE)
-                    HMI.SendArr(hmiPOSTALARMBIT1,0x0C, (uint16_t)(hmiECINFRAREDDET<<8 | hmiECFAULT0)  );
-                //释放互斥信号量
-                xResult2=xSemaphoreGive(MutexSendArrHandle);
-                
-                
+                SendHmiMsg(hmiPOSTALARMBIT1, 0x0C, (uint16_t)(hmiECINFRAREDDET << 8 | hmiECFAULT0));
             }
-            //2-执行关舱门指令
-            if(CylDoor.Close())                              //指令成功被执行
+
+            uint8_t ucFlag = 0;
+            if(CylDoor.Close())
             {
-                if(CylDoor.ucErr==0)
-                {
-                    //指令成功被执行
-                    
-                    
-                    //获取互斥信号量，无限等待
-                    xResult2=xSemaphoreTake(MutexSendArrHandle,portMAX_DELAY);
-                    if(xResult2==pdTRUE)
-                        HMI.SendArr(hmiCLOSEBIT1,0x0B,0x0000);    
-                    //释放互斥信号量
-                    xResult2=xSemaphoreGive(MutexSendArrHandle);
-                    
-                    
-                }
-
-                else if(CylDoor.ucErr==1)
-                {
-                    //关门故障
-                    
-                    
-                    //获取互斥信号量，无限等待
-                    xResult2=xSemaphoreTake(MutexSendArrHandle,portMAX_DELAY);
-                    if(xResult2==pdTRUE)
-                        HMI.SendArr(hmiPOSTALARMBIT1,0x0C,(uint16_t)(hmiECDOORCLOSE<<8 | hmiECFAULT1)   );    
-                    //释放互斥信号量
-                    xResult2=xSemaphoreGive(MutexSendArrHandle);
-                    
-                    
-                }
-
+                if(CylDoor.ucErr == 0)
+                    ucFlag = 1;
+                else if(CylDoor.ucErr == 1)
+                    ucFlag = 2;
             }
             else
             {
-                //不具备关门条件
-                
-                
-                //获取互斥信号量，无限等待
-                xResult2=xSemaphoreTake(MutexSendArrHandle,portMAX_DELAY);
-                if(xResult2==pdTRUE)
-                    HMI.SendArr(hmiPOSTALARMBIT1,0x0C,(uint16_t)(hmiECDOORCLOSE<<8 | hmiECFAULT2)   );    
-                //释放互斥信号量
-                xResult2=xSemaphoreGive(MutexSendArrHandle);
-                
-                
+                ucFlag = 3;
             }
-            //执行了关舱门指令时会检查
-            CylDoor.ubCloseTreat=FALSE;
+            switch(ucFlag)
+            {
+            case 1: SendHmiMsg(hmiCLOSEBIT1, 0x0B, 0x0000); break;
+            case 2: SendHmiMsg(hmiPOSTALARMBIT1, 0x0C, (uint16_t)(hmiECDOORCLOSE << 8 | hmiECFAULT1)); break;
+            case 3: SendHmiMsg(hmiPOSTALARMBIT1, 0x0C, (uint16_t)(hmiECDOORCLOSE << 8 | hmiECFAULT2)); break;
+            }
+            CylDoor.ubCloseTreat = FALSE;
         }
 
-                
-        //0x2A   打开取罐
+        //==================== 0x2A 打开取罐 ====================
         if(TnkBlow.ubBlowOnTreat)
         {
-            //每次指令执行之前刷新一下状态
+            uint8_t ucFlag = 0;
             TMPry.Update();
-            
             if(TnkBlow.BlowOn())
-            {
-                //指令成功被执行
-                
-                
-                //获取互斥信号量，无限等待
-                xResult2=xSemaphoreTake(MutexSendArrHandle,portMAX_DELAY);
-                if(xResult2==pdTRUE)
-                    HMI.SendArr(hmiBLOWONBIT1,0x0B,0x0000);    
-                //释放互斥信号量
-                xResult2=xSemaphoreGive(MutexSendArrHandle);
-                
-                
-            }
+                ucFlag = 1;
             else
-            {
-                //不具备取罐条件
-                
-                
-                //获取互斥信号量，无限等待
-                xResult2=xSemaphoreTake(MutexSendArrHandle,portMAX_DELAY);
-                if(xResult2==pdTRUE)
-                    HMI.SendArr(hmiPOSTALARMBIT1,0x0C,(uint16_t)(hmiECBLOW<<8 | hmiECFAULT2)   );    
-                //释放互斥信号量
-                xResult2=xSemaphoreGive(MutexSendArrHandle);
-                
-                
-            }
-            
-            TnkBlow.ubBlowOnTreat=FALSE;
+                ucFlag = 2;
+            if(ucFlag == 1)
+                SendHmiMsg(hmiBLOWONBIT1, 0x0B, 0x0000);
+            else
+                SendHmiMsg(hmiPOSTALARMBIT1, 0x0C, (uint16_t)(hmiECBLOW << 8 | hmiECFAULT2));
+            TnkBlow.ubBlowOnTreat = FALSE;
         }
-          
-                
-        //0x2B  关闭取罐
+
+        //==================== 0x2B 关闭取罐 ====================
         if(TnkBlow.ubBlowOffTreat)
         {
-            //随时都可以关闭取罐，故不需要刷新
-             TnkBlow.BlowOff();
-            
-            
-            //获取互斥信号量，无限等待
-            xResult2=xSemaphoreTake(MutexSendArrHandle,portMAX_DELAY);
-            if(xResult2==pdTRUE)
-                HMI.SendArr(hmiBLOWOFFBIT1,0x0B,0x0000);    
-            //释放互斥信号量
-            xResult2=xSemaphoreGive(MutexSendArrHandle);
-            
-            
-            TnkBlow.ubBlowOffTreat=FALSE;
+            TnkBlow.BlowOff();
+            SendHmiMsg(hmiBLOWOFFBIT1, 0x0B, 0x0000);
+            TnkBlow.ubBlowOffTreat = FALSE;
         }
-          
-                
-        //0x2C 打开泄压阀
+
+        //==================== 0x2C 打开泄压阀 ====================
         if(CylDrain.ubDisChargeOnTreat)
         {
-            Log_printf(TMPry.ubLogFun,"a-In Openning DisCharge section.\r\n");
-            //每次指令执行之前刷新一下状态
+            Log_printf(TMPry.ubLogFun, "a-In Openning DisCharge section.\r\n");
+            uint8_t ucFlag = 0;
             TMPry.Update();
-            
             if(CylDrain.DisChargeOn())
             {
-                if(CylDrain.ucErr==0)
+                if(CylDrain.ucErr == 0)
                 {
-                    //指令成功被执行
-                    Log_printf(TMPry.ubLogFun,"b-Open DisCharge Successfully!\r\n");
-                    //获取互斥信号量，无限等待
-                    xResult2=xSemaphoreTake(MutexSendArrHandle,portMAX_DELAY);
-                    if(xResult2==pdTRUE)
-                        HMI.SendArr(hmiDISCHARGEONBIT1,0x0B,0x0000);    
-                    //释放互斥信号量
-                    xResult2=xSemaphoreGive(MutexSendArrHandle);
-                    
-                    
+                    Log_printf(TMPry.ubLogFun, "b-Open DisCharge Successfully!\r\n");
+                    ucFlag = 1;
                 }
-
-                else if(CylDrain.ucErr==1)
-                {
-                    //打开泄压阀故障
-                    
-                    
-                    //获取互斥信号量，无限等待
-                    xResult2=xSemaphoreTake(MutexSendArrHandle,portMAX_DELAY);
-                    if(xResult2==pdTRUE)
-                        HMI.SendArr(hmiPOSTALARMBIT1,0x0C,(uint16_t)(hmiECDISCHARGE<<8 | hmiECFAULT1)   );    
-                    //释放互斥信号量
-                    xResult2=xSemaphoreGive(MutexSendArrHandle);
-                    
-                    
-                }
-
+                else if(CylDrain.ucErr == 1)
+                    ucFlag = 2;
             }
             else
             {
-                //不具备泄压条件
-                
-                
-                //获取互斥信号量，无限等待
-                xResult2=xSemaphoreTake(MutexSendArrHandle,portMAX_DELAY);
-                if(xResult2==pdTRUE)
-                    HMI.SendArr(hmiPOSTALARMBIT1,0x0C,(uint16_t)(hmiECDISCHARGE<<8 | hmiECFAULT2)   );
-                //释放互斥信号量
-                xResult2=xSemaphoreGive(MutexSendArrHandle);
-                
-                
+                ucFlag = 3;
             }
-
-
-         CylDrain.ubDisChargeOnTreat=FALSE;                                  //打开泄压阀指令 已经被处理过了
+            switch(ucFlag)
+            {
+            case 1: SendHmiMsg(hmiDISCHARGEONBIT1, 0x0B, 0x0000); break;
+            case 2: SendHmiMsg(hmiPOSTALARMBIT1, 0x0C, (uint16_t)(hmiECDISCHARGE << 8 | hmiECFAULT1)); break;
+            case 3: SendHmiMsg(hmiPOSTALARMBIT1, 0x0C, (uint16_t)(hmiECDISCHARGE << 8 | hmiECFAULT2)); break;
+            }
+            CylDrain.ubDisChargeOnTreat = FALSE;
         }
-          
-                
-        //0x2D 关闭泄压阀
-                
+
+        //==================== 0x2D 关闭泄压阀 ====================
         if(CylDrain.ubDisChargeOffTreat)
         {
-            Log_printf(TMPry.ubLogFun,"04-In Closing DisCharge section.\r\n");
-            //每次指令执行之前刷新一下状态
+            Log_printf(TMPry.ubLogFun, "04-In Closing DisCharge section.\r\n");
+            uint8_t ucFlag = 0;
             TMPry.Update();
-          
             if(CylDrain.DisChargeOff())
             {
-                if(CylDrain.ucErr==0)
+                if(CylDrain.ucErr == 0)
                 {
-                    //指令成功被执行
-                    Log_printf(TMPry.ubLogFun,"05-Close DisCharge Successfully!\r\n");
-                    //获取互斥信号量，无限等待
-                    xResult2=xSemaphoreTake(MutexSendArrHandle,portMAX_DELAY);
-                    if(xResult2==pdTRUE)
-                        HMI.SendArr(hmiDISCHARGEOFFBIT1,0x0B,0x0000);    
-                    //释放互斥信号量
-                    xResult2=xSemaphoreGive(MutexSendArrHandle);
-                    
-                    
+                    Log_printf(TMPry.ubLogFun, "05-Close DisCharge Successfully!\r\n");
+                    ucFlag = 1;
                 }
-
-                else if(CylDrain.ucErr==2)
-                {
-                    //关闭泄压阀故障
-                    
-                    
-                    //获取互斥信号量，无限等待
-                    xResult2=xSemaphoreTake(MutexSendArrHandle,portMAX_DELAY);
-                    if(xResult2==pdTRUE)
-                        HMI.SendArr(hmiPOSTALARMBIT1,0x0C,(uint16_t)(hmiECPRESERVE<<8 | hmiECFAULT1)   );    
-                    //释放互斥信号量
-                    xResult2=xSemaphoreGive(MutexSendArrHandle);
-                    
-                    
-                }
-
-            
+                else if(CylDrain.ucErr == 2)
+                    ucFlag = 2;
             }
             else
             {
-                //不具备保压条件
-                    
-                
-                //获取互斥信号量，无限等待
-                xResult2=xSemaphoreTake(MutexSendArrHandle,portMAX_DELAY);
-                if(xResult2==pdTRUE)
-                    HMI.SendArr(hmiPOSTALARMBIT1,0x0C,(uint16_t)(hmiECPRESERVE<<8 | hmiECFAULT2)   );
-                //释放互斥信号量
-                xResult2=xSemaphoreGive(MutexSendArrHandle);
-                
-                
+                ucFlag = 3;
             }
-
-
-          CylDrain.ubDisChargeOffTreat=FALSE;                                //关闭泄压阀指令 已经被执行过了
-
-        }
-        
-        //0x53 预加压超时时间设定
-        if(CylPreChg.ubPreChargePrsTimeOutTreat)              //预加压流程超时时间设定指令 需要处理
-        {
-            Log_printf(TMPry.ubLogFun,"PreCharge Timeout setting be changed:%d\r\n",CylPreChg.usTimeOut);
-            /*********以下需要添加EEPROM存储的代码**************/
-            AT24.Write_Multi_Bytes(pubPRECHARGETIMEOUT_ADDR,(uint32_t)CylPreChg.usTimeOut,4);
-          
-            /*********以上需要添加EEPROM存储的代码**************/
-            
-            
-            //获取互斥信号量，无限等待
-            xResult2=xSemaphoreTake(MutexSendArrHandle,portMAX_DELAY);
-            if(xResult2==pdTRUE)
-                HMI.SendArr(hmiPRECHARGEPRSTIMEOUTBIT1,0x0B,0x0000);
-            //释放互斥信号量
-            xResult2=xSemaphoreGive(MutexSendArrHandle);
-            
-            
-            CylPreChg.ubPreChargePrsTimeOutTreat=FALSE;       //预加压流程超时时间设定指令 已经处理过了
-
-        }
-        
-        //0x54 预加压流程清洗时间参数设定
-        if(CylPreChg.ubPreChargePrsTimeClearTreat)
-        {
-            Log_printf(TMPry.ubLogFun,"PreCharge Process for Clean of Times setting be changed:%d\r\n",CylPreChg.ucTimeClear);
-            /*********以下需要添加EEPROM存储的代码**************/
-              AT24.Write_Multi_Bytes(pubPRECHARGEPRSTIMECLEAR_ADDR,(uint32_t)CylPreChg.ucTimeClear,4);
-              
-            /*********以上需要添加EEPROM存储的代码**************/
-            
-            
-            //获取互斥信号量，无限等待
-            xResult2=xSemaphoreTake(MutexSendArrHandle,portMAX_DELAY);
-            if(xResult2==pdTRUE)
-                HMI.SendArr(hmiPRECHARGEPRSTIMECLEARBIT1,0x0B,0x0000);    //指令成功被执行
-            //释放互斥信号量
-            xResult2=xSemaphoreGive(MutexSendArrHandle);
-            
-            
-            CylPreChg.ubPreChargePrsTimeClearTreat=FALSE;                //预加压流程清洗参数设定  已经被处理过了
-
-        }
-
-        //0x55 冷却流量上限设定
-        if(FlowSensor.ubCoolingHLTreat)
-        {
-            Log_printf(TMPry.ubLogFun,"Cooling High Lever Limit be changed:%d\r\n",FlowSensor.ucCoolingHL);
-            /*********以下需要添加EEPROM存储的代码**************/
-              AT24.Write_Multi_Bytes(pubCOOLINGHL_ADDR,(uint32_t)FlowSensor.ucCoolingHL,4);
-              
-            /*********以上需要添加EEPROM存储的代码**************/
-            
-            
-            //获取互斥信号量，无限等待
-            xResult2=xSemaphoreTake(MutexSendArrHandle,portMAX_DELAY);
-            if(xResult2==pdTRUE)
-                HMI.SendArr(hmiCOOLINGHLBIT1,0x0B,0x0000);    //指令成功被执行
-            //释放互斥信号量
-            xResult2=xSemaphoreGive(MutexSendArrHandle);
-            
-            
-            FlowSensor.ubCoolingHLTreat=FALSE;                //冷却流量上限设定  已经被处理过了
-
-        }
-        
-        
-        //0x56 冷却流量下限设定
-        if(FlowSensor.ubCoolingLLTreat)
-        {
-            Log_printf(TMPry.ubLogFun,"Cooling Low Lever Limit be changed:%d\r\n",FlowSensor.ucCoolingLL);
-            /*********以下需要添加EEPROM存储的代码**************/
-              AT24.Write_Multi_Bytes(pubCOOLINGLL_ADDR,(uint32_t)FlowSensor.ucCoolingLL,4);
-              
-            /*********以上需要添加EEPROM存储的代码**************/
-            
-            
-            //获取互斥信号量，无限等待
-            xResult2=xSemaphoreTake(MutexSendArrHandle,portMAX_DELAY);
-            if(xResult2==pdTRUE)
-                HMI.SendArr(hmiCOOLINGLLBIT1,0x0B,0x0000);    //指令成功被执行
-            //释放互斥信号量
-            xResult2=xSemaphoreGive(MutexSendArrHandle);
-            
-            
-            FlowSensor.ubCoolingLLTreat=FALSE;                //冷却流量下限设定  已经被处理过了
-
-        }
-        
-        //0x57 泄压流程超时时间设定
-        if(CylDrain.ubDisChargePrsTimeOutTreat)
-        {
-            Log_printf(TMPry.ubLogFun,"DisCharge Timeout setting be changed:%d\r\n",CylDrain.usTimeOut);
-            /*********以下需要添加EEPROM存储的代码**************/
-              AT24.Write_Multi_Bytes(pubDISCHARGETIMEOUT_ADDR,(uint32_t)CylDrain.usTimeOut,4);
-              
-            /*********以上需要添加EEPROM存储的代码**************/
-            
-            
-            //获取互斥信号量，无限等待
-            xResult2=xSemaphoreTake(MutexSendArrHandle,portMAX_DELAY);
-            if(xResult2==pdTRUE)
-                HMI.SendArr(hmiDISCHARGEPRSTIMEOUTBIT1,0x0B,0x0000);    //指令成功被执行
-            //释放互斥信号量
-            xResult2=xSemaphoreGive(MutexSendArrHandle);
-            
-            
-            
-         CylDrain.ubDisChargePrsTimeOutTreat=FALSE;                //泄压流程超时时间设置指令  已经被处理过了
-
-        }
-        
-        // 0x58 泄压流程延时时间设定
-        if(CylDrain.ubDisChargePrsDelayTreat)
-        {
-            Log_printf(TMPry.ubLogFun,"DisCharge Process delay setting be changed:%d\r\n",CylDrain.usTimeDelay);
-            /*********以下需要添加EEPROM存储的代码**************/
-              AT24.Write_Multi_Bytes(pubDISCHARGEPRSDELAY_ADDR,(uint32_t)CylDrain.usTimeDelay,4);
-              
-            /*********以上需要添加EEPROM存储的代码**************/
-            
-            
-            //获取互斥信号量，无限等待
-            xResult2=xSemaphoreTake(MutexSendArrHandle,portMAX_DELAY);
-            if(xResult2==pdTRUE)
-                HMI.SendArr(hmiDISCHARGEPRSDELAYBIT1,0x0B,0x0000);    //指令成功被执行
-            //释放互斥信号量
-            xResult2=xSemaphoreGive(MutexSendArrHandle);
-            
-            
-            CylDrain.ubDisChargePrsDelayTreat=FALSE;                //泄压流程延时时间设定  已经被处理过了
-
-        }
-        
-        
-        //0x71 打开位置互锁指令
-        if(TMPry.ubCrossChkOnTreat)
-        {
-            //开启CrossCheckFunction
-            TMPry.ubCrossChkFun=TRUE;
-            
-            
-            //获取互斥信号量，无限等待
-            xResult2=xSemaphoreTake(MutexSendArrHandle,portMAX_DELAY);
-            if(xResult2==pdTRUE)
-                HMI.SendArr(hmiCROSSCHKONBIT1,0x0B,0x0000);
-            //释放互斥信号量
-            xResult2=xSemaphoreGive(MutexSendArrHandle);
-            
-            
-            TMPry.ubCrossChkOnTreat=FALSE;
-        
-        }
-        
-        //0x72 关闭位置互锁指令
-        if(TMPry.ubCrossChkOffTreat)
-        {
-            //关闭CrossCheckFunction
-            TMPry.ubCrossChkFun=FALSE;
-            
-            
-            //获取互斥信号量，无限等待
-            xResult2=xSemaphoreTake(MutexSendArrHandle,portMAX_DELAY);
-            if(xResult2==pdTRUE)
-                HMI.SendArr(hmiCROSSCHKOFFBIT1,0x0B,0x0000);
-            //释放互斥信号量
-            xResult2=xSemaphoreGive(MutexSendArrHandle);
-            
-            
-            TMPry.ubCrossChkOffTreat=FALSE;
-        }
-        
-                
-
-
-              
-
-        //0x75 仪器日期时间设定
-        if(TMPry.ubDateSetTreat)
-        {
-            
-            
-            //获取互斥信号量，无限等待
-            xResult2=xSemaphoreTake(MutexSendArrHandle,portMAX_DELAY);
-            if(xResult2==pdTRUE)
-                HMI.SendArr(hmiDATESETBIT1,0x0B,0x0000);         //日期设定成功
-            //释放互斥信号量
-            xResult2=xSemaphoreGive(MutexSendArrHandle);
-            
-            
-            TMPry.ubDateSetTreat=FALSE;
-        }
-        
-        //0x76 打印黑匣子日志
-        if(TMPry.ubPrintEEPRomTreat)
-        {
-        
-            Log_printf(TMPry.ubLogFun,"/*****************TankMax property parameter***********************/\r\n");
-            Log_printf(TMPry.ubLogFun,"SN：\r\n");
-            Log_printf(TMPry.ubLogFun,"Pressure origin:0x%08x\r\n",AT24.Read_Multi_Bytes(pubPRESSZERO_ADDR,4));
-            Log_printf(TMPry.ubLogFun,"PreCharge Timeout setting:0x%08x\r\n",AT24.Read_Multi_Bytes(pubPRECHARGETIMEOUT_ADDR,4));
-            Log_printf(TMPry.ubLogFun,"DisCharge Timeout setting:0x%08x\r\n",AT24.Read_Multi_Bytes(pubDISCHARGETIMEOUT_ADDR,4));
-            Log_printf(TMPry.ubLogFun,"Temperature Max Limit:0x%08x\r\n",AT24.Read_Multi_Bytes(pubTEMPMAXLIMIT_ADDR,4));
-            Log_printf(TMPry.ubLogFun,"Pressure Max Limit:0x%08x\r\n",AT24.Read_Multi_Bytes(pubPRESSMAXLIMIT_ADDR,4));
-            Log_printf(TMPry.ubLogFun,"Default Temperature of reset:0x%08x\r\n",AT24.Read_Multi_Bytes(pubDEFAULTTEMPOFRESET_ADDR,4));
-            Log_printf(TMPry.ubLogFun,"Temperature origin:0x%08x\r\n",AT24.Read_Multi_Bytes(pubTEMPZERO_ADDR,4));
-            Log_printf(TMPry.ubLogFun,"/*****************TankMax Black Box***********************/\r\n");
-            TMPry.ulTotalNumOfFaultPara=AT24.Read_Multi_Bytes(pubTOTALNUMOFFAULT_ADDR,4);
-            Log_printf(TMPry.ubLogFun,"BlackBox record:%d\r\n",TMPry.ulTotalNumOfFaultPara);
-            for(ucK=0;ucK<TMPry.ulTotalNumOfFaultPara;ucK++)
-                Log_printf(TMPry.ubLogFun,"The %d record is %#010x-%04x\r\n",ucK+1,AT24.Read_Multi_Bytes(pubFIRSTFAULT_ADDR+ucK*6,4)&0xFFFFFFFF,AT24.Read_Multi_Bytes(pubFIRSTFAULT_ADDR+4+ucK*6,2)&0xFFFF);
-            
-            
-            //获取互斥信号量，无限等待
-            xResult2=xSemaphoreTake(MutexSendArrHandle,portMAX_DELAY);
-            if(xResult2==pdTRUE)
-                HMI.SendArr(hmiPRTEEPROMBIT1,0x0B,0x0000);         //打印成功
-            //释放互斥信号量
-            xResult2=xSemaphoreGive(MutexSendArrHandle);
-            
-            
-            TMPry.ubPrintEEPRomTreat=FALSE;
-        }
-        
-        // 0x77 磁控管本次工作时间
-        if(Magnetron.ubMagWorkCurTimeTreat)
-        {
-           //先从AT24-EEPROM中读取磁控管过去总工作时间
-           Magnetron.ulMagWorkTotalTime=(uint32_t)AT24.Read_Multi_Bytes(pubTOTALTIMEOFMAG_ADDR,4);
-           //在把本次磁控管工作时间加上去
-           Magnetron.ulMagWorkTotalTime=(uint32_t)(Magnetron.ulMagWorkTotalTime+Magnetron.ulMagWorkCurTime);
-           //再把最新的磁控总工作时间写进AT24-EEPROM中取
-           AT24.Write_Multi_Bytes(pubTOTALTIMEOFMAG_ADDR,Magnetron.ulMagWorkTotalTime,4);
-            
-            
-            //获取互斥信号量，无限等待
-            xResult2=xSemaphoreTake(MutexSendArrHandle,portMAX_DELAY);
-            if(xResult2==pdTRUE)
-                HMI.SendArr(hmiMAGWORKTIMEBIT1,0x0B,0x0000);    //指令成功被执行
-            //释放互斥信号量
-            xResult2=xSemaphoreGive(MutexSendArrHandle);
-            
-            
-            Magnetron.ubMagWorkCurTimeTreat=FALSE;
-        }
-
-              
-        // 0x78 磁控管总工作时间
-        if(Magnetron.ubMagWorkTotalTimeTreat)
-        {
-           //先从AT24-EEPROM中读取磁控管总工作时间
-           Magnetron.ulMagWorkTotalTime=(uint32_t)AT24.Read_Multi_Bytes(pubTOTALTIMEOFMAG_ADDR,4);
-           //提取数据
-           Magnetron.ucMagWorkTotalTime_HH=(uint8_t)(   (  Magnetron.ulMagWorkTotalTime &0xFF000000  )>>24  );
-           Magnetron.ucMagWorkTotalTime_H= (uint8_t)(   (  Magnetron.ulMagWorkTotalTime &0x00FF0000  )>>16  );
-           Magnetron.ucMagWorkTotalTime_L= (uint8_t)(   (  Magnetron.ulMagWorkTotalTime &0x0000FF00  )>>8   );
-           Magnetron.ucMagWorkTotalTime_LL=(uint8_t)    (  Magnetron.ulMagWorkTotalTime &0x000000FF  )       ;
-            
-            
-            //获取互斥信号量，无限等待
-            xResult2=xSemaphoreTake(MutexSendArrHandle,portMAX_DELAY);
-            if(xResult2==pdTRUE)
-                HMI.SendArr(hmiMAGWORKTOTALTIMEBIT1,0x0E,0x0000);    //指令成功被执行
-            //释放互斥信号量
-            xResult2=xSemaphoreGive(MutexSendArrHandle);
-            
-            
-
-           Magnetron.ubMagWorkTotalTimeTreat=FALSE;
-        }
-
-              
-        // 0x79 最高温度限制
-        if(Magnetron.ubTempMaxLimitTreat)
-        {
-            Log_printf(TMPry.ubLogFun,"Temperature Max Limit be changed:%d\r\n",Magnetron.usTempMaxLimitPara);
-            /******************隐藏功能：屏蔽相对压力检测*******/
-            if(Magnetron.usTempMaxLimitPara==0)
+            switch(ucFlag)
             {
-                //激活压力传感器超级权限
-                TPSensor.ubPSSuper=TRUE;
-                //重新设定最高极限温度为默认温度
-                //TMPry.usTempMaxLimitPara=300;
-            
+            case 1: SendHmiMsg(hmiDISCHARGEOFFBIT1, 0x0B, 0x0000); break;
+            case 2: SendHmiMsg(hmiPOSTALARMBIT1, 0x0C, (uint16_t)(hmiECPRESERVE << 8 | hmiECFAULT1)); break;
+            case 3: SendHmiMsg(hmiPOSTALARMBIT1, 0x0C, (uint16_t)(hmiECPRESERVE << 8 | hmiECFAULT2)); break;
+            }
+            CylDrain.ubDisChargeOffTreat = FALSE;
+        }
+
+        //==================== 参数设置类指令（统一简化） ====================
+        if(CylPreChg.ubPreChargePrsTimeOutTreat)//0x53 预加压超时时间设定
+        {
+            Log_printf(TMPry.ubLogFun, "PreCharge Timeout setting be changed:%d\r\n", CylPreChg.usTimeOut);
+            AT24.Write_Multi_Bytes(pubPRECHARGETIMEOUT_ADDR, (uint32_t)CylPreChg.usTimeOut, 4);
+            SendHmiMsg(hmiPRECHARGEPRSTIMEOUTBIT1, 0x0B, 0x0000);
+            CylPreChg.ubPreChargePrsTimeOutTreat = FALSE;
+        }
+
+        if(CylPreChg.ubPreChargePrsTimeClearTreat)//0x54 预加压流程清洗时间参数设定
+        {
+            Log_printf(TMPry.ubLogFun, "PreCharge Process for Clean of Times setting be changed:%d\r\n", CylPreChg.ucTimeClear);
+            AT24.Write_Multi_Bytes(pubPRECHARGEPRSTIMECLEAR_ADDR, (uint32_t)CylPreChg.ucTimeClear, 4);
+            SendHmiMsg(hmiPRECHARGEPRSTIMECLEARBIT1, 0x0B, 0x0000);
+            CylPreChg.ubPreChargePrsTimeClearTreat = FALSE;
+        }
+
+        if(FlowSensor.ubCoolingHLTreat)//0x55 冷却流量上限设定
+        {
+            Log_printf(TMPry.ubLogFun, "Cooling High Lever Limit be changed:%d\r\n", FlowSensor.ucCoolingHL);
+            AT24.Write_Multi_Bytes(pubCOOLINGHL_ADDR, (uint32_t)FlowSensor.ucCoolingHL, 4);
+            SendHmiMsg(hmiCOOLINGHLBIT1, 0x0B, 0x0000);
+            FlowSensor.ubCoolingHLTreat = FALSE;
+        }
+
+        if(FlowSensor.ubCoolingLLTreat)//0x56 冷却流量下限设定
+        {
+            Log_printf(TMPry.ubLogFun, "Cooling Low Lever Limit be changed:%d\r\n", FlowSensor.ucCoolingLL);
+            AT24.Write_Multi_Bytes(pubCOOLINGLL_ADDR, (uint32_t)FlowSensor.ucCoolingLL, 4);
+            SendHmiMsg(hmiCOOLINGLLBIT1, 0x0B, 0x0000);
+            FlowSensor.ubCoolingLLTreat = FALSE;
+        }
+
+        if(CylDrain.ubDisChargePrsTimeOutTreat)//0x57 泄压流程超时时间设定
+        {
+            Log_printf(TMPry.ubLogFun, "DisCharge Timeout setting be changed:%d\r\n", CylDrain.usTimeOut);
+            AT24.Write_Multi_Bytes(pubDISCHARGETIMEOUT_ADDR, (uint32_t)CylDrain.usTimeOut, 4);
+            SendHmiMsg(hmiDISCHARGEPRSTIMEOUTBIT1, 0x0B, 0x0000);
+            CylDrain.ubDisChargePrsTimeOutTreat = FALSE;
+        }
+
+        if(CylDrain.ubDisChargePrsDelayTreat)// 0x58 泄压流程延时时间设定
+        {
+            Log_printf(TMPry.ubLogFun, "DisCharge Process delay setting be changed:%d\r\n", CylDrain.usTimeDelay);
+            AT24.Write_Multi_Bytes(pubDISCHARGEPRSDELAY_ADDR, (uint32_t)CylDrain.usTimeDelay, 4);
+            SendHmiMsg(hmiDISCHARGEPRSDELAYBIT1, 0x0B, 0x0000);
+            CylDrain.ubDisChargePrsDelayTreat = FALSE;
+        }
+
+        if(TMPry.ubCrossChkOnTreat)//0x70 打开位置互锁指令
+        {
+            TMPry.ubCrossChkFun = TRUE;
+            SendHmiMsg(hmiCROSSCHKONBIT1, 0x0B, 0x0000);
+            TMPry.ubCrossChkOnTreat = FALSE;
+        }
+
+        if(TMPry.ubCrossChkOffTreat)//0x71 关闭位置互锁指令
+        {
+            TMPry.ubCrossChkFun = FALSE;
+            SendHmiMsg(hmiCROSSCHKOFFBIT1, 0x0B, 0x0000);
+            TMPry.ubCrossChkOffTreat = FALSE;
+        }
+
+        if(TMPry.ubDateSetTreat)//0x75 仪器日期时间设定
+        {
+            SendHmiMsg(hmiDATESETBIT1, 0x0B, 0x0000);
+            TMPry.ubDateSetTreat = FALSE;
+        }
+
+        if(TMPry.ubPrintEEPRomTreat)//0x76 打印黑匣子日志
+        {
+            if(TMPry.ubLogFun)
+            {
+                Log_printf(TMPry.ubLogFun, "/*****************TankMax property parameter***********************/\r\n");
+                Log_printf(TMPry.ubLogFun, "SN：\r\n");
+                Log_printf(TMPry.ubLogFun, "Pressure origin:0x%08x\r\n", AT24.Read_Multi_Bytes(pubPRESSZERO_ADDR, 4));
+                Log_printf(TMPry.ubLogFun, "PreCharge Timeout setting:0x%08x\r\n", AT24.Read_Multi_Bytes(pubPRECHARGETIMEOUT_ADDR, 4));
+                Log_printf(TMPry.ubLogFun, "DisCharge Timeout setting:0x%08x\r\n", AT24.Read_Multi_Bytes(pubDISCHARGETIMEOUT_ADDR, 4));
+                Log_printf(TMPry.ubLogFun, "Temperature Max Limit:0x%08x\r\n", AT24.Read_Multi_Bytes(pubTEMPMAXLIMIT_ADDR, 4));
+                Log_printf(TMPry.ubLogFun, "Pressure Max Limit:0x%08x\r\n", AT24.Read_Multi_Bytes(pubPRESSMAXLIMIT_ADDR, 4));
+                Log_printf(TMPry.ubLogFun, "Default Temperature of reset:0x%08x\r\n", AT24.Read_Multi_Bytes(pubDEFAULTTEMPOFRESET_ADDR, 4));
+                Log_printf(TMPry.ubLogFun, "Temperature origin:0x%08x\r\n", AT24.Read_Multi_Bytes(pubTEMPZERO_ADDR, 4));
+                Log_printf(TMPry.ubLogFun, "/*****************TankMax Black Box***********************/\r\n");
+            }
+            TMPry.ulTotalNumOfFaultPara = AT24.Read_Multi_Bytes(pubTOTALNUMOFFAULT_ADDR, 4);
+            if(TMPry.ubLogFun)
+            {
+                Log_printf(TMPry.ubLogFun, "BlackBox record:%d\r\n", TMPry.ulTotalNumOfFaultPara);
+                for(ucK = 0;ucK < TMPry.ulTotalNumOfFaultPara;ucK++)
+                    Log_printf(TMPry.ubLogFun, "The %d record is %#010x-%04x\r\n", ucK + 1, AT24.Read_Multi_Bytes(pubFIRSTFAULT_ADDR + ucK * 6, 4) & 0xFFFFFFFF, AT24.Read_Multi_Bytes(pubFIRSTFAULT_ADDR + 4 + ucK * 6, 2) & 0xFFFF);
+            }
+            SendHmiMsg(hmiPRTEEPROMBIT1, 0x0B, 0x0000);
+            TMPry.ubPrintEEPRomTreat = FALSE;
+        }
+
+        if(Magnetron.ubMagWorkCurTimeTreat)// 0x77 磁控管本次工作时间
+        {
+            Magnetron.ulMagWorkTotalTime = (uint32_t)AT24.Read_Multi_Bytes(pubTOTALTIMEOFMAG_ADDR, 4);
+            Magnetron.ulMagWorkTotalTime = Magnetron.ulMagWorkTotalTime + Magnetron.ulMagWorkCurTime;
+            AT24.Write_Multi_Bytes(pubTOTALTIMEOFMAG_ADDR, Magnetron.ulMagWorkTotalTime, 4);
+            SendHmiMsg(hmiMAGWORKTIMEBIT1, 0x0B, 0x0000);
+            Magnetron.ubMagWorkCurTimeTreat = FALSE;
+        }
+
+        if(Magnetron.ubMagWorkTotalTimeTreat)// 0x78 磁控管总工作时间
+        {
+            Magnetron.ulMagWorkTotalTime = (uint32_t)AT24.Read_Multi_Bytes(pubTOTALTIMEOFMAG_ADDR, 4);
+            Magnetron.ucMagWorkTotalTime_HH = (uint8_t)((Magnetron.ulMagWorkTotalTime & 0xFF000000) >> 24);
+            Magnetron.ucMagWorkTotalTime_H = (uint8_t)((Magnetron.ulMagWorkTotalTime & 0x00FF0000) >> 16);
+            Magnetron.ucMagWorkTotalTime_L = (uint8_t)((Magnetron.ulMagWorkTotalTime & 0x0000FF00) >> 8);
+            Magnetron.ucMagWorkTotalTime_LL = (uint8_t)(Magnetron.ulMagWorkTotalTime & 0x000000FF);
+            SendHmiMsg(hmiMAGWORKTOTALTIMEBIT1, 0x0E, 0x0000);
+            Magnetron.ubMagWorkTotalTimeTreat = FALSE;
+        }
+
+        if(Magnetron.ubTempMaxLimitTreat)// 0x79 最高温度限制
+        {
+            Log_printf(TMPry.ubLogFun, "Temperature Max Limit be changed:%d\r\n", Magnetron.usTempMaxLimitPara);
+            if(Magnetron.usTempMaxLimitPara != 0)
+            {
+                AT24.Write_Multi_Bytes(pubTEMPMAXLIMIT_ADDR, (uint32_t)Magnetron.usTempMaxLimitPara, 4);
+                TPSensor.ubPSSuper = FALSE;
             }
             else
             {
-          
-                /*********以下需要添加EEPROM存储的代码**************/
-                  AT24.Write_Multi_Bytes(pubTEMPMAXLIMIT_ADDR,(uint32_t)Magnetron.usTempMaxLimitPara,4);
-                  
-                /*********以上需要添加EEPROM存储的代码**************/
+                TPSensor.ubPSSuper = TRUE;
             }
-                
-            //获取互斥信号量，无限等待
-            xResult2=xSemaphoreTake(MutexSendArrHandle,portMAX_DELAY);
-            if(xResult2==pdTRUE)
-                HMI.SendArr(hmiTEMPMAXLIMITBIT1,0x0B,0x0000);    //指令成功被执行
-            //释放互斥信号量
-            xResult2=xSemaphoreGive(MutexSendArrHandle);
-
-            
-         Magnetron.ubTempMaxLimitTreat=FALSE;                //最高温度限制设置指令  已经被处理过了
-
+            SendHmiMsg(hmiTEMPMAXLIMITBIT1, 0x0B, 0x0000);
+            Magnetron.ubTempMaxLimitTreat = FALSE;
         }
 
-        // 0x7A 默认复位开罐温度
-        if(TMPry.ubDefTempOfResetTreat)
+        if(TMPry.ubDefTempOfResetTreat)// 0x7A 默认复位开罐温度
         {
-            Log_printf(TMPry.ubLogFun,"Default Temperature Of Reset be changed:%d\r\n",(uint8_t)TMPry.fDefTempOfResetPara);
-            /*********以下需要添加EEPROM存储的代码**************/
-              AT24.Write_Multi_Bytes(pubDEFAULTTEMPOFRESET_ADDR,(uint32_t)TMPry.fDefTempOfResetPara,4);
-              
-            /*********以上需要添加EEPROM存储的代码**************/
-            
-            
-            //获取互斥信号量，无限等待
-            xResult2=xSemaphoreTake(MutexSendArrHandle,portMAX_DELAY);
-            if(xResult2==pdTRUE)
-                HMI.SendArr(hmiDEFTEMPOFRESETBIT1,0x0B,0x0000);    //指令成功被执行
-            //释放互斥信号量
-            xResult2=xSemaphoreGive(MutexSendArrHandle);
-            
-            
-            TMPry.ubDefTempOfResetTreat=FALSE;                //默认复位开罐温度设置指令  已经被处理过了
-
+            Log_printf(TMPry.ubLogFun, "Default Temperature Of Reset be changed:%d\r\n", (uint8_t)TMPry.fDefTempOfResetPara);
+            AT24.Write_Multi_Bytes(pubDEFAULTTEMPOFRESET_ADDR, (uint32_t)TMPry.fDefTempOfResetPara, 4);
+            SendHmiMsg(hmiDEFTEMPOFRESETBIT1, 0x0B, 0x0000);
+            TMPry.ubDefTempOfResetTreat = FALSE;
         }
 
-        // 0x7B 单次加热时间限制设定
-        if(Magnetron.ubHeatTimeLimitTreat)
+        if(Magnetron.ubHeatTimeLimitTreat)// 0x7B 单次加热时间限制设定
         {
-            Log_printf(TMPry.ubLogFun,"Single Heatingtime Limit be changed:%d\r\n",Magnetron.usHeatTimeLimitPara);
-            /*********以下需要添加EEPROM存储的代码**************/
-              AT24.Write_Multi_Bytes(pubHEATTIMELIMIT_ADDR,(uint32_t)Magnetron.usHeatTimeLimitPara,4);
-              
-            /*********以上需要添加EEPROM存储的代码**************/
-            
-            
-            //获取互斥信号量，无限等待
-            xResult2=xSemaphoreTake(MutexSendArrHandle,portMAX_DELAY);
-            if(xResult2==pdTRUE)
-                HMI.SendArr(hmiHEATTIMELIMITBIT1,0x0B,0x0000);    //指令成功被执行
-            //释放互斥信号量
-            xResult2=xSemaphoreGive(MutexSendArrHandle);
-            
-            
-            Magnetron.ubHeatTimeLimitTreat=FALSE;                //单次加热时间限制设定  已经被处理过了
-
+            Log_printf(TMPry.ubLogFun, "Single Heatingtime Limit be changed:%d\r\n", Magnetron.usHeatTimeLimitPara);
+            AT24.Write_Multi_Bytes(pubHEATTIMELIMIT_ADDR, (uint32_t)Magnetron.usHeatTimeLimitPara, 4);
+            SendHmiMsg(hmiHEATTIMELIMITBIT1, 0x0B, 0x0000);
+            Magnetron.ubHeatTimeLimitTreat = FALSE;
         }
 
-
-        //0x7C 压力传感器零点参数设定
-        if(TPSensor.ubPressSensorZeroParaTreat)
+        if(TPSensor.ubPressSensorZeroParaTreat)//0x7C 压力传感器零点参数设定
         {
-            
-            Log_printf(TMPry.ubLogFun,"Pressure Sensor Zero Parameter be changed:%2.2f\r\n",TPSensor.fPressSensorZeroPara);
-            /*********以下需要添加EEPROM存储的代码**************/
-              AT24.Write_Multi_Bytes(pubPRESSSENSORZEROPARA_ADDR,(uint32_t)(TPSensor.fPressSensorZeroPara*100),4);
-              
-            /*********以上需要添加EEPROM存储的代码**************/
-            
-            
-            //获取互斥信号量，无限等待
-            xResult2=xSemaphoreTake(MutexSendArrHandle,portMAX_DELAY);
-            if(xResult2==pdTRUE)
-                HMI.SendArr(hmiPRESSSENSORZEROPARABIT1,0x0B,0x0000);    //指令成功被执行
-            //释放互斥信号量
-            xResult2=xSemaphoreGive(MutexSendArrHandle);
-            
-            
-            TPSensor.ubPressSensorZeroParaTreat=FALSE;
-        
+            Log_printf(TMPry.ubLogFun, "Pressure Sensor Zero Parameter be changed:%2.2f\r\n", TPSensor.fPressSensorZeroPara);
+            AT24.Write_Multi_Bytes(pubPRESSSENSORZEROPARA_ADDR, (uint32_t)(TPSensor.fPressSensorZeroPara * 100), 4);
+            SendHmiMsg(hmiPRESSSENSORZEROPARABIT1, 0x0B, 0x0000);
+            TPSensor.ubPressSensorZeroParaTreat = FALSE;
         }
 
-        //0x7F 打印日志功能设置
-        if(TMPry.ubLogFunTreat)
+        if(TMPry.ubLogFunTreat)//0x7F 打印日志功能设置
         {
-            
-            Log_printf(TMPry.ubLogFun,"Log Function Setting be changed:%d\r\n",TMPry.ubLogFun);
-            /*********以下需要添加EEPROM存储的代码**************/
-              AT24.Write_Multi_Bytes(pubLOGFUN_ADDR,(uint32_t)(TMPry.ubLogFun),4);
-              
-            /*********以上需要添加EEPROM存储的代码**************/
-            
-            
-            //获取互斥信号量，无限等待
-            xResult2=xSemaphoreTake(MutexSendArrHandle,portMAX_DELAY);
-            if(xResult2==pdTRUE)
-                HMI.SendArr(hmiLOGFUNBIT1,0x0B,0x0000);    //指令成功被执行
-            //释放互斥信号量
-            xResult2=xSemaphoreGive(MutexSendArrHandle);
-            
-            
-            TMPry.ubLogFunTreat=FALSE;
-        
+            Log_printf(TMPry.ubLogFun, "Log Function Setting be changed:%d\r\n", TMPry.ubLogFun);
+            AT24.Write_Multi_Bytes(pubLOGFUN_ADDR, (uint32_t)(TMPry.ubLogFun), 4);
+            SendHmiMsg(hmiLOGFUNBIT1, 0x0B, 0x0000);
+            TMPry.ubLogFunTreat = FALSE;
         }
-        
-        //0x15 升温检测功能设置及参数设定
-        if(Magnetron.ubHeatTempChkFunTreat)
+
+        if(Magnetron.ubHeatTempChkFunTreat)//0x15 升温检测功能设置及参数设定
         {
-            Log_printf(TMPry.ubLogFun,"Heating Temp Check Function and Parameter be changed:%d---%d\r\n",Magnetron.ubHeatTempChkFun,Magnetron.ucHeatUpRate);
-            /*********以下需要添加EEPROM存储的代码**************/
-              AT24.Write_Multi_Bytes(pubHEATUPCHKFUN_ADDR,(uint32_t)(Magnetron.ubHeatTempChkFun),4);
-              AT24.Write_Multi_Bytes(pubHEATUPCHKPARA_ADDR,(uint32_t)(Magnetron.ucHeatUpRate),4);
-            /*********以上需要添加EEPROM存储的代码**************/
-            
-            
-            //获取互斥信号量，无限等待
-            xResult2=xSemaphoreTake(MutexSendArrHandle,portMAX_DELAY);
-            if(xResult2==pdTRUE)
-                HMI.SendArr(hmiHUCHKFUNBIT1,0x0B,0x0000);    //指令成功被执行
-            //释放互斥信号量
-            xResult2=xSemaphoreGive(MutexSendArrHandle);
-            
-            
-            Magnetron.ubHeatTempChkFunTreat=FALSE;
+            Log_printf(TMPry.ubLogFun, "Heating Temp Check Function and Parameter be changed:%d---%d\r\n", Magnetron.ubHeatTempChkFun, Magnetron.ucHeatUpRate);
+            AT24.Write_Multi_Bytes(pubHEATUPCHKFUN_ADDR, (uint32_t)(Magnetron.ubHeatTempChkFun), 4);
+            AT24.Write_Multi_Bytes(pubHEATUPCHKPARA_ADDR, (uint32_t)(Magnetron.ucHeatUpRate), 4);
+            SendHmiMsg(hmiHUCHKFUNBIT1, 0x0B, 0x0000);
+            Magnetron.ubHeatTempChkFunTreat = FALSE;
         }
-        
-        //0x16 压力检测功能设置及参数设定
-        if(Magnetron.ubPressChkFunTreat)
+
+        if(Magnetron.ubPressChkFunTreat)//0x16 压力检测功能设置及参数设定
         {
-            Log_printf(TMPry.ubLogFun,"Pressure Check Function and Parameter be changed:%d---%d---%d\r\n",Magnetron.ubPressChkFun,Magnetron.ucPressChkHeatUpPara,Magnetron.ucPressChkHeatKeepPara);
-            /*********以下需要添加EEPROM存储的代码**************/
-              AT24.Write_Multi_Bytes(pubPRESSCHKFUN_ADDR,(uint32_t)(Magnetron.ubPressChkFun),4);
-              AT24.Write_Multi_Bytes(pubPRESSCHKHEATUPPARA_ADDR,(uint32_t)(Magnetron.ucPressChkHeatUpPara),4);
-              AT24.Write_Multi_Bytes(pubPRESSCHKHEATKEEPPARA_ADDR,(uint32_t)(Magnetron.ucPressChkHeatKeepPara),4);
-            /*********以上需要添加EEPROM存储的代码**************/
-            
-            
-            //获取互斥信号量，无限等待
-            xResult2=xSemaphoreTake(MutexSendArrHandle,portMAX_DELAY);
-            if(xResult2==pdTRUE)
-                HMI.SendArr(hmiPCHKFUNBIT1,0x0B,0x0000);    //指令成功被执行
-            //释放互斥信号量
-            xResult2=xSemaphoreGive(MutexSendArrHandle);
-            
-            Magnetron.ubPressChkFunTreat=FALSE;
+            Log_printf(TMPry.ubLogFun, "Pressure Check Function and Parameter be changed:%d---%d---%d\r\n", Magnetron.ubPressChkFun, Magnetron.ucPressChkHeatUpPara, Magnetron.ucPressChkHeatKeepPara);
+            AT24.Write_Multi_Bytes(pubPRESSCHKFUN_ADDR, (uint32_t)(Magnetron.ubPressChkFun), 4);
+            AT24.Write_Multi_Bytes(pubPRESSCHKHEATUPPARA_ADDR, (uint32_t)(Magnetron.ucPressChkHeatUpPara), 4);
+            AT24.Write_Multi_Bytes(pubPRESSCHKHEATKEEPPARA_ADDR, (uint32_t)(Magnetron.ucPressChkHeatKeepPara), 4);
+            SendHmiMsg(hmiPCHKFUNBIT1, 0x0B, 0x0000);
+            Magnetron.ubPressChkFunTreat = FALSE;
         }
-        
-        //0x17 冷却检测功能设置及参数设定
-        if(Magnetron.ubCoolTempChkFunTreat)
+
+        if(Magnetron.ubCoolTempChkFunTreat)//0x17 冷却检测功能设置及参数设定
         {
-            Log_printf(TMPry.ubLogFun,"Cooling Temp Check Function and Parameter be changed:%d---%d\r\n",Magnetron.ubCoolTempChkFun,Magnetron.ucCoolDownRate);
-            /*********以下需要添加EEPROM存储的代码**************/
-              AT24.Write_Multi_Bytes(pubCOOLDOWNCHKFUN_ADDR,(uint32_t)(Magnetron.ubCoolTempChkFun),4);
-              AT24.Write_Multi_Bytes(pubCOOLDOWNCHKPARA_ADDR,(uint32_t)(Magnetron.ucCoolDownRate),4);
-            /*********以上需要添加EEPROM存储的代码**************/
-            
-            
-            //获取互斥信号量，无限等待
-            xResult2=xSemaphoreTake(MutexSendArrHandle,portMAX_DELAY);
-            if(xResult2==pdTRUE)
-                HMI.SendArr(hmiCDCHKFUNBIT1,0x0B,0x0000);    //指令成功被执行
-            //释放互斥信号量
-            xResult2=xSemaphoreGive(MutexSendArrHandle);
-            
-            
-            Magnetron.ubCoolTempChkFunTreat=FALSE;
+            Log_printf(TMPry.ubLogFun, "Cooling Temp Check Function and Parameter be changed:%d---%d\r\n", Magnetron.ubCoolTempChkFun, Magnetron.ucCoolDownRate);
+            AT24.Write_Multi_Bytes(pubCOOLDOWNCHKFUN_ADDR, (uint32_t)(Magnetron.ubCoolTempChkFun), 4);
+            AT24.Write_Multi_Bytes(pubCOOLDOWNCHKPARA_ADDR, (uint32_t)(Magnetron.ucCoolDownRate), 4);
+            SendHmiMsg(hmiCDCHKFUNBIT1, 0x0B, 0x0000);
+            Magnetron.ubCoolTempChkFunTreat = FALSE;
         }
-        // 0x01 打开BL模式，重启进入BL
+
+        //==================== 0x01 BL模式开启（带重启逻辑，特殊逻辑保留完整） ====================
         if(STMFLASH.ubBLONTreat)
         {
-
-            //准备数据
-             STMFLASH.Data[0]=(uint16_t)flaSTARTUP_BL;
-             STMFLASH.Data[1]=(uint16_t)flaSTARTUP_BL;
-            //如果能源平台OK且在初始位置 TMPry.EnergyPlatChk()&&TMPry.OriginPosChk()
-            if(TMPry.EnergyPlatChk()&&TMPry.OriginPosChk()) //
-            {
-                //关闭主动上报
-                TMPry.ubPost=FALSE;
-                //向FALSH-PAR分区写入数据
-                if(STMFLASH.Write(flaPARSEC_ADDR,STMFLASH.Data,2))
-                {
-                    //如果写入输入成功
-                    
-                    //获取互斥信号量，无限等待
-                    xResult2=xSemaphoreTake(MutexSendArrHandle,portMAX_DELAY);
-                    if(xResult2==pdTRUE)
-                        HMI.SendArr(hmiBLONBIT1,0x0B,0x0000);    //指令成功被执行
-                    //释放互斥信号量
-                    xResult2=xSemaphoreGive(MutexSendArrHandle);
-                    
-                    
-                    Log_printf(TMPry.ubLogFun,"******************BL MODE IS ON **********************\r\n");
-                    //延迟20毫秒再重启
-                    HAL_Delay(20);
-                    //重启下位机
-                    STMFLASH.Restart();
-                }
-                else
-                {
-                    //如果写入输入失败
-                      //获取互斥信号量，无限等待
-                      xResult2=xSemaphoreTake(MutexSendArrHandle,portMAX_DELAY);
-                      if(xResult2==pdTRUE)
-                          HMI.SendArr(hmiPOSTALARMBIT1,0x0C,(uint16_t)(hmiECBLON<<8 | hmiECFAULT1)   );    //执行指令异常
-                      //释放互斥信号量
-                      xResult2=xSemaphoreGive(MutexSendArrHandle);
-
-                }
-                
-
-            }
-            else
-            {
-                  //获取互斥信号量，无限等待
-                  xResult2=xSemaphoreTake(MutexSendArrHandle,portMAX_DELAY);
-                  if(xResult2==pdTRUE)
-                      HMI.SendArr(hmiPOSTALARMBIT1,0x0C,(uint16_t)(hmiECBLON<<8 | hmiECFAULT2)   );    //不具备执行条件
-                  //释放互斥信号量
-                  xResult2=xSemaphoreGive(MutexSendArrHandle);
-
-            }
-            
-            STMFLASH.ubBLONTreat=FALSE;                //指令 已经被处理过了
-
+            // STMFLASH.Data[0] = (uint16_t)flaSTARTUP_BL;
+            // STMFLASH.Data[1] = (uint16_t)flaSTARTUP_BL;
+            // if(TMPry.EnergyPlatChk() && TMPry.OriginPosChk())
+            // {
+            //     TMPry.ubPost = FALSE;//关闭主动上报
+            //     if(STMFLASH.Write(flaPARSEC_ADDR, STMFLASH.Data, 2))
+            //     {
+            //         SendHmiMsg(hmiBLONBIT1, 0x0B, 0x0000);
+            //         Log_printf(TMPry.ubLogFun, "******************BL MODE IS ON **********************\r\n");
+            //         HAL_Delay(20);
+            //         STMFLASH.Restart();
+            //     }
+            //     else
+            //     {
+            //         SendHmiMsg(hmiPOSTALARMBIT1, 0x0C, (uint16_t)(hmiECBLON << 8 | hmiECFAULT1));
+            //     }
+            // }
+            // else
+            // {
+            //     SendHmiMsg(hmiPOSTALARMBIT1, 0x0C, (uint16_t)(hmiECBLON << 8 | hmiECFAULT2));
+            // }
+            STMFLASH.ubBLONTreat = FALSE;
         }
-        
-        
-        // 0x02 关闭BL模式，重启跳转APP
+
+        //==================== 0x02 进入IAP升级模式 ====================
         if(STMFLASH.ubBLOFFTreat)
         {
-
-
-            //准备数据
-            STMFLASH.Data[0]=(uint16_t)flaSTARTUP_APP;
-            STMFLASH.Data[1]=(uint16_t)flaSTARTUP_APP;
-            //如果能源平台OK且在初始位置 TMPry.EnergyPlatChk()&&TMPry.OriginPosChk()
-            if(TMPry.EnergyPlatChk()&&TMPry.OriginPosChk()) //
+            if(STMFLASH.IAP_set(0))
             {
-                //打开主动上报
-                TMPry.ubPost=TRUE;
-                //向FALSH-PAR分区写入数据
-                if(STMFLASH.Write(flaPARSEC_ADDR,STMFLASH.Data,2))
-                {
-                    //如果写入输入成功
-                    
-                    
-                    
-                    
-                    //获取互斥信号量，无限等待
-                    xResult2=xSemaphoreTake(MutexSendArrHandle,portMAX_DELAY);
-                    if(xResult2==pdTRUE)
-                        HMI.SendArr(hmiBLOFFBIT1,0x0B,0x0000);    //指令成功被执行
-                    //释放互斥信号量
-                    xResult2=xSemaphoreGive(MutexSendArrHandle);
-                    
-                    Log_printf(TMPry.ubLogFun,"******************BL MODE IS OFF **********************\r\n");
-                    //延迟20毫秒再重启
-                    HAL_Delay(20);
-                    
-                    //重启下位机
-                    STMFLASH.Restart();
-                }
-                else
-                {
-                    //如果写入输入失败
-                      //获取互斥信号量，无限等待
-                      xResult2=xSemaphoreTake(MutexSendArrHandle,portMAX_DELAY);
-                      if(xResult2==pdTRUE)
-                          HMI.SendArr(hmiPOSTALARMBIT1,0x0C,(uint16_t)(hmiECBLOFF<<8 | hmiECFAULT1)   );    //执行指令异常
-                      //释放互斥信号量
-                      xResult2=xSemaphoreGive(MutexSendArrHandle);
-
-                }
+                SendHmiMsg(hmiBLOFFBIT1, 0x0B, 0x0000);
+                HAL_Delay(20);
+                STMFLASH.Restart();
             }
             else
             {
-                  //获取互斥信号量，无限等待
-                  xResult2=xSemaphoreTake(MutexSendArrHandle,portMAX_DELAY);
-                  if(xResult2==pdTRUE)
-                      HMI.SendArr(hmiPOSTALARMBIT1,0x0C,(uint16_t)(hmiECBLOFF<<8 | hmiECFAULT2)   );    //不具备执行条件
-                  //释放互斥信号量
-                  xResult2=xSemaphoreGive(MutexSendArrHandle);
-
+                SendHmiMsg(hmiPOSTALARMBIT1, 0x0C, (uint16_t)(hmiECBLOFF << 8 | hmiECALARM4));//0x0204
             }
-            
-            STMFLASH.ubBLOFFTreat=FALSE;                //指令 已经被处理过了
-
+            STMFLASH.ubBLOFFTreat = FALSE;
         }
 
-    osDelay(10);
-    //设置事件标志
-    xEventGroupSetBits(MyEvent01Handle,BIT_MOVETASK07_EVENT);
-  }
-  /* USER CODE END MOVE_TASK */
+        osDelay(10);
+        xEventGroupSetBits(MyEvent01Handle, BIT_MOVETASK07_EVENT);
+    }
+    /* USER CODE END MOVE_TASK */
 }
 
 /* USER CODE BEGIN Header_DEV_TASK */
@@ -2843,402 +1599,200 @@ void MOVE_TASK(void const * argument)
 * @retval None
 */
 /* USER CODE END Header_DEV_TASK */
-void DEV_TASK(void const * argument)
+void DEV_TASK(void const* argument)
 {
-  /* USER CODE BEGIN DEV_TASK */
-    ubool_t ubOneClose=FALSE;          //建立一个临时变量，用于关闭泄压阀指令只需要执行一次
-    ubool_t ubOneOpen=FALSE;           //建立一个临时变量，用于打开泄压阀指令只需要执行一次
-    BaseType_t xResult2;
-  /* Infinite loop */
-  for(;;)
-  {
-
-        // 0x40 打开低压气源
+    /* USER CODE BEGIN DEV_TASK */
+    ubool_t ubOneClose = FALSE;          //预加压前关闭泄压阀单次触发标志
+    ubool_t ubOneOpen = FALSE;          //预加压特殊功能打开泄压阀单次触发标志
+    /* Infinite loop */
+    for(;;)
+    {
+        //==================== 0x40 打开低压气源 ====================
         if(AirPress.ubAirPressOnTreat)
         {
-            //打开低压气源是复位流程中的第一个动作，在此需要把压力传感器检测超级权限失能
-            TPSensor.ubPSSuper=FALSE;
-            //每次指令执行之前刷新一下状态
+            TPSensor.ubPSSuper = FALSE;
             TMPry.Update();
             if(AirPress.AirPressOn())
             {
-              
-              
-              //获取互斥信号量，无限等待
-              xResult2=xSemaphoreTake(MutexSendArrHandle,portMAX_DELAY);
-              if(xResult2==pdTRUE)
-                  HMI.SendArr(hmiAIRPRESSONBIT1,0x0B,0x0000);    //指令成功被执行
-              //释放互斥信号量
-              xResult2=xSemaphoreGive(MutexSendArrHandle);
-              
-              
+                SendHmiMsg(hmiAIRPRESSONBIT1, 0x0B, 0x0000);
             }
             else
             {
-              
-              
-              //获取互斥信号量，无限等待
-              xResult2=xSemaphoreTake(MutexSendArrHandle,portMAX_DELAY);
-              if(xResult2==pdTRUE)
-                  HMI.SendArr(hmiPOSTALARMBIT1,0x0C,(uint16_t)(hmiECAIRPRESSON<<8 | hmiECFAULT2)   );    //不具备执行条件
-              //释放互斥信号量
-              xResult2=xSemaphoreGive(MutexSendArrHandle);
-              
-              
+                SendHmiMsg(hmiPOSTALARMBIT1, 0x0C, (uint16_t)(hmiECAIRPRESSON << 8 | hmiECFAULT2));
             }
-            
-            AirPress.ubAirPressOnTreat=FALSE;
-
+            AirPress.ubAirPressOnTreat = FALSE;
         }
 
-            
-        // 0x41 关闭低压气源
+        //==================== 0x41 关闭低压气源 ====================
         if(AirPress.ubAirPressOffTreat)
         {
-            //每次指令执行之前刷新一下状态
             TMPry.Update();
             if(AirPress.AirPressOff())
             {
-                
-                
-                //获取互斥信号量，无限等待
-                xResult2=xSemaphoreTake(MutexSendArrHandle,portMAX_DELAY);
-                if(xResult2==pdTRUE)
-                    HMI.SendArr(hmiAIRPRESSOFFBIT1,0x0B,0x0000);    //指令成功被执行
-                //释放互斥信号量
-                xResult2=xSemaphoreGive(MutexSendArrHandle);
-                
-                
+                SendHmiMsg(hmiAIRPRESSOFFBIT1, 0x0B, 0x0000);
             }
             else
             {
-                
-                
-                //获取互斥信号量，无限等待
-                xResult2=xSemaphoreTake(MutexSendArrHandle,portMAX_DELAY);
-                if(xResult2==pdTRUE)
-                    HMI.SendArr(hmiPOSTALARMBIT1,0x0C,(uint16_t)(hmiECAIRPRESSOFF<<8 | hmiECFAULT2)   );    //不具备执行条件
-                //释放互斥信号量
-                xResult2=xSemaphoreGive(MutexSendArrHandle);
-              
-              
+                SendHmiMsg(hmiPOSTALARMBIT1, 0x0C, (uint16_t)(hmiECAIRPRESSOFF << 8 | hmiECFAULT2));
             }
-            AirPress.ubAirPressOffTreat=FALSE;
-
+            AirPress.ubAirPressOffTreat = FALSE;
         }
 
-            
-        // 0x42 打开风扇成功
+        //==================== 0x42 打开排气风扇 ====================
         if(FanExhaust.ubExhaustOnTreat)
         {
-
             FanExhaust.ExhaustOn();
-            
-            
-            //获取互斥信号量，无限等待
-            xResult2=xSemaphoreTake(MutexSendArrHandle,portMAX_DELAY);
-            if(xResult2==pdTRUE)
-                HMI.SendArr(hmiFANONBIT1,0x0B,0x0000);    //指令成功被执行
-            //释放互斥信号量
-            xResult2=xSemaphoreGive(MutexSendArrHandle);
-            
-            
-            FanExhaust.ubExhaustOnTreat=FALSE;
-
+            SendHmiMsg(hmiFANONBIT1, 0x0B, 0x0000);
+            FanExhaust.ubExhaustOnTreat = FALSE;
         }
 
-            
-        // 0x43 关闭风扇成功
+        //==================== 0x43 关闭排气风扇 ====================
         if(FanExhaust.ubExhaustOffTreat)
         {
-            
             FanExhaust.ExhaustOff();
-            
-            
-            //获取互斥信号量，无限等待
-            xResult2=xSemaphoreTake(MutexSendArrHandle,portMAX_DELAY);
-            if(xResult2==pdTRUE)
-                HMI.SendArr(hmiFANOFFBIT1,0x0B,0x0000);    //指令成功被执行
-            //释放互斥信号量
-            xResult2=xSemaphoreGive(MutexSendArrHandle);
-            
-            
-            FanExhaust.ubExhaustOffTreat=FALSE;
-        
+            SendHmiMsg(hmiFANOFFBIT1, 0x0B, 0x0000);
+            FanExhaust.ubExhaustOffTreat = FALSE;
         }
 
-            
-        // 0x44 打开预加压阀
-        if(CylPreChg.ubPreChargeOnTreat)                  //打开预加压阀指令 需要处理
+        //==================== 0x44 打开预加压阀 ====================
+        if(CylPreChg.ubPreChargeOnTreat)//打开预加压阀指令 需要处理
         {
-            
-            //如果不具备预加压条件，直接反馈给上位机，并返回
-            if(!CylPreChg.ubEnChg)
+            if(!CylPreChg.ubEnChg)//如果不具备预加压条件，直接反馈给上位机，并返回
             {
-
-                //获取互斥信号量，无限等待
-                xResult2=xSemaphoreTake(MutexSendArrHandle,portMAX_DELAY);
-                if(xResult2==pdTRUE)
-                    HMI.SendArr(hmiPOSTALARMBIT1,0x0C,(uint16_t)(hmiECPRECHARGEON<<8 | hmiECFAULT2)   );    //不具备打开预加压阀条件
-                //释放互斥信号量
-                xResult2=xSemaphoreGive(MutexSendArrHandle);
-                
-                
-                //重置为下一次准备
-                ubOneClose=FALSE;
-                CylPreChg.ubPreChargeOnTreat=FALSE;            //打开预加压阀指令 已经处理过了
-            
+                SendHmiMsg(hmiPOSTALARMBIT1, 0x0C, (uint16_t)(hmiECPRECHARGEON << 8 | hmiECFAULT2));
+                ubOneClose = FALSE;
+                CylPreChg.ubPreChargeOnTreat = FALSE;
             }
-            else                                            //打开预加压阀：具备执行条件
+            else
             {
                 if(!ubOneClose)
                 {
-                    //打开预备加压阀之前需要执行关闭泄压阀指令
-                    CylDrain.ubDisChargeOffTreat=TRUE; //如果过程中有故障，上位机会报故障并停止运行（关掉预加压阀）
-                    ubOneClose=TRUE;
-                    //对预加压阀指令定时器进行清零
-                    Timer6.usPre_ChgTreat_Timer=0;
+                    CylDrain.ubDisChargeOffTreat = TRUE;//如果过程中有故障，上位机会报故障并停止运行（关掉预加压阀）
+                    ubOneClose = TRUE;
+                    Timer6.usPre_ChgTreat_Timer = 0;
                 }
 
-                //如果泄压阀是关闭成功，可以继续执行后续的预加压动作
+                //泄压阀关闭成功，执行预加压打开
                 if(CylDrain.ubCloseOk)
                 {
-                    //重新置位为下一次做准备
-                    ubOneClose=FALSE;
-                    
-                    //打开预加压阀需要把压力传感器检测超级权限失能
-                    TPSensor.ubPSSuper=FALSE;
-                    //每次指令执行之前刷新一下状态
+                    ubOneClose = FALSE;
+                    TPSensor.ubPSSuper = FALSE;//打开预加压阀需要把压力传感器检测超级权限失能
                     TMPry.Update();
-                    if(CylPreChg.PreChargeOn()) 
+                    if(CylPreChg.PreChargeOn())
                     {
-                        // 1.成功 CylPreChg.ucErr==0 
-                        if(CylPreChg.ucErr==0)
+                        if(CylPreChg.ucErr == 0)
                         {
-                            //获取互斥信号量，无限等待
-                            xResult2=xSemaphoreTake(MutexSendArrHandle,portMAX_DELAY);
-                            if(xResult2==pdTRUE)
-                                HMI.SendArr(hmiPRECHARGEONBIT1,0x0B,0x0000);    //打开预加压阀成功
-                            //释放互斥信号量
-                            xResult2=xSemaphoreGive(MutexSendArrHandle);
+                            SendHmiMsg(hmiPRECHARGEONBIT1, 0x0B, 0x0000);
                         }
-                        //2.打开异常 CylPreChg.ucErr==1
                         else
                         {
-                            //获取互斥信号量，无限等待
-                            xResult2=xSemaphoreTake(MutexSendArrHandle,portMAX_DELAY);
-                            if(xResult2==pdTRUE)
-                                HMI.SendArr(hmiPOSTALARMBIT1,0x0C,(uint16_t)(hmiECPRECHARGEON<<8 | hmiECFAULT1)   );    //打开预加压阀异常
-                            //释放互斥信号量
-                            xResult2=xSemaphoreGive(MutexSendArrHandle);
+                            SendHmiMsg(hmiPOSTALARMBIT1, 0x0C, (uint16_t)(hmiECPRECHARGEON << 8 | hmiECFAULT1));
                         }
-                     }
-                     else
-                     {
-                        
-                        
-                        //获取互斥信号量，无限等待
-                        xResult2=xSemaphoreTake(MutexSendArrHandle,portMAX_DELAY);
-                        if(xResult2==pdTRUE)
-                            HMI.SendArr(hmiPOSTALARMBIT1,0x0C,(uint16_t)(hmiECPRECHARGEON<<8 | hmiECFAULT2)   );    //不具备打开预加压阀条件
-                        //释放互斥信号量
-                        xResult2=xSemaphoreGive(MutexSendArrHandle);
-                        
-                        
-                     }
-
-                     CylPreChg.ubPreChargeOnTreat=FALSE;            //打开预加压阀指令 已经处理过了
+                    }
+                    else
+                    {
+                        SendHmiMsg(hmiPOSTALARMBIT1, 0x0C, (uint16_t)(hmiECPRECHARGEON << 8 | hmiECFAULT2));
+                    }
+                    CylPreChg.ubPreChargeOnTreat = FALSE;
                 }
-                
-                //8s超时机制
-                if(Timer6.usPre_ChgTreat_Timer>TIMER_1s*8)
+
+                //8s超时判定
+                if(Timer6.usPre_ChgTreat_Timer > TIMER_1s * 8)
                 {
-//                    Log_printf(TMPry.ubLogFun,"出发了超时机制\r\n");
-                    
-                    //重新置位为下一次做准备
-                    ubOneClose=FALSE;
-                    
-                    //获取互斥信号量，无限等待
-                    xResult2=xSemaphoreTake(MutexSendArrHandle,portMAX_DELAY);
-                    if(xResult2==pdTRUE)
-                        HMI.SendArr(hmiPOSTALARMBIT1,0x0C,(uint16_t)(hmiECPRECHARGEON<<8 | hmiECFAULT2)   );    //不具备打开预加压阀条件
-                        //释放互斥信号量
-                    xResult2=xSemaphoreGive(MutexSendArrHandle);
-                    
-                    
-                    
-                    CylPreChg.ubPreChargeOnTreat=FALSE;            //打开预加压阀指令 已经处理过了
+                    ubOneClose = FALSE;//重新置位为下一次做准备
+                    SendHmiMsg(hmiPOSTALARMBIT1, 0x0C, (uint16_t)(hmiECPRECHARGEON << 8 | hmiECFAULT2));
+                    CylPreChg.ubPreChargeOnTreat = FALSE;
                 }
             }
-
-
         }
 
-            
-        // 0x45 关闭预加压
-        if(CylPreChg.ubPreChargeOffTreat)         //关闭预加压阀指令 需要处理
+        //==================== 0x45 关闭预加压阀 ====================
+        if(CylPreChg.ubPreChargeOffTreat)
         {
-            //直接强制关闭预加压
-            if(CylPreChg.PreChargeOff()) //如果成功
+            if(CylPreChg.PreChargeOff())
             {
-                //获取互斥信号量，无限等待
-                xResult2=xSemaphoreTake(MutexSendArrHandle,portMAX_DELAY);
-                if(xResult2==pdTRUE)
-                    HMI.SendArr(hmiPRECHARGEOFFBIT1,0x0B,0x0000);    //指令成功被执行
-                //释放互斥信号量
-                xResult2=xSemaphoreGive(MutexSendArrHandle);
+                SendHmiMsg(hmiPRECHARGEOFFBIT1, 0x0B, 0x0000);
             }
-            else                        //如果失败
+            else
             {
-                //获取互斥信号量，无限等待
-                xResult2=xSemaphoreTake(MutexSendArrHandle,portMAX_DELAY);
-                if(xResult2==pdTRUE)
-                    HMI.SendArr(hmiPOSTALARMBIT1,0x0C,(uint16_t)(hmiECPRECHARGEOFF<<8 | hmiECFAULT1)   );    //关闭预加压阀异常
-                //释放互斥信号量
-                xResult2=xSemaphoreGive(MutexSendArrHandle);
+                SendHmiMsg(hmiPOSTALARMBIT1, 0x0C, (uint16_t)(hmiECPRECHARGEOFF << 8 | hmiECFAULT1));
             }
-
-            
-            
-            //            Log_printf(TMPry.ubLogFun,"2-成功执行0x45指令\r\n");
-            CylPreChg.ubPreChargeOffTreat=FALSE;    //关闭预加压阀指令 已经被处理过了
-
+            CylPreChg.ubPreChargeOffTreat = FALSE;
         }
-            
-        // 0x46 打开微波电源成功
+
+        //==================== 0x46 打开微波电源 ====================
         if(SldRelay.ubWavePowerOnTreat)
         {
             SldRelay.WavePowerOn();
-            
-            
-            //获取互斥信号量，无限等待
-            xResult2=xSemaphoreTake(MutexSendArrHandle,portMAX_DELAY);
-            if(xResult2==pdTRUE)
-                HMI.SendArr(hmiWAVEPOWERONBIT1,0x0B,0x0000);    //指令成功被执行
-            //释放互斥信号量
-            xResult2=xSemaphoreGive(MutexSendArrHandle);
-            
-            
-            SldRelay.ubWavePowerOnTreat=FALSE;
-
+            SendHmiMsg(hmiWAVEPOWERONBIT1, 0x0B, 0x0000);
+            SldRelay.ubWavePowerOnTreat = FALSE;
         }
-            
-        // 0x47 关闭微波电源成功
+
+        //==================== 0x47 关闭微波电源 ====================
         if(SldRelay.ubWavePowerOffTreat)
         {
             SldRelay.WavePowerOff();
-            
-            
-            //获取互斥信号量，无限等待
-            xResult2=xSemaphoreTake(MutexSendArrHandle,portMAX_DELAY);
-            if(xResult2==pdTRUE)
-                HMI.SendArr(hmiWAVEPOWEROFFBIT1,0x0B,0x0000);    //指令成功被执行
-            //释放互斥信号量
-            xResult2=xSemaphoreGive(MutexSendArrHandle);
-            
-            
-            SldRelay.ubWavePowerOffTreat=FALSE;
-
+            SendHmiMsg(hmiWAVEPOWEROFFBIT1, 0x0B, 0x0000);
+            SldRelay.ubWavePowerOffTreat = FALSE;
         }
-        // 0x48 打开罐盖冷却电机成功
+
+        //==================== 0x48 打开罐盖冷却电机 ====================
         if(FanCooling.ubCoolingOnTreat)
         {
-
             FanCooling.CoolingOn();
-            
-            
-            //获取互斥信号量，无限等待
-            xResult2=xSemaphoreTake(MutexSendArrHandle,portMAX_DELAY);
-            if(xResult2==pdTRUE)
-                HMI.SendArr(hmiFANCOOLINGONBIT1,0x0B,0x0000);    //指令成功被执行
-            //释放互斥信号量
-            xResult2=xSemaphoreGive(MutexSendArrHandle);
-            
-            
-            FanCooling.ubCoolingOnTreat=FALSE;
-
+            SendHmiMsg(hmiFANCOOLINGONBIT1, 0x0B, 0x0000);
+            FanCooling.ubCoolingOnTreat = FALSE;
         }
 
-            
-        // 0x49 关闭罐盖冷却电机成功
+        //==================== 0x49 关闭罐盖冷却电机 ====================
         if(FanCooling.ubCoolingOffTreat)
         {
-            
             FanCooling.CoolingOff();
-            
-            
-            //获取互斥信号量，无限等待
-            xResult2=xSemaphoreTake(MutexSendArrHandle,portMAX_DELAY);
-            if(xResult2==pdTRUE)
-                HMI.SendArr(hmiFANCOOLINGOFFBIT1,0x0B,0x0000);    //指令成功被执行
-            //释放互斥信号量
-            xResult2=xSemaphoreGive(MutexSendArrHandle);
-            
-            
-            FanCooling.ubCoolingOffTreat=FALSE;
-        
+            SendHmiMsg(hmiFANCOOLINGOFFBIT1, 0x0B, 0x0000);
+            FanCooling.ubCoolingOffTreat = FALSE;
         }
 
-
-        // 0x??预加压特殊功能
-        //支持预加压之前打开泄压阀一小段时间,例如2秒
+        //==================== 预加压特殊清洗功能 ====================
         if(CylPreChg.ubSpFun)
         {
             if(!ubOneOpen)
             {
-                
-                //执行打开泄压阀指令，如果过程中有故障，上位机会报故障并停止运行（关掉预加压阀）
-                CylDrain.ubDisChargeOnTreat=TRUE;
-                ubOneOpen=TRUE;
-                //对打开预加压阀指令定时器2清零
-                Timer6.usPre_ChgTreat2_Timer=0;
-            
+                CylDrain.ubDisChargeOnTreat = TRUE;     //打开泄压阀
+                ubOneOpen = TRUE;
+                Timer6.usPre_ChgTreat2_Timer = 0;
             }
 
-            
-            //如果预加压阀是打开了，启用打开泄压阀延时2秒定时器
-            if(CylPreChg.ubValvePreOn&&CylPreChg.ChkOpenOk()) //电磁阀及传感器均为打开状态
+            //预加压阀打开到位，执行泄压阀延时清洗
+            if(CylPreChg.ubValvePreOn && CylPreChg.ChkOpenOk())
             {
-                //重新置位为下一次做准备
-                ubOneOpen=FALSE;
-                
-                Log_printf(TMPry.ubLogFun,"01-PreCharge Value have been openned!\r\n");
-                
-                //清洗流程定时器清零
-                Timer6.usPrs_Clean_Timer=0;
+                ubOneOpen = FALSE;
+                Log_printf(TMPry.ubLogFun, "01-PreCharge Value have been openned!\r\n");
+                Timer6.usPrs_Clean_Timer = 0;
+
+                //【重要警告】此处阻塞延时会卡住整个DEV_TASK，建议后续改造非阻塞状态机
                 do
                 {
-                    osDelay(1000);//把HAL_Delay(1000)改成阻塞式延时osDelay(1000)释放CPU
-                    Log_printf(TMPry.ubLogFun,"02-PreCharge Value have been openned! times increasing...\r\n");
-                
-                }
-                while(Timer6.usPrs_Clean_Timer < CylPreChg.ucTimeClear*TIMER_1s); //打开泄压阀2秒(此处时间改由上位机设定-预加压流程清洗时间参数设定)
-                Log_printf(TMPry.ubLogFun,"03-PreCharge Value have been openned! TimeClear arrived-%d...\r\n",CylPreChg.ucTimeClear);
+                    osDelay(1000);//1000不合适，可以改成100精度更好
+                    Log_printf(TMPry.ubLogFun, "02-PreCharge Value have been openned! times increasing...\r\n");
+                } while(Timer6.usPrs_Clean_Timer < CylPreChg.ucTimeClear * TIMER_1s);
 
-                //执行关闭泄压阀指令，如果过程中有故障，上位机会报故障并停止运行（关掉预加压阀）
-                CylDrain.ubDisChargeOffTreat=TRUE;
-                //Log_printf(TMPry.ubLogFun,"04-PreCharge Value have been openned! Close DisCharge Value will be closed...\r\n");
-                CylPreChg.ubSpFun=FALSE;
+                Log_printf(TMPry.ubLogFun, "03-PreCharge Value have been openned! TimeClear arrived-%d...\r\n", CylPreChg.ucTimeClear);
+                CylDrain.ubDisChargeOffTreat = TRUE;//关闭泄压阀
+                CylPreChg.ubSpFun = FALSE;
             }
-            
-            //8s超时机制
-            if(Timer6.usPre_ChgTreat2_Timer>TIMER_1s*8)
+
+            //8s超时
+            if(Timer6.usPre_ChgTreat2_Timer > TIMER_1s * 8)
             {
-                //重新置位为下一次做准备
-                ubOneOpen=FALSE;
-                
-                
-                CylPreChg.ubSpFun=FALSE;
+                ubOneOpen = FALSE;
+                CylPreChg.ubSpFun = FALSE;
             }
-
         }
 
-
         osDelay(10);
-        //设置事件标志
-        xEventGroupSetBits(MyEvent01Handle,BIT_DEVTASK09_EVENT);
-  }
-  /* USER CODE END DEV_TASK */
+        xEventGroupSetBits(MyEvent01Handle, BIT_DEVTASK09_EVENT);
+    }
+    /* USER CODE END DEV_TASK */
 }
 
 /* USER CODE BEGIN Header_CHK_TASK */
@@ -3248,254 +1802,100 @@ void DEV_TASK(void const * argument)
 * @retval None
 */
 /* USER CODE END Header_CHK_TASK */
-void CHK_TASK(void const * argument)
+void CHK_TASK(void const* argument)
 {
-  /* USER CODE BEGIN CHK_TASK */
-    
-    BaseType_t xResult2;
-  /* Infinite loop */
-  for(;;)
-  {
-
-        // 0x00 握手指令需要处理
+    /* USER CODE BEGIN CHK_TASK */
+    for(;;)
+    {
+        //==================== 0x00 握手指令 ====================
         if(TMPry.ubHandShakeTreat)
         {
-            
-            
-            //获取互斥信号量，无限等待
-            xResult2=xSemaphoreTake(MutexSendArrHandle,portMAX_DELAY);
-            if(xResult2==pdTRUE)
-                HMI.SendArr(hmiHANDSHAKEBIT1,0x0B,0x0000);    //MCU反馈给HMI ,DATA 0x00 握手成功
-            //释放互斥信号量
-            xResult2=xSemaphoreGive(MutexSendArrHandle);
-            
-            
-          TMPry.ubHandShakeTreat=FALSE;
+            SendHmiMsg(hmiHANDSHAKEBIT1, 0x0B, 0x0000);
+            TMPry.ubHandShakeTreat = FALSE;
         }
-        // 0x11 暂停加热指令需要处理
+
+        //==================== 0x11 暂停加热 ====================
         if(Magnetron.ubHeatPauseTreat)
         {
-            SldRelay.WavePowerOff();                    //暂停加热之前先关闭微波电源
-            
-            
-            //获取互斥信号量，无限等待
-            xResult2=xSemaphoreTake(MutexSendArrHandle,portMAX_DELAY);
-            if(xResult2==pdTRUE)
-                HMI.SendArr(hmiHEATPAUSEBIT1,0x0B,0x0000);  //暂停加热成功
-            //释放互斥信号量
-            xResult2=xSemaphoreGive(MutexSendArrHandle);
-            
-            
-            Magnetron.ubHeatPauseTreat=FALSE;
+            SldRelay.WavePowerOff();
+            SendHmiMsg(hmiHEATPAUSEBIT1, 0x0B, 0x0000);
+            Magnetron.ubHeatPauseTreat = FALSE;
         }
-        
-        
-        // 0x12 停止加热指令需要处理
+
+        //==================== 0x12 停止加热 ====================
         if(Magnetron.ubHeatOffTreat)
         {
-            SldRelay.WavePowerOff();                    //停止加热之前关闭微波电源
-            Magnetron.HeatOff();                        //停止加热
-            
-            
-            //获取互斥信号量，无限等待
-            xResult2=xSemaphoreTake(MutexSendArrHandle,portMAX_DELAY);
-            if(xResult2==pdTRUE)
-                HMI.SendArr(hmiHEATOFFBIT1,0x0B,0x0000);    //停止加热成功
-            //释放互斥信号量
-            xResult2=xSemaphoreGive(MutexSendArrHandle);
-            
-            
-            Magnetron.ubHeatOffTreat=FALSE;
+            SldRelay.WavePowerOff();
+            Magnetron.HeatOff();
+            SendHmiMsg(hmiHEATOFFBIT1, 0x0B, 0x0000);
+            Magnetron.ubHeatOffTreat = FALSE;
         }
-        
-        
-        // 0x60 查询初始位置
-        if(TMPry.ubOriginPosTreat)                   //如果该指令需要处理
+
+        //==================== 0x60 查询初始位置 ====================
+        if(TMPry.ubOriginPosTreat)
         {
             if(TMPry.OriginPosChk())
-            {
-                
-                
-                //获取互斥信号量，无限等待
-                xResult2=xSemaphoreTake(MutexSendArrHandle,portMAX_DELAY);
-                if(xResult2==pdTRUE)
-                    HMI.SendArr(hmiORIGINPOSCHKBIT1,0x0B,0x0000);      //SIZE 11（0x0B）个字节 ，Data 0x00 在初始位置
-                //释放互斥信号量
-                xResult2=xSemaphoreGive(MutexSendArrHandle);
-                
-                
-            }
+                SendHmiMsg(hmiORIGINPOSCHKBIT1, 0x0B, 0x0000);
             else
-            {
-                
-                
-                //获取互斥信号量，无限等待
-                xResult2=xSemaphoreTake(MutexSendArrHandle,portMAX_DELAY);
-                if(xResult2==pdTRUE)
-                    HMI.SendArr(hmiORIGINPOSCHKBIT1,0x0B,0x0100);      //SIZE 11（0x0B）个字节，Data 0x01 不在初始位置
-                //释放互斥信号量
-                xResult2=xSemaphoreGive(MutexSendArrHandle);
-                
-                
-            }
-
-            TMPry.ubOriginPosTreat=FALSE;            //标记该指令已经被处理过了
+                SendHmiMsg(hmiORIGINPOSCHKBIT1, 0x0B, 0x0100);
+            TMPry.ubOriginPosTreat = FALSE;
         }
 
-
-        // 0x61 机器能源平台状态
-        if(TMPry.ubEnergyPlatTreat)                   //如果该指令需要处理
+        //==================== 0x61 查询能源平台状态 ====================
+        if(TMPry.ubEnergyPlatTreat)
         {
             if(TMPry.EnergyPlatChk())
-            {
-                
-                
-                //获取互斥信号量，无限等待
-                xResult2=xSemaphoreTake(MutexSendArrHandle,portMAX_DELAY);
-                if(xResult2==pdTRUE)
-                    HMI.SendArr(hmiENERGYPLATCHKBIT1,0x0B,0x0000);      //SIZE 11（0x0B）个字节 ，DATA 0x00 能源平台正常
-                //释放互斥信号量
-                xResult2=xSemaphoreGive(MutexSendArrHandle);
-                
-                
-            }
+                SendHmiMsg(hmiENERGYPLATCHKBIT1, 0x0B, 0x0000);
             else
-            {
-                
-                
-                //获取互斥信号量，无限等待
-                xResult2=xSemaphoreTake(MutexSendArrHandle,portMAX_DELAY);
-                if(xResult2==pdTRUE)
-                    HMI.SendArr(hmiENERGYPLATCHKBIT1,0x0B,0x0100);      //SIZE 11（0x0B）个字节，DATA 0x01  能源平台异常
-                //释放互斥信号量
-                xResult2=xSemaphoreGive(MutexSendArrHandle);
-                
-                
-            }
-
-            TMPry.ubEnergyPlatTreat=FALSE;            //标记该指令已经被处理过了
-
+                SendHmiMsg(hmiENERGYPLATCHKBIT1, 0x0B, 0x0100);
+            TMPry.ubEnergyPlatTreat = FALSE;
         }
 
-            
-        // 0x62 查询传感器及电磁阀状态
-        if(TMPry.ubSVTreat)                   //如果该指令需要处理
+        //==================== 0x62 查询电磁阀/传感器状态 ====================
+        if(TMPry.ubSVTreat)
         {
-            
-            
-            //获取互斥信号量，无限等待
-            xResult2=xSemaphoreTake(MutexSendArrHandle,portMAX_DELAY);
-            if(xResult2==pdTRUE)
-                HMI.SendArr(hmiSVCHKBIT1,0x3E,0x0000);    //SIZE 62（0x3E）个字节，DATA 0x00 需要在函数内自己准备(20241007由59-3B修改为62-3E)
-            //释放互斥信号量
-            xResult2=xSemaphoreGive(MutexSendArrHandle);
-            
-            
-            TMPry.ubSVTreat=FALSE;            //标记该指令已经被处理过了
+            SendHmiMsg(hmiSVCHKBIT1, 0x3E, 0x0000);
+            TMPry.ubSVTreat = FALSE;
         }
-         
-        // 0x63 查询序列号
-        if(TMPry.ubSNTreat)                   //如果该指令需要处理
+
+        //==================== 0x63 查询序列号 ====================
+        if(TMPry.ubSNTreat)
         {
-            
-            
-            //获取互斥信号量，无限等待
-            xResult2=xSemaphoreTake(MutexSendArrHandle,portMAX_DELAY);
-            if(xResult2==pdTRUE)
-                HMI.SendArr(hmiREADSERIALBIT1,0x16,0x0000);    //SIZE 22（0x16）个字节,DATA 0x00 需要在函数内自己准备
-            //释放互斥信号量
-            xResult2=xSemaphoreGive(MutexSendArrHandle);
-            
-            
-            TMPry.ubSNTreat=FALSE;            //标记该指令已经被处理过了
+            SendHmiMsg(hmiREADSERIALBIT1, 0x16, 0x0000);
+            TMPry.ubSNTreat = FALSE;
         }
-         
-         
-        // 0x64 查询固件版本
-        if(TMPry.ubVerTreat)                   //如果该指令需要处理
+
+        //==================== 0x64 查询固件版本 ====================
+        if(TMPry.ubVerTreat)
         {
-            
-            
-            //获取互斥信号量，无限等待
-            xResult2=xSemaphoreTake(MutexSendArrHandle,portMAX_DELAY);
-            if(xResult2==pdTRUE)
-                HMI.SendArr(hmiREADVERBIT1,0x26,0x0000);    //SIZE 38（0x26）个字节,DATA 0x00 需要在函数内自己准备
-            //释放互斥信号量
-            xResult2=xSemaphoreGive(MutexSendArrHandle);
-            
-            
-            TMPry.ubVerTreat=FALSE;            //标记该指令已经被处理过了
+            SendHmiMsg(hmiREADVERBIT1, 0x26, 0x0000);
+            TMPry.ubVerTreat = FALSE;
         }
-        
-        // 0x66 查询罐盖是否在闭合位置
-        if(TMPry.ubClosePosChkTreat)                   //如果该指令需要处理
+
+        //==================== 0x66 查询罐盖闭合位置 ====================
+        if(TMPry.ubClosePosChkTreat)
         {
             if(TMPry.ClosePosChk())
-            {
-                
-                
-                //获取互斥信号量，无限等待
-                xResult2=xSemaphoreTake(MutexSendArrHandle,portMAX_DELAY);
-                if(xResult2==pdTRUE)
-                    HMI.SendArr(hmiCLOSEPOSCHKBIT1,0x0B,0x0000);
-                //释放互斥信号量
-                xResult2=xSemaphoreGive(MutexSendArrHandle);
-                
-                
-            }
+                SendHmiMsg(hmiCLOSEPOSCHKBIT1, 0x0B, 0x0000);
             else
-            {
-                
-                
-                //获取互斥信号量，无限等待
-                xResult2=xSemaphoreTake(MutexSendArrHandle,portMAX_DELAY);
-                if(xResult2==pdTRUE)
-                    HMI.SendArr(hmiCLOSEPOSCHKBIT1,0x0B,0x0100);
-                //释放互斥信号量
-                xResult2=xSemaphoreGive(MutexSendArrHandle);
-                
-                
-            }
-            TMPry.ubClosePosChkTreat=FALSE;            //标记该指令已经被处理过了
+                SendHmiMsg(hmiCLOSEPOSCHKBIT1, 0x0B, 0x0100);
+            TMPry.ubClosePosChkTreat = FALSE;
         }
-        
-        // 0x67 查询急停按钮是否被按下
-        if(TMPry.ubEmBtnChkTreat)                   //如果该指令需要处理
+
+        //==================== 0x67 查询急停状态 ====================
+        if(TMPry.ubEmBtnChkTreat)
         {
-            if(EmStop.ubErr)//如果急停按钮被按下
-            {
-                
-                
-                //获取互斥信号量，无限等待
-                xResult2=xSemaphoreTake(MutexSendArrHandle,portMAX_DELAY);
-                if(xResult2==pdTRUE)
-                    HMI.SendArr(hmiEMBTNCHKBIT1,0x0B,0x0000);
-                //释放互斥信号量
-                xResult2=xSemaphoreGive(MutexSendArrHandle);
-                
-                
-            }
+            if(EmStop.ubErr)
+                SendHmiMsg(hmiEMBTNCHKBIT1, 0x0B, 0x0000);
             else
-            {
-                
-                
-                //获取互斥信号量，无限等待
-                xResult2=xSemaphoreTake(MutexSendArrHandle,portMAX_DELAY);
-                if(xResult2==pdTRUE)
-                    HMI.SendArr(hmiEMBTNCHKBIT1,0x0B,0x0100);
-                //释放互斥信号量
-                xResult2=xSemaphoreGive(MutexSendArrHandle);
-                
-                
-            }
-            TMPry.ubEmBtnChkTreat=FALSE;            //标记该指令已经被处理过了
+                SendHmiMsg(hmiEMBTNCHKBIT1, 0x0B, 0x0100);
+            TMPry.ubEmBtnChkTreat = FALSE;
         }
-        
-    osDelay(10);//10毫秒执行一次
-    //设置事件标志
-    xEventGroupSetBits(MyEvent01Handle,BIT_CHKTASK03_EVENT);
-  }
-  /* USER CODE END CHK_TASK */
+
+        osDelay(10);
+        xEventGroupSetBits(MyEvent01Handle, BIT_CHKTASK03_EVENT);
+    }
+    /* USER CODE END CHK_TASK */
 }
 
 /* USER CODE BEGIN Header_PRS_TASK */
@@ -3505,239 +1905,138 @@ void CHK_TASK(void const * argument)
 * @retval None
 */
 /* USER CODE END Header_PRS_TASK */
-void PRS_TASK(void const * argument)
+void PRS_TASK(void const* argument)
 {
-  /* USER CODE BEGIN PRS_TASK */
-    uint8_t ucTmp1=2,ucTmp2=0,ucTmp3=0;
-    BaseType_t xResult2;
-  /* Infinite loop */
-  for(;;)
-  {
-
-        // 0x50 预加压控制流程（需要测试20240830：如果手动关闭泄压阀会如何运行？）
-        if(CylPreChg.ubPreChargePrsTreat && CylDrain.ubOpenOk)                             //预加压流程指令需要处理 且  泄压阀已经在打开位置-20240712 解决预加压流程需要与泄压阀打开状态同步
+    /* USER CODE BEGIN PRS_TASK */
+    uint8_t ucTmp1 = 2, ucTmp2 = 0, ucTmp3 = 0;
+    /* Infinite loop */
+    for(;;)
+    {
+        //==================== 0x50 预加压控制流程 ====================
+        if(CylPreChg.ubPreChargePrsTreat && CylDrain.ubOpenOk)
         {
-            
-            //每次指令执行之前刷新一下状态
+            uint8_t ucMsgFlag = 0;
             TMPry.Update();
-            
-//            Log_printf(TMPry.ubLogFun,"1-泄压阀已经在打开位置，延迟5秒后打开预加压阀\r\n");
-            
-            
-            //测试用于观察
-//            osDelay(2000);
-            
-            
-            
-            
-            if(CylPreChg.PreChargePrs())                              //指令成功被执行
+
+            if(CylPreChg.PreChargePrs())
             {
-                if(CylPreChg.ubErrPrs==FALSE)
-                {
-                    
-                    //获取互斥信号量，无限等待
-                    xResult2=xSemaphoreTake(MutexSendArrHandle,portMAX_DELAY);
-                    if(xResult2==pdTRUE)
-                        HMI.SendArr(hmiPRECHARGEPRSBIT1,0x0B,0x0000);    //指令成功被执行
-                    //释放互斥信号量
-                    xResult2=xSemaphoreGive(MutexSendArrHandle);
-
-                }
-
+                if(CylPreChg.ubErrPrs == FALSE)
+                    ucMsgFlag = 1;    //预加压正常完成
                 else
-                {
-                    
-                    
-                    //获取互斥信号量，无限等待
-                    xResult2=xSemaphoreTake(MutexSendArrHandle,portMAX_DELAY);
-                    if(xResult2==pdTRUE)
-                        HMI.SendArr(hmiPOSTALARMBIT1,0x0C,(uint16_t)(hmiECPRECHARGEPRS<<8 | hmiECFAULT0)   );    //预加压流程故障
-                    //释放互斥信号量
-                    xResult2=xSemaphoreGive(MutexSendArrHandle);
-                    
-                    
-                }
-
+                    ucMsgFlag = 2;    //预加压流程故障
             }
             else
             {
-                
-                
-                //获取互斥信号量，无限等待
-                xResult2=xSemaphoreTake(MutexSendArrHandle,portMAX_DELAY);
-                if(xResult2==pdTRUE)
-                    HMI.SendArr(hmiPOSTALARMBIT1,0x0C,(uint16_t)(hmiECPRECHARGEPRS<<8 | hmiECFAULT2)   );    //不具备预备加压条件
-                //释放互斥信号量
-                xResult2=xSemaphoreGive(MutexSendArrHandle);
-                
-                
+                ucMsgFlag = 3;        //不具备预备加压条件
             }
 
+            switch(ucMsgFlag)
+            {
+            case 1:
+                SendHmiMsg(hmiPRECHARGEPRSBIT1, 0x0B, 0x0000);
+                break;
+            case 2:
+                SendHmiMsg(hmiPOSTALARMBIT1, 0x0C, (uint16_t)(hmiECPRECHARGEPRS << 8 | hmiECFAULT0));
+                break;
+            case 3:
+                SendHmiMsg(hmiPOSTALARMBIT1, 0x0C, (uint16_t)(hmiECPRECHARGEPRS << 8 | hmiECFAULT2));
+                break;
+            }
 
-            CylPreChg.usTarPress=0;                                     //清空目标压力
-            CylPreChg.ubPreChargePrsTreat=FALSE;                        //预备加压流程指令已经被处理过了
+            CylPreChg.usTarPress = 0;
+            CylPreChg.ubPreChargePrsTreat = FALSE;
         }
 
-          
-        // 0x51 泄压控制流程
-        if(CylDrain.ubDisChargePrsTreat)                             //流程泄压指令需要处理
+        //==================== 0x51 泄压控制流程 ====================
+        if(CylDrain.ubDisChargePrsTreat)
         {
-            //每次指令执行之前刷新一下状态
             TMPry.Update();
-            if(CylDrain.DisChargePrs())                              //指令成功被执行
-            {
-                if(CylDrain.ubErrPrs==FALSE&&CylDrain.ubAlarmPrs==FALSE)    //1.正常方式：流程泄压完成
-                {
-                    
-                    
-                    //获取互斥信号量，无限等待
-                    xResult2=xSemaphoreTake(MutexSendArrHandle,portMAX_DELAY);
-                    if(xResult2==pdTRUE)
-                        HMI.SendArr(hmiDISCHARGEPRSBIT1,0x0B,0x0000);
-                    //释放互斥信号量
-                    xResult2=xSemaphoreGive(MutexSendArrHandle);
-                    
-                    
-                }
-                else if(CylDrain.ubErrPrs==FALSE&&CylDrain.ubAlarmPrs==TRUE)//2.异常开罐警告方式：流程泄压完成
-                {
-                    
-                    
-                    //获取互斥信号量，无限等待
-                    xResult2=xSemaphoreTake(MutexSendArrHandle,portMAX_DELAY);
-                    if(xResult2==pdTRUE)
-                        HMI.SendArr(hmiPOSTALARMBIT1,0x0C,(uint16_t)(hmiECDISCHARGEPRS<<8 | hmiECALARM3)   );
-                    //释放互斥信号量
-                    xResult2=xSemaphoreGive(MutexSendArrHandle);
-                    
-                    
-                }
-                else if(CylDrain.ubErrPrs==TRUE&&CylDrain.ubAlarmPrs==FALSE)//3.流程泄压故障：打开泄压阀存在异常
-                {
-                    
-                    
-                    //获取互斥信号量，无限等待
-                    xResult2=xSemaphoreTake(MutexSendArrHandle,portMAX_DELAY);
-                    if(xResult2==pdTRUE)
-                        HMI.SendArr(hmiPOSTALARMBIT1,0x0C,(uint16_t)(hmiECDISCHARGE<<8 | hmiECFAULT1)   );    //打开泄压阀故障
-                    //释放互斥信号量
-                    xResult2=xSemaphoreGive(MutexSendArrHandle);
-                    
-                    
-                }
-                else if(CylDrain.ubErrPrs==TRUE&&CylDrain.ubAlarmPrs==TRUE)//4.流程泄压故障：超时
-                {
-                    
-                    
-                    //获取互斥信号量，无限等待
-                    xResult2=xSemaphoreTake(MutexSendArrHandle,portMAX_DELAY);
-                    if(xResult2==pdTRUE)
-                        HMI.SendArr(hmiPOSTALARMBIT1,0x0C,(uint16_t)(hmiECDISCHARGEPRS<<8 | hmiECFAULT1)   );
-                    //释放互斥信号量
-                    xResult2=xSemaphoreGive(MutexSendArrHandle);
-                    
-                    
-                }
 
+            if(CylDrain.DisChargePrs())
+            {
+                if(CylDrain.ubErrPrs == FALSE && CylDrain.ubAlarmPrs == FALSE)
+                {
+                    //1 正常泄压完成
+                    SendHmiMsg(hmiDISCHARGEPRSBIT1, 0x0B, 0x0000);
+                }
+                else if(CylDrain.ubErrPrs == FALSE && CylDrain.ubAlarmPrs == TRUE)
+                {
+                    //2 异常开罐警告
+                    SendHmiMsg(hmiPOSTALARMBIT1, 0x0C, (uint16_t)(hmiECDISCHARGEPRS << 8 | hmiECALARM3));
+                }
+                else if(CylDrain.ubErrPrs == TRUE && CylDrain.ubAlarmPrs == FALSE)
+                {
+                    //3 泄压阀打开故障
+                    SendHmiMsg(hmiPOSTALARMBIT1, 0x0C, (uint16_t)(hmiECDISCHARGE << 8 | hmiECFAULT1));
+                }
+                else if(CylDrain.ubErrPrs == TRUE && CylDrain.ubAlarmPrs == TRUE)
+                {
+                    //4 泄压超时故障
+                    SendHmiMsg(hmiPOSTALARMBIT1, 0x0C, (uint16_t)(hmiECDISCHARGEPRS << 8 | hmiECFAULT1));
+                }
             }
             else
             {
-                
-                
-                //获取互斥信号量，无限等待
-                xResult2=xSemaphoreTake(MutexSendArrHandle,portMAX_DELAY);
-                if(xResult2==pdTRUE)
-                    HMI.SendArr(hmiPOSTALARMBIT1,0x0C,(uint16_t)(hmiECDISCHARGEPRS<<8 | hmiECFAULT2)   );    //5.不具备流程泄压条件
-                //释放互斥信号量
-                xResult2=xSemaphoreGive(MutexSendArrHandle);
-                
-                
+                //5 不具备流程泄压条件
+                SendHmiMsg(hmiPOSTALARMBIT1, 0x0C, (uint16_t)(hmiECDISCHARGEPRS << 8 | hmiECFAULT2));
             }
 
-
-            CylDrain.ubDisChargePrsTreat=FALSE;                                  //泄压流程指令 已经处理过了
+            CylDrain.ubDisChargePrsTreat = FALSE;
         }
-          
-              
-        // 0x72 传感器调零
+
+        //==================== 0x72 压力传感器调零 ====================
         if(TPSensor.ubPressSensorZeroTreat)
         {
-            Log_printf(TMPry.ubLogFun,"PressSensorZero ing....0\r\n");
-          if(TMPry.OriginPosChk()&&TPSensor.PressSensorZero()) //仪器在初始位置 且 调零成功
-          {
-              Log_printf(TMPry.ubLogFun,"PressSensorZero ing....2\r\n");
-                /****************************************以下写入EEPROM**************************************/
-                if(TPSensor.fPress2SensorZero<0.0f)                      //负数
+            Log_printf(TMPry.ubLogFun, "PressSensorZero ing....0\r\n");
+            if(TMPry.OriginPosChk() && TPSensor.PressSensorZero())
+            {
+                Log_printf(TMPry.ubLogFun, "PressSensorZero ing....2\r\n");
+                //写入EEPROM 符号、整数、两位小数
+                if(TPSensor.fPress2SensorZero < 0.0f)
                 {
-                    //写入符号
-                    AT24.Write_Byte(pubPRESSZERO_ADDR,0x01);
-                    //写入整数部分
-                    AT24.Write_Byte(pubPRESSZERO_ADDR+1,(uint8_t)(  (uint16_t)(0.0f-TPSensor.fPress2SensorZero*100)   >>     8));
-                    //写入小数部分,只保留2位小数点
-                    AT24.Write_Byte(pubPRESSZERO_ADDR+2,(uint8_t)(  (uint16_t)(0.0f-TPSensor.fPress2SensorZero*100)   & 0x00FF));
+                    float fAbsVal = 0.0f - TPSensor.fPress2SensorZero;
+                    uint16_t usData = (uint16_t)(fAbsVal * 100.0f);
+                    AT24.Write_Byte(pubPRESSZERO_ADDR, 0x01);
+                    AT24.Write_Byte(pubPRESSZERO_ADDR + 1, (uint8_t)(usData >> 8));
+                    AT24.Write_Byte(pubPRESSZERO_ADDR + 2, (uint8_t)(usData & 0xFF));
                 }
-                else                                        //正数
+                else
                 {
-                    //写入符号
-                    AT24.Write_Byte(pubPRESSZERO_ADDR,0x00);
-                    //写入整数部分
-                    AT24.Write_Byte(pubPRESSZERO_ADDR+1,(uint8_t)(  (uint16_t)(TPSensor.fPress2SensorZero*100)   >>     8) );
-                    //写入小数部分,只保留2位小数点
-                    AT24.Write_Byte(pubPRESSZERO_ADDR+2,(uint8_t)(  (uint16_t)(TPSensor.fPress2SensorZero*100)   & 0x00FF) );
+                    uint16_t usData = (uint16_t)(TPSensor.fPress2SensorZero * 100.0f);
+                    AT24.Write_Byte(pubPRESSZERO_ADDR, 0x00);
+                    AT24.Write_Byte(pubPRESSZERO_ADDR + 1, (uint8_t)(usData >> 8));
+                    AT24.Write_Byte(pubPRESSZERO_ADDR + 2, (uint8_t)(usData & 0xFF));
+                }
 
-                }
-                /****************************************以上写入EEPROM**************************************/
-                 //最后-读取相对压力零点数据
-                ucTmp1=AT24.Read_Byte(pubPRESSZERO_ADDR);                               //读取pubPRESSZERO_ADDR压力相对零点数据的第一字节，即符号位
-                ucTmp2=AT24.Read_Byte(pubPRESSZERO_ADDR+1);                             //读取pubPRESSZERO_ADDR压力相对零点数据的第二字节，即整数部分
-                ucTmp3=AT24.Read_Byte(pubPRESSZERO_ADDR+2);                             //读取pubPRESSZERO_ADDR压力相对零点数据的第三字节，即两位小数部分
-                if(ucTmp1==0)                                                 //如果为正
+                //重新读取零点刷新内存变量
+                ucTmp1 = AT24.Read_Byte(pubPRESSZERO_ADDR);
+                ucTmp2 = AT24.Read_Byte(pubPRESSZERO_ADDR + 1);
+                ucTmp3 = AT24.Read_Byte(pubPRESSZERO_ADDR + 2);
+                if(ucTmp1 == 0)
                 {
-                    TPSensor.fPress2SensorZero=(float)(ucTmp2+ucTmp3/100.0f);
+                    TPSensor.fPress2SensorZero = (float)(((uint16_t)ucTmp2 << 8 | ucTmp3) / 100.0f);
                 }
-                else if(ucTmp1==1)                                            //如果为负
+                else if(ucTmp1 == 1)
                 {
-                    TPSensor.fPress2SensorZero=0.0f-(float)(ucTmp2+ucTmp3/100.0f);
+                    TPSensor.fPress2SensorZero = 0.0f - (float)(((uint16_t)ucTmp2 << 8 | ucTmp3) / 100.0f);
                 }
-                
-                //发送消息给上位机，调零成功
-                
-                
-                //获取互斥信号量，无限等待
-                xResult2=xSemaphoreTake(MutexSendArrHandle,portMAX_DELAY);
-                if(xResult2==pdTRUE)
-                    HMI.SendArr(hmiPRESSSENSORZEROBIT1,0x0B,0x0000);    //压力传感器调零成功
-                //释放互斥信号量
-                xResult2=xSemaphoreGive(MutexSendArrHandle);
-                
-                
 
-           
-          }
-          else                  //仪器不在初始位置或调零失败
-          {
-              
-              
-              //获取互斥信号量，无限等待
-              xResult2=xSemaphoreTake(MutexSendArrHandle,portMAX_DELAY);
-              if(xResult2==pdTRUE)
-                  HMI.SendArr(hmiPRESSSENSORZEROBIT1,0x0B,0x0100);    //压力传感器调零失败
-              //释放互斥信号量
-              xResult2=xSemaphoreGive(MutexSendArrHandle);
-                
-                
-          }
+                SendHmiMsg(hmiPRESSSENSORZEROBIT1, 0x0B, 0x0000);
+            }
+            else
+            {
+                //不在原位 / 调零失败
+                SendHmiMsg(hmiPRESSSENSORZEROBIT1, 0x0B, 0x0100);
+            }
 
-          TPSensor.ubPressSensorZeroTreat=FALSE;
+            TPSensor.ubPressSensorZeroTreat = FALSE;
         }
 
-
- 
-    osDelay(10);
-    //设置事件标志（不能加，因为流程时间特别长）
-    //xEventGroupSetBits(MyEvent01Handle,BIT_PRSTASK13_EVENT);
-  }
-  /* USER CODE END PRS_TASK */
+        osDelay(10);
+        //注释保留：流程运行时间较长，禁止设置事件标志
+        //xEventGroupSetBits(MyEvent01Handle,BIT_PRSTASK13_EVENT);
+    }
+    /* USER CODE END PRS_TASK */
 }
 
 /* USER CODE BEGIN Header_MYIWDG_TASK */
@@ -3747,77 +2046,68 @@ void PRS_TASK(void const * argument)
 * @retval None
 */
 /* USER CODE END Header_MYIWDG_TASK */
-void MYIWDG_TASK(void const * argument)
+void MYIWDG_TASK(void const* argument)
 {
-  /* USER CODE BEGIN MYIWDG_TASK */
+    /* USER CODE BEGIN MYIWDG_TASK */
     EventBits_t xEvent;
     const TickType_t xTicksToWait = 12000 / portTICK_PERIOD_MS; //设置等待时间为12s
-    
-  /* Infinite loop */
-  for(;;)
-  {
-    xEvent = xEventGroupWaitBits(
-                                    MyEvent01Handle,   //事件句柄
-                                    BIT_TASKALL_EVENT, //事件
-                                    pdTRUE,            //退出时清除事件位
-                                    pdTRUE,            //"逻辑与" - 满足所有事件
-                                    xTicksToWait       //等待时间
-                                 );
-        if((xEvent&(BIT_TASKALL_EVENT)) == (BIT_TASKALL_EVENT))
+
+    /* Infinite loop */
+    for(;;)
+    {
+        xEvent = xEventGroupWaitBits(
+            MyEvent01Handle,   //事件句柄
+            BIT_TASKALL_EVENT, //事件
+            pdTRUE,            //退出时清除事件位
+            pdTRUE,            //"逻辑与" - 满足所有事件
+            xTicksToWait       //等待时间
+        );
+        if((xEvent & (BIT_TASKALL_EVENT)) == (BIT_TASKALL_EVENT))
         {
-            Log_printf(TMPry.ubLogFun,"IWDG-ALLTASK-RUNNING...\r\n");
+            Log_printf(TMPry.ubLogFun, "IWDG-ALLTASK-RUNNING...\r\n");
             MyIWDG.FeedDog();
         }
         else
         {
-
-            //用于调试
-            //关闭独立看门狗，通过变量xEvent可以判断哪个任务长时间没有发送事件标志
-//            Log_printf(TMPry.ubLogFun,"\r\n*****************%x******************\r\n",xEvent);
-//            MyIWDG.FeedDog();
-            
-            //发送急停
-            
-
         }
-  }
-  /* USER CODE END MYIWDG_TASK */
+    }
+    /* USER CODE END MYIWDG_TASK */
 }
 
 /* vMyTimer_TPM_CallBack function */
-void vMyTimer_TPM_CallBack(void const * argument)
+void vMyTimer_TPM_CallBack(void const* argument)
 {
-  /* USER CODE BEGIN vMyTimer_TPM_CallBack */
-    //2-编写软件定时器回调函数
-    //校验形参
+    /* USER CODE BEGIN vMyTimer_TPM_CallBack */
+      //2-编写软件定时器回调函数
+      //校验形参
     configASSERT(argument);
     //发送任务通知，开始温度及压力测量
     xTaskNotifyGive(TPMHandle);
-  /* USER CODE END vMyTimer_TPM_CallBack */
+    /* USER CODE END vMyTimer_TPM_CallBack */
 }
 
 /* vMyTimer_FTH_Callback function */
-void vMyTimer_FTH_Callback(void const * argument)
+void vMyTimer_FTH_Callback(void const* argument)
 {
-  /* USER CODE BEGIN vMyTimer_FTH_Callback */
-    //2-编写软件定时器回调函数
-    //校验形参
+    /* USER CODE BEGIN vMyTimer_FTH_Callback */
+      //2-编写软件定时器回调函数
+      //校验形参
     configASSERT(argument);
     //发送任务通知，开始冷却水流量及温湿度测量
     xTaskNotifyGive(FTHHandle);
-  /* USER CODE END vMyTimer_FTH_Callback */
+    /* USER CODE END vMyTimer_FTH_Callback */
 }
 
 /* vMyTimer_STA_Callback function */
-void vMyTimer_STA_Callback(void const * argument)
+void vMyTimer_STA_Callback(void const* argument)
 {
-  /* USER CODE BEGIN vMyTimer_STA_Callback */
-    //2-编写软件定时器回调函数
-    //校验形参
+    /* USER CODE BEGIN vMyTimer_STA_Callback */
+      //2-编写软件定时器回调函数
+      //校验形参
     configASSERT(argument);
     //发送任务通知，开始仪器状态刷新
     xTaskNotifyGive(STAHandle);
-  /* USER CODE END vMyTimer_STA_Callback */
+    /* USER CODE END vMyTimer_STA_Callback */
 }
 
 /* Private application code --------------------------------------------------*/

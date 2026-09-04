@@ -11,9 +11,9 @@
   * @note           :门驱动气缸
   ******************************************************************************
   */
-/* Header */
+  /* Header */
 
-/* Includes ------------------------------------------------------------------*/
+  /* Includes ------------------------------------------------------------------*/
 #include "myapp.h"
 
 /* Private define-------------------------------------------------------------*/
@@ -26,7 +26,7 @@ static ubool_t Open(void);                            //打开门
 static ubool_t Close(void);                           //关闭门
 /* Public variables-----------------------------------------------------------*/
 
-CylDoor_t  CylDoor = 
+CylDoor_t  CylDoor =
 {
     FALSE,      //ubool_t ubComIn;                          //气缸可缩回条件(关门指令)
     FALSE,      //ubool_t ubComOut;                         //气缸可伸出条件（开门指令）
@@ -43,64 +43,56 @@ CylDoor_t  CylDoor =
     Close       //ubool_t (*Close)(void);                   //关门
 };
 
-/* Private function prototypes------------------------------------------------*/      
+/* Private function prototypes------------------------------------------------*/
 /*
     * @name   ChkInOk
     * @brief  检测气缸缩回是否达到（关门是否到达）
-    * @param  None 
-    * @retval None      
+    * @param  None
+    * @retval None
 */
 static ubool_t ChkInOk(void)
 {
-
-    if(CLOSE_ACT)//关门位置传感器为Active
+    if(CLOSE_ACT)//关门位置传感器为Active PD14
     {
-        CylDoor.ubInOk=TRUE;
+        CylDoor.ubInOk = TRUE;
         return TRUE;
     }
     else//否则
     {
-        CylDoor.ubInOk=FALSE;
+        CylDoor.ubInOk = FALSE;
         return FALSE;
     }
-    
 }
-
 /*
     * @name   ChkOutOk
     * @brief  检测气缸伸出是否达到(开门位置是否到达)
-    * @param  None 
-    * @retval None      
+    * @param  None
+    * @retval None
 */
 static ubool_t ChkOutOk(void)
 {
-
-    if(OPEN_ACT)  //开门位置传感器Active
+    if(OPEN_ACT)  //开门位置传感器Active    PD13
     {
-        CylDoor.ubOutOk=TRUE;
+        CylDoor.ubOutOk = TRUE;
         return TRUE;
-    } 
+    }
     else//否则
     {
-        CylDoor.ubOutOk=FALSE;
+        CylDoor.ubOutOk = FALSE;
         return FALSE;
     }
-    
 }
-
-
 /*
     * @name   Open
-    * @brief  打开舱门
-    * @param  None 
-    * @retval None      
-    * @note   
-              
+    * @brief  打开舱门6B阀岛
+    * @param  None
+    * @retval None
+    * @note
+
 */
 static ubool_t Open(void)
 {
-    CylDoor.ucErr=0;//
-
+    CylDoor.ucErr = 0;//
     if(CylDoor.ubOutOk)//1-如果已经在打开舱门位置，直接反馈打开舱门成功
     {
         return TRUE;
@@ -108,114 +100,96 @@ static ubool_t Open(void)
     //打开门之前需要检查一下是否符合条件
     else if(CylDoor.ubComOut)   //2-如果具备打开舱门条件，落实打开舱门指令
     {
-        //先关闭舱门,并延时250毫秒
+        //先关闭舱门,并延时250毫秒  PA7
         COM_CLOSE_ON();
-        CylDoor.ubValveClose=TRUE;
+        CylDoor.ubValveClose = TRUE;
         osDelay(250);
         //先关闭门
         COM_CLOSE_OFF();
-        CylDoor.ubValveClose=FALSE;
-        //再打开门
+        CylDoor.ubValveClose = FALSE;
+        //再打开门      PA6
         COM_OPEN_ON();
-        CylDoor.ubValveOpen=TRUE;
-            
+        CylDoor.ubValveOpen = TRUE;
         //延时检查开始
-        Timer6.usCyl_Door_Timer=0;
-            
+        Timer6.usCyl_Door_Timer = 0;
         do
         {
             if(Timer6.usCyl_Door_Timer > TIMER_12s) //超时,12秒
             {
-                CylDoor.ucErr=2;                        //气缸伸出故障
-//                Log_printf(TMPry.ubLogFun,"开门未到达\r\n");
-                //return FALSE;
+                CylDoor.ucErr = 2;                        //气缸伸出故障
+                //                Log_printf(TMPry.ubLogFun,"开门未到达\r\n");
+                                //return FALSE;
                 break;
             }
-           osDelay(1000);//把HAL_Delay(1000)改成阻塞式延时osDelay(1000)释放CPU
-        
-        }
-        while(!CylDoor.ubOutOk);
+            osDelay(1000);//把HAL_Delay(1000)改成阻塞式延时osDelay(1000)释放CPU
+
+        } while(!CylDoor.ubOutOk);
         //开门成功后延迟2s ，把电磁阀切换到中封式
         osDelay(1000);
         COM_CLOSE_OFF();
         COM_OPEN_OFF();
-        
         return TRUE;
-
     }
     else                //3-不具备指令执行条件
     {
-
-//        Log_printf(TMPry.ubLogFun,"不具备开门条件\r\n");
+        //        Log_printf(TMPry.ubLogFun,"不具备开门条件\r\n");
         return FALSE;
     }
-//    #endif
+    //    #endif
 }
-
 /*
     * @name   Close
-    * @brief  关闭舱门
-    * @param  None 
-    * @retval None      
-    * @note   
-              
+    * @brief  关闭舱门6B阀岛
+    * @param  None
+    * @retval None
+    * @note
+
 */
 static ubool_t Close(void)
 {
- 
-    CylDoor.ucErr=0;
-
+    CylDoor.ucErr = 0;
     if(CylDoor.ubInOk)//1-如果已经在关闭舱门位置，直接反馈关闭舱门成功
     {
         return TRUE;
-    
     }
     else if(CylDoor.ubComIn)//2-如果具备关闭舱门条件，落实关闭舱门指令 
     {
-        //先打开打开门，并延时250毫秒
+        //先打开打开门，并延时250毫秒  PA6
         COM_OPEN_ON();
-        CylDoor.ubValveOpen=TRUE;
+        CylDoor.ubValveOpen = TRUE;
         osDelay(250);
         //先关闭打开门
         COM_OPEN_OFF();
-        CylDoor.ubValveOpen=FALSE;
-        //再打开关闭门
+        CylDoor.ubValveOpen = FALSE;
+        //再打开关闭门  PA7
         COM_CLOSE_ON();
-        CylDoor.ubValveClose=TRUE;
-            
+        CylDoor.ubValveClose = TRUE;
         //延时检查开始
-        Timer6.usCyl_Door_Timer=0;
-            
+        Timer6.usCyl_Door_Timer = 0;
         do
         {
             if(Timer6.usCyl_Door_Timer > TIMER_12s) //超时,12秒
             {
-                CylDoor.ucErr=1;                        //气缸缩回故障
-    //            Log_printf(TMPry.ubLogFun,"关门未到达\r\n");
-                //return FALSE;
+                CylDoor.ucErr = 1;                        //气缸缩回故障
+                //            Log_printf(TMPry.ubLogFun,"关门未到达\r\n");
+                            //return FALSE;
                 break;
             }
-           osDelay(1000);//把HAL_Delay(1000)改成阻塞式延时osDelay(1000)释放CPU
-        
-        }
-        while(!CylDoor.ubInOk);
+            osDelay(1000);//把HAL_Delay(1000)改成阻塞式延时osDelay(1000)释放CPU
+        } while(!CylDoor.ubInOk);
         //关门成功后延迟2s ，把电磁阀切换到中封式
         osDelay(1000);
         COM_CLOSE_OFF();
         COM_OPEN_OFF();
         return TRUE;
-
     }
     else                //3- 不具备指令执行条件
     {
-    //
-    //需要报故障,暂时使用打印功能替代
-//        Log_printf(TMPry.ubLogFun,"不具备开门条件\r\n");
+        //需要报故障,暂时使用打印功能替代
+    //        Log_printf(TMPry.ubLogFun,"不具备开门条件\r\n");
         return FALSE;
     }
-
 }
-
 /********************************************************
   End Of File
 ********************************************************/

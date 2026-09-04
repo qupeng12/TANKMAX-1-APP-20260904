@@ -13,7 +13,7 @@
   *                 针对V1电路板，程序里面对GPIO设置为SET为不得电，RESET为得电（V2电路相反）
   ******************************************************************************
   */
-/* Header */
+  /* Header */
 #ifndef __CYLROTATE_H__
 #define __CYLROTATE_H__
 
@@ -32,9 +32,6 @@
 #define COM_REGRESS_ON()     (HAL_GPIO_WritePin(Regress_Valve_GPIO_Port,Regress_Valve_Pin,GPIO_PIN_SET))             //打开指令：归中罐盖
 #define COM_REGRESS_OFF()    (HAL_GPIO_WritePin(Regress_Valve_GPIO_Port,Regress_Valve_Pin,GPIO_PIN_RESET))           //关闭指令：归中罐盖
 
-//定义枚举类型
-
-
 //定义结构体类型
 typedef struct
 {
@@ -47,11 +44,11 @@ typedef struct
     ubool_t ubValveDiv;                       //FALSE-未激活；TRUE-激活
     ubool_t ubDivTreat;                       //转开指令 需要处理
     ubool_t ubRegTreat;                       //归中指令 需要处理
-    ubool_t (*ChkInOk)(void);                 //检测气缸缩回是否达到
-    ubool_t (*ChkOutOk)(void);                //检测气缸伸出是否达到
-    ubool_t (*Diversion)(void);               //罐盖转开
-    ubool_t (*Regress)(void);                 //罐盖归中
-  
+    ubool_t(*ChkInOk)(void);                 //检测气缸缩回是否达到
+    ubool_t(*ChkOutOk)(void);                //检测气缸伸出是否达到
+    ubool_t(*Diversion)(void);               //罐盖转开
+    ubool_t(*Regress)(void);                 //罐盖归中
+
 } CylRotate_t;
 
 /* extern variables-----------------------------------------------------------*/

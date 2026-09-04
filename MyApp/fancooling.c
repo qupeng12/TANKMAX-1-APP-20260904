@@ -11,9 +11,9 @@
   * @note           :控制罐盖冷却电机
   ******************************************************************************
   */
-/* Header */
+  /* Header */
 
-/* Includes ------------------------------------------------------------------*/
+  /* Includes ------------------------------------------------------------------*/
 #include "myapp.h"
 
 /* Private define-------------------------------------------------------------*/
@@ -23,7 +23,7 @@
 static void CoolingOn(void);                        //打开罐盖冷却电机
 static void CoolingOff(void);                       //关闭罐盖冷却电机
 /* Public variables-----------------------------------------------------------*/
-FanCooling_t  FanCooling = 
+FanCooling_t  FanCooling =
 {
     FALSE,      //ubool_t ubCoolingOnTreat;           //打开罐盖冷却电机指令 需要处理
     FALSE,      //ubool_t ubCoolingOffTreat;          //关闭罐盖冷却电机指令 需要处理
@@ -31,15 +31,15 @@ FanCooling_t  FanCooling =
     CoolingOff  //void (*CoolingOff)(void);           //关闭罐盖冷却电机
 };
 
-/* Private function prototypes------------------------------------------------*/      
+/* Private function prototypes------------------------------------------------*/
 
 
 
 /*
     * @name   CoolingOn
-    * @brief  打开罐盖冷却电机
-    * @param  None 
-    * @retval None      
+    * @brief  打开罐盖冷却电机  PF0
+    * @param  None
+    * @retval None
 */
 static void CoolingOn(void)
 {
@@ -49,9 +49,9 @@ static void CoolingOn(void)
 
 /*
     * @name   CoolingOff
-    * @brief  关闭罐盖冷却电机
-    * @param  None 
-    * @retval None      
+    * @brief  关闭罐盖冷却电机  PF0
+    * @param  None
+    * @retval None
 */
 static void CoolingOff(void)
 {

@@ -13,7 +13,7 @@
   *                 针对V1电路板，程序里面对GPIO设置为SET为不得电，RESET为得电（V2电路相反）
   ******************************************************************************
   */
-/* Header */
+  /* Header */
 #ifndef __CYLDOOR_H__
 #define __CYLDOOR_H__
 
@@ -31,11 +31,6 @@
 #define COM_CLOSE_ON()      (HAL_GPIO_WritePin(Close_Valve_GPIO_Port,Close_Valve_Pin,GPIO_PIN_SET))      //打开指令：关闭门
 #define COM_CLOSE_OFF()     (HAL_GPIO_WritePin(Close_Valve_GPIO_Port,Close_Valve_Pin,GPIO_PIN_RESET))    //关闭指令：关闭门
 
-
-
-//定义枚举类型
-
-
 //定义结构体类型
 typedef struct
 {
@@ -48,11 +43,11 @@ typedef struct
     ubool_t ubValveClose;                     //FALSE-未激活；TRUE-激活
     ubool_t ubOpenTreat;                      //开门指令 需要处理
     ubool_t ubCloseTreat;                     //关门指令 需要处理
-    ubool_t (*ChkInOk)(void);                 //检测气缸缩回是否达到
-    ubool_t (*ChkOutOk)(void);                //检测气缸伸出是否达到
-    ubool_t (*Open)(void);                    //开门
-    ubool_t (*Close)(void);                   //关门
-  
+    ubool_t(*ChkInOk)(void);                 //检测气缸缩回是否达到
+    ubool_t(*ChkOutOk)(void);                //检测气缸伸出是否达到
+    ubool_t(*Open)(void);                    //开门
+    ubool_t(*Close)(void);                   //关门
+
 } CylDoor_t;
 
 /* extern variables-----------------------------------------------------------*/

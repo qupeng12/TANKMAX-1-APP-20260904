@@ -19,7 +19,7 @@
   *                              2-释放二值信号量给HMI_TASK去处理指令：HMI.Handler()；
   ******************************************************************************
   */
-/* Header */
+  /* Header */
 #ifndef __HMI_H__
 #define __HMI_H__
 
@@ -29,7 +29,7 @@
 #define hmiREC_BUFF_SIZE   ((uint8_t)15)      //缓冲区接收指令最大条数
 #define hmiREC_BUFF_LEN    ((uint8_t)60)      //接收缓冲区长度，目前上位机给下位机发送指令的最大长度是16(考虑三条指令同时发)
 #define hmiSEND_BUFF_LEN   ((uint8_t)63)      //发送（反馈）缓冲区长度 ，固定10个字节+最长的52个字节+1(预留)
-#define hmiSENDTIMEOVER    ((uint8_t)0x0A)    //发送超时时间设定10ms
+#define hmiSENDTIMEOVER    ((uint8_t)30)    //发送超时时间设定30ms
 
 //串口通讯协议：数据包由包头、包长度、命令、数据、校验和、包尾6部分组成，
 //AA 55 SIZE CMD DATA SUM CC 33 例如[AA 55] [00 0A] [00 01] [] [00 00] [CC 33]
@@ -60,23 +60,10 @@
 #define hmiECALARM4          ((uint8_t)0x04)       //警告不弹窗（继续执行）     0x04
 /***********************************指令0x00~0x0F***********************************/
 #define hmiHANDSHAKEBIT1     ((uint8_t)0x00)       //CMD握手00 
-
-
 #define hmiBLONBIT1          ((uint8_t)0x01)       //打开BL模式
 #define hmiBLOFFBIT1         ((uint8_t)0x02)       //关闭BL模式
 #define hmiLIFEBIT1          ((uint8_t)0x03)       //上位机状态指令
-
-#define hmiSHUTDOWNBIT1      ((uint8_t)0x0A)       //CMD上位机要关机0A
-#define hmiSETSERIALBIT1     ((uint8_t)0x0B)       //CMD设置序列号0B
-#define hmiSETPWDBIT1        ((uint8_t)0x0C)       //CMD设置云密码0C
-#define hmiREADPWDBIT1       ((uint8_t)0x0D)       //CMD读取云密码0D
-
-
-
-
 #define hmiPOSTALARMBIT1     ((uint8_t)0x0E)       //CMD报警0E
-
-
 /***********************************指令0x10~0x1F***********************************/
 //开始加热
 #define hmiHEATONBIT1       ((uint8_t)0x10)       //CMD开始加热10
@@ -84,15 +71,12 @@
 #define hmiHEATPAUSEBIT1    ((uint8_t)0x11)       //CMD暂停加热11
 //停止加热
 #define hmiHEATOFFBIT1      ((uint8_t)0x12)       //CMD停止加热12
-
-
 //升温检测功能设置及参数设定
 #define hmiHUCHKFUNBIT1     ((uint8_t)0x15)       //Heating Up Check Function升温检测功能设置及参数设定 15
 //压力检测功能设置及参数设定
 #define hmiPCHKFUNBIT1      ((uint8_t)0x16)       //Pressure Check Function压力检测功能设置及参数设定 16
 //冷却检测功能设置及参数设定
 #define hmiCDCHKFUNBIT1     ((uint8_t)0x17)       //Cooling Down Check Function冷却检测功能设置及参数设定 17
-
 /***********************************指令0x20~0x2F***********************************/
 //转开
 #define hmiDIVERSIONBIT1     ((uint8_t)0x20)       //CMD转开罐盖20
@@ -122,9 +106,6 @@
 #define hmiDISCHARGEONBIT1   ((uint8_t)0x2C)       //CMD打开泄压阀2C
 //关闭泄压阀
 #define hmiDISCHARGEOFFBIT1  ((uint8_t)0x2D)       //CMD关闭泄压阀2D
-
-
-
 /***********************************指令0x40~0x4F***********************************/
 //打开低压气源
 #define hmiAIRPRESSONBIT1       ((uint8_t)0x40)       //CMD打开低压气源40
@@ -146,13 +127,11 @@
 #define hmiFANCOOLINGONBIT1     ((uint8_t)0x48)       //CMD打开罐盖冷却电机
 //关闭罐盖冷却电机
 #define hmiFANCOOLINGOFFBIT1    ((uint8_t)0x49)       //CMD关闭罐盖冷却电机
-
 /***********************************指令0x50~0x5F***********************************/
 //预加压流程
 #define hmiPRECHARGEPRSBIT1             ((uint8_t)0x50)
 //泄压流程
 #define hmiDISCHARGEPRSBIT1             ((uint8_t)0x51)
-
 //预加压超时时间设定(PreCharge Process Time Out)
 #define hmiPRECHARGEPRSTIMEOUTBIT1      ((uint8_t)0x53)
 //预加压流程清洗时间参数设定
@@ -165,7 +144,6 @@
 #define hmiDISCHARGEPRSTIMEOUTBIT1      ((uint8_t)0x57)
 //泄压流程延时时间设定
 #define hmiDISCHARGEPRSDELAYBIT1        ((uint8_t)0x58)
-
 /***********************************指令0x60~0x6F***********************************/
 //查询罐盖是否在初始位置(Origin Position Check)
 #define hmiORIGINPOSCHKBIT1     ((uint8_t)0x60)      //查询罐盖是否在初始位置60
@@ -183,18 +161,13 @@
 #define hmiCLOSEPOSCHKBIT1      ((uint8_t)0x66)       //查询罐盖是否在闭合位置66
 //查询急停按钮状态(Emergency Button Check)
 #define hmiEMBTNCHKBIT1         ((uint8_t)0x67)       //查询急停按钮是否被按下
-
-
 /***********************************指令0x70~0x7F***********************************/
-
 //开位置互锁
 #define hmiCROSSCHKONBIT1           ((uint8_t)0x70)
 //关位置互锁
 #define hmiCROSSCHKOFFBIT1          ((uint8_t)0x71)
 //压力传感器调零(Press Sensor Zero)
 #define hmiPRESSSENSORZEROBIT1      ((uint8_t)0x72)
-
-
 //仪器日期属性设定(Date Set)
 #define hmiDATESETBIT1              ((uint8_t)0x75)
 //打印EEPROM信息(仅限内部使用)
@@ -209,7 +182,6 @@
 #define hmiDEFTEMPOFRESETBIT1       ((uint8_t)0x7A)
 //单次加热最长时间设定
 #define hmiHEATTIMELIMITBIT1        ((uint8_t)0x7B)
-
 //压力传感器零点参数设定
 #define hmiPRESSSENSORZEROPARABIT1  ((uint8_t)0x7C)
 //打印日志功能设置
@@ -246,9 +218,6 @@
 #define hmiECCLOSEPOSCHKERR ((uint8_t)0x1A) 
 //加热过程中当前压力值经过计算后超过了预警值
 #define hmiECCALPRESSOVER   ((uint8_t)0x1B)
-
-
-
 /*******************************报警0x20~0x2F***********************************/
 //气缸转开异常或不具备执行条件
 #define hmiECDIVERSION      ((uint8_t)0x20)
@@ -276,14 +245,11 @@
 #define hmiECDISCHARGE      ((uint8_t)0x2C)
 //气缸保压异常或不具备执行条件
 #define hmiECPRESERVE       ((uint8_t)0x2D)
-
-
 /*******************************报警0x30~0x3F***********************************/
 //急停按钮被按下
 #define hmiECEMBTNDOWN      ((uint8_t)0x30)
 //急停按钮被取消
 #define hmiECEMBTNUP        ((uint8_t)0x31)
-
 /*******************************报警0x40~0x4F***********************************/
 //打开低压气源不具备执行条件
 #define hmiECAIRPRESSON         ((uint8_t)0x40)
@@ -295,13 +261,11 @@
 #define hmiECPRECHARGEOFF       ((uint8_t)0x45)
 //打开微波电源不具备执行条件
 #define hmiECWAVEPOWERON        ((uint8_t)0x46)
-
 /*******************************报警0x50~0x5F***********************************/
 //预加压流程异常
 #define hmiECPRECHARGEPRS       ((uint8_t)0x50)
 //泄压流程异常
 #define hmiECDISCHARGEPRS       ((uint8_t)0x51)
-
 //冷却水流量过大
 #define hmiECCOOLRATEOVER       ((uint8_t)0x55)
 //冷却水流量过小
@@ -320,8 +284,6 @@
 #define hmiECPRESSNG            ((uint8_t)0x5C)
 //加热过程中罐内闭合位置(EC Close Position Check Err)
 //#define hmiECCLOSEPOSCHKERR     (uint8_t)0x5D
-
-
 /*******************************报警0x60~0x6F***********************************/
 //压力传感器零点异常(Press Sensor Zero Err)
 #define hmiECPRESSSENSORZEROERR ((uint8_t)0x66)
@@ -344,13 +306,6 @@
 //环境温度超限警告(Temperature Environment Alarm)
 #define hmiECTEMPENTALARM       ((uint8_t)0x6F)
 
-
-
-//定义枚举类型
-
-
-
-
 //定义结构体类型
 typedef struct
 {
@@ -359,8 +314,8 @@ typedef struct
     void(*Init)(void);                                                      //HMI初始化
     void(*Start)(void);                                                     //HMI启动
     void(*Stop)(void);                                                      //HMI停止
-    void(*SendArr)(uint8_t,uint8_t,uint16_t);                               //下位机反馈给HMI
-    void(*SendStr)(uint8_t *,uint16_t);                                     //发送字符串给HMI
+    void(*SendArr)(uint8_t, uint8_t, uint16_t);                               //下位机反馈给HMI
+    void(*SendStr)(uint8_t*, uint16_t);                                     //发送字符串给HMI
     void(*Protocal)(void);                                                  //接口协议
     void(*Handler)(void);                                                   //数据处理
 } HMI_t;

@@ -13,7 +13,7 @@
   *                 针对V1电路板，程序里面对GPIO设置为SET为不得电，RESET为得电（V2电路相反）
   ******************************************************************************
   */
-/* Header */
+  /* Header */
 #ifndef __CYLLOCK_H__
 #define __CYLLOCK_H__
 
@@ -32,9 +32,6 @@
 #define COM_UNLOCK_ON()      (HAL_GPIO_WritePin(Unlock_Valve_GPIO_Port,Unlock_Valve_Pin,GPIO_PIN_SET))              //打开指令：解锁
 #define COM_UNLOCK_OFF()     (HAL_GPIO_WritePin(Unlock_Valve_GPIO_Port,Unlock_Valve_Pin,GPIO_PIN_RESET))            //关闭指令：解锁
 
-//定义枚举类型
-
-
 //定义结构体类型
 typedef struct
 {
@@ -47,10 +44,10 @@ typedef struct
     ubool_t ubValveLock;                      //FALSE-未激活；TRUE-激活 
     ubool_t ubLockTreat;                      //上锁指令 需要处理
     ubool_t ubUnlockTreat;                    //解锁指令 需要处理
-    ubool_t (*ChkInOk)(void);                 //检测气缸缩回是否达到
-    ubool_t (*ChkOutOk)(void);                //检测气缸伸出是否达到
-    ubool_t (*Lock)(void);                    //上锁
-    ubool_t (*Unlock)(void);                  //解锁
+    ubool_t(*ChkInOk)(void);                 //检测气缸缩回是否达到
+    ubool_t(*ChkOutOk)(void);                //检测气缸伸出是否达到
+    ubool_t(*Lock)(void);                    //上锁
+    ubool_t(*Unlock)(void);                  //解锁
 } CylLock_t;
 
 /* extern variables-----------------------------------------------------------*/

@@ -11,9 +11,9 @@
   * @note           :罐盖旋转气缸
   ******************************************************************************
   */
-/* Header */
+  /* Header */
 
-/* Includes ------------------------------------------------------------------*/
+  /* Includes ------------------------------------------------------------------*/
 #include "myapp.h"
 
 /* Private define-------------------------------------------------------------*/
@@ -26,7 +26,7 @@ static ubool_t Diversion(void);                       //转开罐盖
 static ubool_t Regress(void);                         //归中罐盖
 /* Public variables-----------------------------------------------------------*/
 
-CylRotate_t  CylRotate = 
+CylRotate_t  CylRotate =
 {
     FALSE,      //ubool_t ubComIn;                          //气缸可缩回条件(归中罐盖指令)
     FALSE,      //ubool_t ubComOut;                         //气缸可伸出条件（转开罐盖指令）
@@ -43,100 +43,95 @@ CylRotate_t  CylRotate =
     Regress     //ubool_t (*Regress)(void);                 //罐盖归中
 };
 
-/* Private function prototypes------------------------------------------------*/      
+/* Private function prototypes------------------------------------------------*/
 /*
     * @name   ChkInOk
     * @brief  检测气缸缩回是否达到
-    * @param  None 
-    * @retval None      
+    * @param  None
+    * @retval None
 */
 static ubool_t ChkInOk(void)
 {
 
-    if(REGRESS_ACT())//归中罐盖位置传感器为Active
+    if(REGRESS_ACT())//归中罐盖位置传感器为Active   PF9
     {
-        CylRotate.ubInOk=TRUE;
+        CylRotate.ubInOk = TRUE;
         return TRUE;
     }
     else//否则
     {
-        CylRotate.ubInOk=FALSE;
+        CylRotate.ubInOk = FALSE;
         return FALSE;
     }
-    
+
 }
 
 /*
     * @name   ChkOutOk
     * @brief  检测气缸伸出是否达到
-    * @param  None 
-    * @retval None      
+    * @param  None
+    * @retval None
 */
 static ubool_t ChkOutOk(void)
 {
 
-    if(DIVERSION_ACT())  //转开罐盖位置传感器Active
+    if(DIVERSION_ACT())  //转开罐盖位置传感器Active PF8
     {
-        CylRotate.ubOutOk=TRUE;
+        CylRotate.ubOutOk = TRUE;
         return TRUE;
-    } 
+    }
     else//否则
     {
-        CylRotate.ubOutOk=FALSE;
+        CylRotate.ubOutOk = FALSE;
         return FALSE;
     }
-    
+
 }
 
 
 /*
     * @name   Diversion
     * @brief  转开罐盖
-    * @param  None 
-    * @retval None      
-    * @note   
-              
+    * @param  None
+    * @retval None
+    * @note
+
 */
 static ubool_t Diversion(void)
 {
-    CylRotate.ucErr=0;//给初始值无故障
-    
+    CylRotate.ucErr = 0;//给初始值无故障
+
     if(CylRotate.ubOutOk)//1-如果已经在转开位置，直接反馈转开成功
     {
         return TRUE;
     }
     else if(CylRotate.ubComOut)//2-如果具备转开条件，落实转开指令
     {
-        //先关闭归中
+        //先关闭归中    PE3
         COM_REGRESS_OFF();
-        CylRotate.ubValveReg=FALSE;
-        //再打开转开
+        CylRotate.ubValveReg = FALSE;
+        //再打开转开    PE4
         COM_DIVERSION_ON();
-        CylRotate.ubValveDiv=TRUE;
+        CylRotate.ubValveDiv = TRUE;
         //延时检查开始
-        Timer6.usCyl_Rotate_Timer=0;
+        Timer6.usCyl_Rotate_Timer = 0;
         do
         {
             if(Timer6.usCyl_Rotate_Timer > TIMER_5s) //超时
             {
-                CylRotate.ucErr=2;                        //气缸伸出故障
-//                Log_printf(TMPry.ubLogFun,"罐盖转开未到达\r\n");
-                //return FALSE;
+                CylRotate.ucErr = 2;                        //气缸伸出故障
+                //                Log_printf(TMPry.ubLogFun,"罐盖转开未到达\r\n");
+                                //return FALSE;
                 break;
             }
-           osDelay(500);//把HAL_Delay(500)改成阻塞式延时osDelay(500)释放CPU
-        
-        }
-        while(!CylRotate.ubOutOk);
-        
+            osDelay(500);//把HAL_Delay(500)改成阻塞式延时osDelay(500)释放CPU
+
+        } while(!CylRotate.ubOutOk);
         return TRUE;
     }
     else                    //3-不具备指令执行条件
     {
-
-//        Log_printf(TMPry.ubLogFun,"转开罐盖不具备执行条件\r\n");
-        
-        
+        //        Log_printf(TMPry.ubLogFun,"转开罐盖不具备执行条件\r\n");
         return FALSE;
     }
 }
@@ -144,48 +139,47 @@ static ubool_t Diversion(void)
 /*
     * @name   Regress
     * @brief  归中罐盖
-    * @param  None 
-    * @retval None      
-    * @note   
-              
+    * @param  None
+    * @retval None
+    * @note
+
 */
 static ubool_t Regress(void)
 {
-    CylRotate.ucErr=0;//给初始值无故障
-     if(CylRotate.ubInOk)//1-如果已经在归中位置，直接恢复归中成功
+    CylRotate.ucErr = 0;//给初始值无故障
+    if(CylRotate.ubInOk)//1-如果已经在归中位置，直接恢复归中成功
     {
         return TRUE;
     }
-     else if(CylRotate.ubComIn)//2-如果具备归中条件，落实归中指令
+    else if(CylRotate.ubComIn)//2-如果具备归中条件，落实归中指令
     {
         //先关闭转开
         COM_DIVERSION_OFF();
-        CylRotate.ubValveDiv=FALSE;
+        CylRotate.ubValveDiv = FALSE;
         //再打开归中
         COM_REGRESS_ON();
-        CylRotate.ubValveReg=TRUE;
+        CylRotate.ubValveReg = TRUE;
         //延时检查开始
-        Timer6.usCyl_Rotate_Timer=0;
+        Timer6.usCyl_Rotate_Timer = 0;
         do
         {
             if(Timer6.usCyl_Rotate_Timer > TIMER_5s) //超时
             {
-                CylRotate.ucErr=1;                        //气缸缩回故障
-//                Log_printf(TMPry.ubLogFun,"罐盖归中未到达\r\n");
-                //return FALSE;
+                CylRotate.ucErr = 1;                        //气缸缩回故障
+                //                Log_printf(TMPry.ubLogFun,"罐盖归中未到达\r\n");
+                                //return FALSE;
                 break;
             }
-           osDelay(500);//把HAL_Delay(500)改成阻塞式延时osDelay(500)释放CPU
-        
-        }
-        while(!CylRotate.ubInOk);
-        
+            osDelay(500);//把HAL_Delay(500)改成阻塞式延时osDelay(500)释放CPU
+
+        } while(!CylRotate.ubInOk);
+
         return TRUE;
     }
     else                    //3-不具备指令执行条件
     {
-    //
-//        Log_printf(TMPry.ubLogFun,"归中罐盖不具备执行条件\r\n");
+        //
+    //        Log_printf(TMPry.ubLogFun,"归中罐盖不具备执行条件\r\n");
         return FALSE;
     }
 

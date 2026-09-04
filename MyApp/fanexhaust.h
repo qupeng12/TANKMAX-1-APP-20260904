@@ -13,7 +13,7 @@
   *                 针对V1电路板，程序里面对GPIO设置为SET为不得电，RESET为得电（V2电路相反:SET为得电，RESET为不得电）
   ******************************************************************************
   */
-/* Header */
+  /* Header */
 #ifndef __FANEXHAUST_H__
 #define __FANEXHAUST_H__
 
@@ -24,14 +24,10 @@
 #define EXHAUST_ACT_N()        (HAL_GPIO_ReadPin(Fan_Stall_Alarm_GPIO_Port,Fan_Stall_Alarm_Pin)==GPIO_PIN_SET)     //风机异常
 #define EXHAUST_STA()          (HAL_GPIO_ReadPin(Fan_R_Valve_GPIO_Port,Fan_R_Valve_Pin)==GPIO_PIN_SET)             //1开，0关             
 
-
-#define COM_EXHAUST_ON()       HAL_GPIO_WritePin(Fan_R_Valve_GPIO_Port,Fan_R_Valve_Pin,GPIO_PIN_SET);HAL_GPIO_WritePin(Fan_L_Valve_GPIO_Port,Fan_L_Valve_Pin,GPIO_PIN_SET)         //打开指令：打开抽风机
-#define COM_EXHAUST_OFF()      HAL_GPIO_WritePin(Fan_R_Valve_GPIO_Port,Fan_R_Valve_Pin,GPIO_PIN_RESET);HAL_GPIO_WritePin(Fan_L_Valve_GPIO_Port,Fan_L_Valve_Pin,GPIO_PIN_RESET);    //关闭指令：关闭抽风机
+#define COM_EXHAUST_ON()       HAL_GPIO_WritePin(Fan_R_Valve_GPIO_Port,Fan_R_Valve_Pin,GPIO_PIN_SET);HAL_GPIO_WritePin(Fan_L_Valve_GPIO_Port,Fan_L_Valve_Pin,GPIO_PIN_SET)         //打开指令：打开左右风扇
+#define COM_EXHAUST_OFF()      HAL_GPIO_WritePin(Fan_R_Valve_GPIO_Port,Fan_R_Valve_Pin,GPIO_PIN_RESET);HAL_GPIO_WritePin(Fan_L_Valve_GPIO_Port,Fan_L_Valve_Pin,GPIO_PIN_RESET);    //关闭指令：关闭左右风扇
 
 #define fanNUM                 ((uint8_t)10)   //连续达成次数
-
-//定义枚举类型
-
 
 //定义结构体类型
 typedef struct
@@ -46,7 +42,7 @@ typedef struct
     void (*ExhaustChk)(void);           //检查风机状态
     void (*ExhaustOn)(void);            //打开风机
     void (*ExhaustOff)(void);           //关闭风机
-  
+
 } FanExhaust_t;
 
 /* extern variables-----------------------------------------------------------*/

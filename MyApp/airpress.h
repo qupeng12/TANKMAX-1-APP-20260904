@@ -11,7 +11,7 @@
   * @note           :低压气源模块（控制低压阀及读取压力数值传感器）
   ******************************************************************************
   */
-/* Header */
+  /* Header */
 #ifndef __AIRPRES_H__
 #define __AIRPRES_H__
 
@@ -33,16 +33,16 @@ typedef struct
     uint8_t ucNumOK;                                  //气源正常达到次数
     uint8_t ucNumNG;                                  //气源异常达到次数
     ubool_t ubNGTreat;                                //FALSE-不需要处理；TRUE-需要处理 低压气源异常
-    ubool_t ubEnOn;                                   //FALSE-不满足；TRUE-满足
-    ubool_t ubEnOff;                                  //FALSE-不满足；TRUE-满足
+    ubool_t ubEnOn;                                   //FALSE-不满足；TRUE-满足，是否满足开低压气源条件
+    ubool_t ubEnOff;                                  //FALSE-不满足；TRUE-满足，是否满足关低压气源条件
     ubool_t ubErr;                                    //FALSE-无故障；TRUE-故障
     ubool_t ubValve;                                  //FALSE-未激活；TRUE-激活
     ubool_t ubAirPressOnTreat;                        //打开低压气源指令 需要处理
     ubool_t ubAirPressOffTreat;                       //关闭低压气源指令 需要处理
     void (*AirPressChk)(void);                        //读取气源状态
-    ubool_t (*AirPressOn)(void);                      //打开低压气源
-    ubool_t (*AirPressOff)(void);                     //关闭低压气源
-    
+    ubool_t(*AirPressOn)(void);                      //打开低压气源
+    ubool_t(*AirPressOff)(void);                     //关闭低压气源
+
 } AirPress_t;
 
 /* extern variables-----------------------------------------------------------*/
