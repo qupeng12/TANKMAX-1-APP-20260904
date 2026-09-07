@@ -322,7 +322,7 @@ static ubool_t PressSensorZero(void)
     //把当前采集到的压力值赋值给压力传感器最小值
     TPSensor.fPressSensorMin = TPSensor.fPress;
     //
-    Log_printf(TMPry.ubLogFun, "PressSensorZero ing....1\r\n");
+    // Log_printf(TMPry.ubLogFun, "PressSensorZero ing....1\r\n");
     do
     {
         //如果采集值小于压力传感器最小值，把采集到的小值赋值给压力传感器最小值

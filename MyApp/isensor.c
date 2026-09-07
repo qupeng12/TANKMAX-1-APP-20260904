@@ -29,8 +29,6 @@ ISensor_t  ISensor =
     ISensorChk,     //ubool_t (*ISensorChk)(void);                      //检查红外传感器状态
 };
 
-/* Private function prototypes------------------------------------------------*/
-
 /*
     * @name   ISensorChk
     * @brief  检测红外传感器状态    PG13

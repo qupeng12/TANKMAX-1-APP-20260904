@@ -46,8 +46,6 @@ static ubool_t OriginPosChk(void);
 static ubool_t EnHeating(void);
 static ubool_t ClosePosChk(void);
 static ubool_t ChgPosChk(void);
-static void vGetStartTime(uint32_t*, uint32_t*);
-static void vGetIntervalTime(uint32_t, uint32_t, uint32_t*, uint32_t*);
 
 TMPry_t TMPry =
 {
@@ -86,8 +84,6 @@ TMPry_t TMPry =
     EnHeating,      //ubool_t(*EnHeating)(void);                //检测是否可以加热
     ClosePosChk,    //ubool_t(*ClosePosChk)(void);              //Close position check 闭合位置检测
     ChgPosChk,      //ubool_t(*ChgPosChk)(void);                //Charge Position Check 加压位置检测
-    vGetStartTime,  //void (*vGetStartTime)(uint32_t*,uint32_t*);                         //获取起始时间
-    vGetIntervalTime//void (*vGetIntervalTime)(uint32_t,uint32_t,uint32_t*,uint32_t*);    //获取时间间隔
 };
 /*
     * @name   Update
@@ -466,58 +462,7 @@ static ubool_t EnHeating(void)
         return FALSE;
     }
 }
-/*
-    * @name   vGetStartTime
-    * @brief  获取开始时间
-    * @param  pulStartMs->为获取到的起始毫秒计数值 ; pulStartNsTicks->为获取到的起始定时器计数值
-    * @retval None
-*/
-static void vGetStartTime(uint32_t* pulStartMs, uint32_t* pulStartNsTicks)
-{
-    *pulStartMs = HAL_GetTick();
-    *pulStartNsTicks = SysTick->VAL;
-}
-/*
-    * @name   vGetStartTime
-    * @brief  获取间隔时间
-    * @param  ulStartMs->参数ulStartMs为起始毫秒计数值 ; ulStartNsTicks->为起始定时器计数值
-    * @param  pul_IntervalMs->为当前时间相对于ulStartMs的毫秒时间间隔; pul_IntervalNsTicks->为当前时间相对于ulStartNsTicks的定时器计数间隔
-    * @retval None
-*/
-static void vGetIntervalTime(uint32_t ulStartMs, uint32_t ulStartNsTicks, uint32_t* pul_IntervalMs, uint32_t* pul_IntervalNsTicks)
-{
-    uint32_t ulCurMs = HAL_GetTick();
-    uint32_t ulCurNsTicks = SysTick->VAL;
-    uint32_t ulReloadValue = SysTick->LOAD;
-    // STM32的定时器为倒数定时器。
-    // 如果当前的定时器计数值比起始计数值要小，SysTick未发生相对起始时刻不足1ms的定时器中断，所以ms计数无需额外减1
-    if(ulCurNsTicks <= ulStartNsTicks)
-    {
-        if(ulCurMs >= ulStartMs)
-        {
-            *pul_IntervalMs = ulCurMs - ulStartMs;
-        }
-        else
-        {
-            *pul_IntervalMs = ~(ulStartMs - ulCurMs) + 1;
-        }
-        *pul_IntervalNsTicks = ulStartNsTicks - ulCurNsTicks;
-    }
-    // 如果当前的定时器计数值比起始计数值要大，SysTick发生了相对起始时刻不足1ms的定时器中断，所以ms计数需要额外减1
-    else
-    {
-        if(ulCurMs >= ulStartMs)
-        {
-            *pul_IntervalMs = ulCurMs - ulStartMs - 1;
-        }
-        else
-        {
-            *pul_IntervalMs = ~(ulStartMs - ulCurMs);
-        }
-        *pul_IntervalNsTicks = ulStartNsTicks + (ulReloadValue - ulCurNsTicks) + 1;
-    }
 
-}
 /********************************************************
   End Of File
 ********************************************************/

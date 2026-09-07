@@ -31,10 +31,6 @@ EmStop_t  EmStop =
     EmStopChk,      //ubool_t (*EMStopChk)(void);         //¼±Í£°´Å¥¼ì²â
 };
 
-/* Private function prototypes------------------------------------------------*/
-
-
-
 /*
     * @name   EmStopChk
     * @brief  ¼±Í£¼ì²â

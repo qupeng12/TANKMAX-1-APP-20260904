@@ -31,11 +31,7 @@ SldRelay_t  SldRelay =
     FALSE,          //ubool_t ubWavePowerOffTreat;        //关闭微波电源指令  需要处理
     WavePowerOn,    //void (*WavePowerOn)(void);          //打开微波电源
     WavePowerOff    //void (*WavePowerOff)(void);         //关闭微波电源
-
 };
-
-/* Private function prototypes------------------------------------------------*/
-
 
 /*
     * @name   WavePowerOn
@@ -46,7 +42,6 @@ SldRelay_t  SldRelay =
 static void WavePowerOn(void)
 {
     COM_WAVE_ON();
-
 }
 
 /*
@@ -57,9 +52,7 @@ static void WavePowerOn(void)
 */
 static void WavePowerOff(void)
 {
-
     COM_WAVE_OFF();
-
 }
 
 /********************************************************

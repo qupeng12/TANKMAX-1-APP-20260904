@@ -51,12 +51,12 @@ AirPress_t  AirPress =
 */
 static void AirPressChk(void)
 {
-    if(AIRPRESS_ACT() && AirPress.ubValve)                   //传感器正常且电磁阀是打开的
+    if(AIRPRESS_ACT() && AirPress.ubValve)                   //传感器正常且低压气源电磁阀是打开的
     {
         AirPress.ucNumNG = 0;                                //只要正常一次，把异常统计次数清零
         AirPress.ubErr = FALSE;
     }
-    else                                                   //传感器异常或电磁阀未打开
+    else                                                   //传感器异常或低压气源电磁阀未打开
     {
         AirPress.ucNumNG++;
         if(AirPress.ucNumNG > airNUM)                        //连续异常 airNUM次后
@@ -70,7 +70,7 @@ static void AirPressChk(void)
 
 /*
     * @name   AirPressOn
-    * @brief  打开气源总阀
+    * @brief  打开低压气源总阀
     * @param  None
     * @retval TRUE->执行成功；FALSE->不具备执行条件
     * @note   1、每次执行指令之前需要刷新状态，便于指令判断是否可以执行

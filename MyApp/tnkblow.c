@@ -66,7 +66,6 @@ static void BlowOff(void)
 {
     COM_BLOW_OFF();
     TnkBlow.ubValve = FALSE;
-
 }
 /********************************************************
   End Of File

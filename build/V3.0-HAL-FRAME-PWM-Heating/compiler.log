@@ -3,9 +3,9 @@
 Compiler Full Name: Component: ARM Compiler 5.06 update 7 (build 960)
 Compiler Version: 5.06
 Builder Mode: Incremental
-The amount of C files: 69
+The amount of C files: 7
 The amount of C++ files: 0
-The amount of Asm files: 1
+The amount of Asm files: 0
 
 >>> prebuild
 
@@ -15,9 +15,18 @@ The amount of Asm files: 1
 
 
 
+".\MyApp\callback.c", line 151: Warning:  #127-D: expected a statement
+      }
+      ^
+.\MyApp\callback.c: 1 warning, 0 errors
+
+
+
+
+
 >>> ld
 
-Program Size: Code=79152 RO-data=4508 RW-data=6312 ZI-data=25280  
+Program Size: Code=73208 RO-data=3568 RW-data=6304 ZI-data=25280  
 
 
 >>> postbuild

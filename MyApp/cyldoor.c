@@ -100,11 +100,11 @@ static ubool_t Open(void)
     //打开门之前需要检查一下是否符合条件
     else if(CylDoor.ubComOut)   //2-如果具备打开舱门条件，落实打开舱门指令
     {
-        //先关闭舱门,并延时250毫秒  PA7
+        //先打开关闭舱门电磁阀,并延时250毫秒  PA7
         COM_CLOSE_ON();
         CylDoor.ubValveClose = TRUE;
         osDelay(250);
-        //先关闭门
+        //后关闭关闭舱门电磁阀
         COM_CLOSE_OFF();
         CylDoor.ubValveClose = FALSE;
         //再打开门      PA6

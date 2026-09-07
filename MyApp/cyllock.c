@@ -52,7 +52,6 @@ CylLock_t  CylLock =
 */
 static ubool_t ChkInOk(void)
 {
-
     if(LOCK_ACT())//上锁位置传感器为Active  PD11
     {
         CylLock.ubInOk = TRUE;
@@ -63,7 +62,6 @@ static ubool_t ChkInOk(void)
         CylLock.ubInOk = FALSE;
         return FALSE;
     }
-
 }
 
 /*
@@ -74,7 +72,6 @@ static ubool_t ChkInOk(void)
 */
 static ubool_t ChkOutOk(void)
 {
-
     if(UNLOCK_ACT())  //解锁位置传感器Active  PD12
     {
         CylLock.ubOutOk = TRUE;
@@ -85,10 +82,7 @@ static ubool_t ChkOutOk(void)
         CylLock.ubOutOk = FALSE;
         return FALSE;
     }
-
 }
-
-
 
 /*
     * @name   Lock
@@ -96,7 +90,6 @@ static ubool_t ChkOutOk(void)
     * @param  None
     * @retval None
     * @note
-
 */
 static ubool_t Lock(void)
 {
@@ -114,7 +107,6 @@ static ubool_t Lock(void)
         //再打开上锁    PF4
         COM_LOCK_ON();
         CylLock.ubValveLock = TRUE;
-
         //延时检查开始
         Timer6.usCyl_Lock_Timer = 0;
         do
@@ -127,22 +119,14 @@ static ubool_t Lock(void)
                 break;
             }
             osDelay(100);//把HAL_Delay(100)改成阻塞式延时osDelay(100)释放CPU
-
         } while(!CylLock.ubInOk);
-
         return TRUE;
-
     }
     else                //3- 不具备指令执行条件
     {
-
-
         //        Log_printf(TMPry.ubLogFun,"上锁不具备执行条件\r\n");
-
-
         return FALSE;
     }
-
 }
 
 /*
@@ -151,27 +135,22 @@ static ubool_t Lock(void)
     * @param  None
     * @retval None
     * @note
-
 */
 static ubool_t Unlock(void)
 {
     CylLock.ucErr = 0;//给初始值无故障
-
     if(CylLock.ubOutOk)//1-如果已经在解锁位置，直接反馈解锁成功
     {
         return TRUE;
     }
     else if(CylLock.ubComOut)//2-如果具备解锁条件，落实解锁指令
     {
-
         //先关闭上锁
         COM_LOCK_OFF();
         CylLock.ubValveLock = FALSE;
-
         //再打开解锁
         COM_UNLOCK_ON();
         CylLock.ubValveUnlock = TRUE;
-
         //延时检查开始
         Timer6.usCyl_Lock_Timer = 0;
         do
@@ -184,20 +163,14 @@ static ubool_t Unlock(void)
                 break;
             }
             osDelay(100);//把HAL_Delay(100)改成阻塞式延时osDelay(100)释放CPU
-
         } while(!CylLock.ubOutOk);
-
         return TRUE;
-
     }
     else                    //3-不具备指令执行条件
     {
-
         //        Log_printf(TMPry.ubLogFun,"解锁不具备执行条件\r\n");
-
         return FALSE;
     }
-
 }
 
 /********************************************************

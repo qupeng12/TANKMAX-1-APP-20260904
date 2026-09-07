@@ -55,13 +55,13 @@ static void Init(void)
         TMPry.ubLogFun = (ubool_t)AT24.Read_Multi_Bytes(pubLOGFUN_ADDR, 4);
         if(TMPry.ubLogFun != FALSE && TMPry.ubLogFun != TRUE)               //冷却检测功能设置设定范围0或1
         {
-            Log_printf(TMPry.ubLogFun, "Reading Log Function Setting Value Err:%d\r\n", TMPry.ubLogFun);
+            // Log_printf(TMPry.ubLogFun, "Reading Log Function Setting Value Err:%d\r\n", TMPry.ubLogFun);
             TMPry.ubLogFun = (ubool_t)pubLOGFUN_DEFVALUE;
         }
         else
-            Log_printf(TMPry.ubLogFun, "Reading Log Function Setting Value is:%d\r\n", TMPry.ubLogFun);
+            // Log_printf(TMPry.ubLogFun, "Reading Log Function Setting Value is:%d\r\n", TMPry.ubLogFun);
         //1-读取相对压力零点数据
-        ucTmp1 = AT24.Read_Byte(pubPRESSZERO_ADDR);                 //读取pubPRESSZERO_ADDR相对压力零点数据的第一字节，即符号位
+            ucTmp1 = AT24.Read_Byte(pubPRESSZERO_ADDR);                 //读取pubPRESSZERO_ADDR相对压力零点数据的第一字节，即符号位
         ucTmp2 = AT24.Read_Byte(pubPRESSZERO_ADDR + 1);             //读取pubPRESSZERO_ADDR相对压力零点数据的第二字节，即整数部分
         ucTmp3 = AT24.Read_Byte(pubPRESSZERO_ADDR + 2);             //读取pubPRESSZERO_ADDR相对压力零点数据的第三字节，即两位小数部分
         if(ucTmp1 == 0)
@@ -75,195 +75,195 @@ static void Init(void)
         //如果读取到的数值不在规定范围，恢复默认值
         if(TPSensor.fPress2SensorZero < -1 || TPSensor.fPress2SensorZero>1)              //相对压力零点设定范围-1<=  <=1,具体数值待修改20240706
         {
-            Log_printf(TMPry.ubLogFun, "Reading Pressure Sensor Zero Value Err:%3.3f\r\n", TPSensor.fPress2SensorZero);
+            // Log_printf(TMPry.ubLogFun, "Reading Pressure Sensor Zero Value Err:%3.3f\r\n", TPSensor.fPress2SensorZero);
             TPSensor.fPress2SensorZero = -0.01f;                                          //默认压力零点-0.01
         }
         else
-            Log_printf(TMPry.ubLogFun, "Reading Pressure Sensor Zero Value is:%3.3f\r\n", TPSensor.fPress2SensorZero);
+            // Log_printf(TMPry.ubLogFun, "Reading Pressure Sensor Zero Value is:%3.3f\r\n", TPSensor.fPress2SensorZero);
         //2-读取预加压超时时间设定参数
-        CylPreChg.usTimeOut = (uint16_t)AT24.Read_Multi_Bytes(pubPRECHARGETIMEOUT_ADDR, 4);
+            CylPreChg.usTimeOut = (uint16_t)AT24.Read_Multi_Bytes(pubPRECHARGETIMEOUT_ADDR, 4);
         //如果读取到的数值不在规定范围，恢复默认值
         if(CylPreChg.usTimeOut < 60 || CylPreChg.usTimeOut>300)                                //预加压超时时间设定范围60<=  <=300
         {
-            Log_printf(TMPry.ubLogFun, "Reading PreCharge TimeOut Value Err:%d\r\n", CylPreChg.usTimeOut);
+            // Log_printf(TMPry.ubLogFun, "Reading PreCharge TimeOut Value Err:%d\r\n", CylPreChg.usTimeOut);
             CylPreChg.usTimeOut = pubPRECHARGETIMEOUT_DEFVALUE;
         }
         else
-            Log_printf(TMPry.ubLogFun, "Reading PreCharge TimeOut Value is:%d\r\n", CylPreChg.usTimeOut);
+            // Log_printf(TMPry.ubLogFun, "Reading PreCharge TimeOut Value is:%d\r\n", CylPreChg.usTimeOut);
 
         //3-读取泄压超时时间设定参数
-        CylDrain.usTimeOut = (uint16_t)AT24.Read_Multi_Bytes(pubDISCHARGETIMEOUT_ADDR, 4);
+            CylDrain.usTimeOut = (uint16_t)AT24.Read_Multi_Bytes(pubDISCHARGETIMEOUT_ADDR, 4);
         //如果读取到的数值不在规定范围，恢复默认值
         if(CylDrain.usTimeOut < 100 || CylDrain.usTimeOut>500)                           //泄压超时时间设定范围100<=  <=500
         {
-            Log_printf(TMPry.ubLogFun, "Reading DisCharge TimeOut Value Err:%d\r\n", CylDrain.usTimeOut);
+            // Log_printf(TMPry.ubLogFun, "Reading DisCharge TimeOut Value Err:%d\r\n", CylDrain.usTimeOut);
             CylDrain.usTimeOut = pubDISCHARGETIMEOUT_DEFVALUE;
         }
         else
-            Log_printf(TMPry.ubLogFun, "Reading DisCharge TimeOut Value is:%d\r\n", CylDrain.usTimeOut);
+            // Log_printf(TMPry.ubLogFun, "Reading DisCharge TimeOut Value is:%d\r\n", CylDrain.usTimeOut);
         //4-读取最高温度限制 pubTEMPMAXLIMIT_ADDR
-        Magnetron.usTempMaxLimitPara = (uint16_t)AT24.Read_Multi_Bytes(pubTEMPMAXLIMIT_ADDR, 4);
+            Magnetron.usTempMaxLimitPara = (uint16_t)AT24.Read_Multi_Bytes(pubTEMPMAXLIMIT_ADDR, 4);
         //如果读取到的数值不在规定范围，恢复默认值
         if(Magnetron.usTempMaxLimitPara > 305)               //最高温度限制设定范围 0<=  <=305
         {
-            Log_printf(TMPry.ubLogFun, "Reading Temperature Max Limit Value Err:%d\r\n", Magnetron.usTempMaxLimitPara);
+            // Log_printf(TMPry.ubLogFun, "Reading Temperature Max Limit Value Err:%d\r\n", Magnetron.usTempMaxLimitPara);
             Magnetron.usTempMaxLimitPara = pubTEMPMAXLIMIT_DEFVALUE;
         }
         else
-            Log_printf(TMPry.ubLogFun, "Reading Temperature Max Limit Value is:%d\r\n", Magnetron.usTempMaxLimitPara);
+            // Log_printf(TMPry.ubLogFun, "Reading Temperature Max Limit Value is:%d\r\n", Magnetron.usTempMaxLimitPara);
 
         //5-读取默认开罐温度 pubDEFAULTTEMPOFRESET_ADDR
-        TMPry.fDefTempOfResetPara = (float)AT24.Read_Multi_Bytes(pubDEFAULTTEMPOFRESET_ADDR, 4);
+            TMPry.fDefTempOfResetPara = (float)AT24.Read_Multi_Bytes(pubDEFAULTTEMPOFRESET_ADDR, 4);
         //如果读取到的数值不在规定范围，恢复默认值
         if((uint16_t)TMPry.fDefTempOfResetPara < 60 || (uint16_t)TMPry.fDefTempOfResetPara>90)  //默认开罐温度设定范围60<=  <=90
         {
-            Log_printf(TMPry.ubLogFun, "Reading Default Temperature of Reset Value Err:%3.3f\r\n", TMPry.fDefTempOfResetPara);
+            //  Log_printf(TMPry.ubLogFun, "Reading Default Temperature of Reset Value Err:%3.3f\r\n", TMPry.fDefTempOfResetPara);
             TMPry.fDefTempOfResetPara = (float)pubDEFAULTTEMPOFRESET_DEFVALUE;
         }
         else
-            Log_printf(TMPry.ubLogFun, "Reading Default Temperature of Reset Value is:%3.3f\r\n", TMPry.fDefTempOfResetPara);
+            // Log_printf(TMPry.ubLogFun, "Reading Default Temperature of Reset Value is:%3.3f\r\n", TMPry.fDefTempOfResetPara);
 
         //6-读取磁控管工作时间 pubTOTALTIMEOFMAG_ADDR        
-        Magnetron.ulMagWorkTotalTime = (uint32_t)AT24.Read_Multi_Bytes(pubTOTALTIMEOFMAG_ADDR, 4);
-        Log_printf(TMPry.ubLogFun, "Reading Magnetron Work Total Time is:%d\r\n", Magnetron.ulMagWorkTotalTime);
+            Magnetron.ulMagWorkTotalTime = (uint32_t)AT24.Read_Multi_Bytes(pubTOTALTIMEOFMAG_ADDR, 4);
+        // // Log_printf(TMPry.ubLogFun, "Reading Magnetron Work Total Time is:%d\r\n", Magnetron.ulMagWorkTotalTime);
 
         //7-读取加热时间限制 pubHEATTIMELIMIT_ADDR
         Magnetron.usHeatTimeLimitPara = (uint16_t)AT24.Read_Multi_Bytes(pubHEATTIMELIMIT_ADDR, 4);
         //如果读取到的数值不在规定范围，恢复默认值
         if(Magnetron.usHeatTimeLimitPara < 120 || Magnetron.usHeatTimeLimitPara>300)               //加热时间限制设定范围120<=  <=300
         {
-            Log_printf(TMPry.ubLogFun, "Reading Single Heating Time Limit Value Err:%d\r\n", Magnetron.usHeatTimeLimitPara);
+            // Log_printf(TMPry.ubLogFun, "Reading Single Heating Time Limit Value Err:%d\r\n", Magnetron.usHeatTimeLimitPara);
             Magnetron.usHeatTimeLimitPara = pubHEATTIMELIMIT_DEFVALUE;
         }
         else
-            Log_printf(TMPry.ubLogFun, "Reading Single Heating Time Limit Value is:%d\r\n", Magnetron.usHeatTimeLimitPara);
+            // Log_printf(TMPry.ubLogFun, "Reading Single Heating Time Limit Value is:%d\r\n", Magnetron.usHeatTimeLimitPara);
 
         //8-读取泄压流程延时时间 pubDRAINPRSDELAY_ADDR
-        CylDrain.usTimeDelay = (uint16_t)AT24.Read_Multi_Bytes(pubDISCHARGEPRSDELAY_ADDR, 4);
+            CylDrain.usTimeDelay = (uint16_t)AT24.Read_Multi_Bytes(pubDISCHARGEPRSDELAY_ADDR, 4);
         //如果读取到的数值不在规定范围，恢复默认值
         if(CylDrain.usTimeDelay < 30 || CylDrain.usTimeDelay>80)               //最高温度限制设定范围30<=  <=80(上位机设定范围30~80)
         {
-            Log_printf(TMPry.ubLogFun, "Reading DisCharge Process Delay Value Err:%d\r\n", CylDrain.usTimeDelay);
+            // // Log_printf(TMPry.ubLogFun, "Reading DisCharge Process Delay Value Err:%d\r\n", CylDrain.usTimeDelay);
             CylDrain.usTimeDelay = pubDISCHARGEPRSDELAY_DEFVALUE;
         }
         else
-            Log_printf(TMPry.ubLogFun, "Reading DisCharge Process Delay Value is:%d\r\n", CylDrain.usTimeDelay);
+            // Log_printf(TMPry.ubLogFun, "Reading DisCharge Process Delay Value is:%d\r\n", CylDrain.usTimeDelay);
 
         //9-读取冷却流量上限设定，pubCOOLINGHL_ADDR
-        FlowSensor.ucCoolingHL = (uint8_t)AT24.Read_Multi_Bytes(pubCOOLINGHL_ADDR, 4);
+            FlowSensor.ucCoolingHL = (uint8_t)AT24.Read_Multi_Bytes(pubCOOLINGHL_ADDR, 4);
         //如果读取到的数值不在规定范围，恢复默认值
         if(FlowSensor.ucCoolingHL < 7 || FlowSensor.ucCoolingHL>20)               //冷却流量上限设定范围7<=  <=20
         {
-            Log_printf(TMPry.ubLogFun, "Reading Cooling High Lever Value Err:%d\r\n", FlowSensor.ucCoolingHL);
+            // Log_printf(TMPry.ubLogFun, "Reading Cooling High Lever Value Err:%d\r\n", FlowSensor.ucCoolingHL);
             FlowSensor.ucCoolingHL = pubCOOLINGHL_DEFVALUE;
         }
         else
-            Log_printf(TMPry.ubLogFun, "Reading Cooling High Lever Value is:%d\r\n", FlowSensor.ucCoolingHL);
+            // Log_printf(TMPry.ubLogFun, "Reading Cooling High Lever Value is:%d\r\n", FlowSensor.ucCoolingHL);
 
         //10-读取冷却流量下限设定，pubCOOLINGLL_ADDR
-        FlowSensor.ucCoolingLL = (uint8_t)AT24.Read_Multi_Bytes(pubCOOLINGLL_ADDR, 4);
+            FlowSensor.ucCoolingLL = (uint8_t)AT24.Read_Multi_Bytes(pubCOOLINGLL_ADDR, 4);
         //如果读取到的数值不在规定范围，恢复默认值
         if(FlowSensor.ucCoolingLL < 2 || FlowSensor.ucCoolingLL>5)               //冷却流量上限设定范围2<=  <=5
         {
-            Log_printf(TMPry.ubLogFun, "Reading Cooling Low Lever Value Err:%d\r\n", FlowSensor.ucCoolingLL);
+            // Log_printf(TMPry.ubLogFun, "Reading Cooling Low Lever Value Err:%d\r\n", FlowSensor.ucCoolingLL);
             FlowSensor.ucCoolingLL = pubCOOLINGLL_DEFVALUE;
         }
         else
-            Log_printf(TMPry.ubLogFun, "Reading Cooling Low Lever Value is:%d\r\n", FlowSensor.ucCoolingLL);
+            // Log_printf(TMPry.ubLogFun, "Reading Cooling Low Lever Value is:%d\r\n", FlowSensor.ucCoolingLL);
 
         //11-读取预加压流程清洗时间设定，pubPRECHARGEPRSTIMECLEAR_ADDR
-        CylPreChg.ucTimeClear = (uint8_t)AT24.Read_Multi_Bytes(pubPRECHARGEPRSTIMECLEAR_ADDR, 4);
+            CylPreChg.ucTimeClear = (uint8_t)AT24.Read_Multi_Bytes(pubPRECHARGEPRSTIMECLEAR_ADDR, 4);
         if(CylPreChg.ucTimeClear > 5)               //预加压流程清洗时间设定范围0<=  <=5
         {
-            Log_printf(TMPry.ubLogFun, "Reading PreCharge For Clean of Times Setting Value Err:%d\r\n", CylPreChg.ucTimeClear);
+            // Log_printf(TMPry.ubLogFun, "Reading PreCharge For Clean of Times Setting Value Err:%d\r\n", CylPreChg.ucTimeClear);
             CylPreChg.ucTimeClear = pubPRECHARGEPRSTIMECLEAR_DEFVALUE;
         }
         else
-            Log_printf(TMPry.ubLogFun, "Reading PreCharge For Clean of Times Setting Value is:%d\r\n", CylPreChg.ucTimeClear);
+            // Log_printf(TMPry.ubLogFun, "Reading PreCharge For Clean of Times Setting Value is:%d\r\n", CylPreChg.ucTimeClear);
 
         //12-读取升温检测功能设置，pubHEATUPCHKFUN_ADDR
-        Magnetron.ubHeatTempChkFun = (ubool_t)AT24.Read_Multi_Bytes(pubHEATUPCHKFUN_ADDR, 4);
+            Magnetron.ubHeatTempChkFun = (ubool_t)AT24.Read_Multi_Bytes(pubHEATUPCHKFUN_ADDR, 4);
         if(Magnetron.ubHeatTempChkFun != FALSE && Magnetron.ubHeatTempChkFun != TRUE)               //升温检测功能设置设定范围0或1
         {
-            Log_printf(TMPry.ubLogFun, "Reading Heating Up Check Function Value Err:%d\r\n", Magnetron.ubHeatTempChkFun);
+            // Log_printf(TMPry.ubLogFun, "Reading Heating Up Check Function Value Err:%d\r\n", Magnetron.ubHeatTempChkFun);
             Magnetron.ubHeatTempChkFun = (ubool_t)pubHEATUPCHKFUN_DEFVALUE;
         }
         else
-            Log_printf(TMPry.ubLogFun, "Reading Heating Up Check Function Value is:%d\r\n", Magnetron.ubHeatTempChkFun);
+            // Log_printf(TMPry.ubLogFun, "Reading Heating Up Check Function Value is:%d\r\n", Magnetron.ubHeatTempChkFun);
 
         //13-读取升温检测参数设定，pubHEATUPCHKPARA_ADDR
-        Magnetron.ucHeatUpRate = (uint8_t)AT24.Read_Multi_Bytes(pubHEATUPCHKPARA_ADDR, 4);
+            Magnetron.ucHeatUpRate = (uint8_t)AT24.Read_Multi_Bytes(pubHEATUPCHKPARA_ADDR, 4);
         if(Magnetron.ucHeatUpRate == 0 || Magnetron.ucHeatUpRate >= 100)               //升温检测参数设定范围 0 <  <100
         {
-            Log_printf(TMPry.ubLogFun, "Reading Heating Up Temp-Rate Value Err:%d\r\n", Magnetron.ucHeatUpRate);
+            // Log_printf(TMPry.ubLogFun, "Reading Heating Up Temp-Rate Value Err:%d\r\n", Magnetron.ucHeatUpRate);
             Magnetron.ucHeatUpRate = pubHEATUPCHKPARA_DEFVALUE;
         }
         else
-            Log_printf(TMPry.ubLogFun, "Reading Heating Up Temp-Rate Value is:%d\r\n", Magnetron.ucHeatUpRate);
+            // Log_printf(TMPry.ubLogFun, "Reading Heating Up Temp-Rate Value is:%d\r\n", Magnetron.ucHeatUpRate);
 
         //14-读取压力检测功能设置，pubPRESSCHKFUN_ADDR
-        Magnetron.ubPressChkFun = (ubool_t)AT24.Read_Multi_Bytes(pubPRESSCHKFUN_ADDR, 4);
+            Magnetron.ubPressChkFun = (ubool_t)AT24.Read_Multi_Bytes(pubPRESSCHKFUN_ADDR, 4);
         if(Magnetron.ubPressChkFun != FALSE && Magnetron.ubPressChkFun != TRUE)               //压力检测功能设置设定范围0或1
         {
-            Log_printf(TMPry.ubLogFun, "Reading Pressure Check Function Value Err:%d\r\n", Magnetron.ubPressChkFun);
+            // Log_printf(TMPry.ubLogFun, "Reading Pressure Check Function Value Err:%d\r\n", Magnetron.ubPressChkFun);
             Magnetron.ubPressChkFun = (ubool_t)pubPRESSCHKFUN_DEFVALUE;
         }
         else
-            Log_printf(TMPry.ubLogFun, "Reading Pressure Check Function Value is:%d\r\n", Magnetron.ubPressChkFun);
+            // Log_printf(TMPry.ubLogFun, "Reading Pressure Check Function Value is:%d\r\n", Magnetron.ubPressChkFun);
 
         //15-读取压力检测升温阶段参数设定，pubPRESSCHKHEATUPPARA_ADDR
-        Magnetron.ucPressChkHeatUpPara = (uint8_t)AT24.Read_Multi_Bytes(pubPRESSCHKHEATUPPARA_ADDR, 4);
+            Magnetron.ucPressChkHeatUpPara = (uint8_t)AT24.Read_Multi_Bytes(pubPRESSCHKHEATUPPARA_ADDR, 4);
         if(Magnetron.ucPressChkHeatUpPara == 0 || Magnetron.ucPressChkHeatUpPara >= 100)               //压力检测升温阶段参数设定范围 0 <  <100
         {
-            Log_printf(TMPry.ubLogFun, "Reading Pressure Check Up Parameter Value Err:%d\r\n", Magnetron.ucPressChkHeatUpPara);
+            // Log_printf(TMPry.ubLogFun, "Reading Pressure Check Up Parameter Value Err:%d\r\n", Magnetron.ucPressChkHeatUpPara);
             Magnetron.ucPressChkHeatUpPara = pubPRESSCHKHEATUPPARA_DEFVALUE;
         }
         else
-            Log_printf(TMPry.ubLogFun, "Reading Pressure Check Up Parameter Value is:%d\r\n", Magnetron.ucPressChkHeatUpPara);
+            // Log_printf(TMPry.ubLogFun, "Reading Pressure Check Up Parameter Value is:%d\r\n", Magnetron.ucPressChkHeatUpPara);
 
         //16-读取压力检测保温阶段参数设定，pubPRESSCHKHEATKEEPPARA_ADDR
-        Magnetron.ucPressChkHeatKeepPara = (uint8_t)AT24.Read_Multi_Bytes(pubPRESSCHKHEATKEEPPARA_ADDR, 4);
+            Magnetron.ucPressChkHeatKeepPara = (uint8_t)AT24.Read_Multi_Bytes(pubPRESSCHKHEATKEEPPARA_ADDR, 4);
         if(Magnetron.ucPressChkHeatKeepPara == 0 || Magnetron.ucPressChkHeatKeepPara >= 100)               //压力检测升温阶段参数设定范围 0 <  <100
         {
-            Log_printf(TMPry.ubLogFun, "Reading Pressure Check Keep Parameter Value Err:%d\r\n", Magnetron.ucPressChkHeatKeepPara);
+            // Log_printf(TMPry.ubLogFun, "Reading Pressure Check Keep Parameter Value Err:%d\r\n", Magnetron.ucPressChkHeatKeepPara);
             Magnetron.ucPressChkHeatKeepPara = pubPRESSCHKHEATKEEPPARA_DEFVALUE;
         }
         else
-            Log_printf(TMPry.ubLogFun, "Reading Pressure Check Keep Parameter Value is:%d\r\n", Magnetron.ucPressChkHeatKeepPara);
+            // Log_printf(TMPry.ubLogFun, "Reading Pressure Check Keep Parameter Value is:%d\r\n", Magnetron.ucPressChkHeatKeepPara);
 
         //17-读取冷却检测功能设置，pubCOOLDOWNCHKFUN_ADDR
-        Magnetron.ubCoolTempChkFun = (ubool_t)AT24.Read_Multi_Bytes(pubCOOLDOWNCHKFUN_ADDR, 4);
+            Magnetron.ubCoolTempChkFun = (ubool_t)AT24.Read_Multi_Bytes(pubCOOLDOWNCHKFUN_ADDR, 4);
         if(Magnetron.ubCoolTempChkFun != FALSE && Magnetron.ubCoolTempChkFun != TRUE)               //冷却检测功能设置设定范围0或1
         {
-            Log_printf(TMPry.ubLogFun, "Reading Cooling Check Function Value Err:%d\r\n", Magnetron.ubCoolTempChkFun);
+            // Log_printf(TMPry.ubLogFun, "Reading Cooling Check Function Value Err:%d\r\n", Magnetron.ubCoolTempChkFun);
             Magnetron.ubCoolTempChkFun = (ubool_t)pubCOOLDOWNCHKFUN_DEFVALUE;
         }
         else
-            Log_printf(TMPry.ubLogFun, "Reading Cooling Check Function Value is:%d\r\n", Magnetron.ubCoolTempChkFun);
+            // Log_printf(TMPry.ubLogFun, "Reading Cooling Check Function Value is:%d\r\n", Magnetron.ubCoolTempChkFun);
 
         //18-读取冷却检测参数设定，pubCOOLDOWNCHKPARA_ADDR
-        Magnetron.ucCoolDownRate = (uint8_t)AT24.Read_Multi_Bytes(pubCOOLDOWNCHKPARA_ADDR, 4);
+            Magnetron.ucCoolDownRate = (uint8_t)AT24.Read_Multi_Bytes(pubCOOLDOWNCHKPARA_ADDR, 4);
         if(Magnetron.ucCoolDownRate == 0 || Magnetron.ucCoolDownRate >= 100)               //冷却检测参数设定范围 0 <  <100
         {
-            Log_printf(TMPry.ubLogFun, "Reading Cooling Down Temp-Rate Value Err:%d\r\n", Magnetron.ucCoolDownRate);
+            // Log_printf(TMPry.ubLogFun, "Reading Cooling Down Temp-Rate Value Err:%d\r\n", Magnetron.ucCoolDownRate);
             Magnetron.ucCoolDownRate = pubCOOLDOWNCHKPARA_DEFVALUE;
         }
         else
-            Log_printf(TMPry.ubLogFun, "Reading Cooling Down Temp-Rate Value is:%d\r\n", Magnetron.ucCoolDownRate);
+            // Log_printf(TMPry.ubLogFun, "Reading Cooling Down Temp-Rate Value is:%d\r\n", Magnetron.ucCoolDownRate);
 
         //19-读取压力传感器零点参数设定，pubPRESSSENSORZEROPARA_ADDR
-        TPSensor.fPressSensorZeroPara = (float)(((uint8_t)AT24.Read_Multi_Bytes(pubPRESSSENSORZEROPARA_ADDR, 4)) * 0.01f);
+            TPSensor.fPressSensorZeroPara = (float)(((uint8_t)AT24.Read_Multi_Bytes(pubPRESSSENSORZEROPARA_ADDR, 4)) * 0.01f);
         if(TPSensor.fPressSensorZeroPara <= 0.0f || TPSensor.fPressSensorZeroPara >= 1.0f)               //冷却检测参数设定范围 0 <  <1
         {
-            Log_printf(TMPry.ubLogFun, "Reading Pressure Sensor Zero Parameter Value Err:%2.2f\r\n", TPSensor.fPressSensorZeroPara);
+            // Log_printf(TMPry.ubLogFun, "Reading Pressure Sensor Zero Parameter Value Err:%2.2f\r\n", TPSensor.fPressSensorZeroPara);
             TPSensor.fPressSensorZeroPara = (float)(pubPRESSSENSORZEROPARA_DEFVALUE * 0.01f);
         }
         else
-            Log_printf(TMPry.ubLogFun, "Reading Pressure Sensor Zero Parameter Value is:%2.2f\r\n", TPSensor.fPressSensorZeroPara);
+            // Log_printf(TMPry.ubLogFun, "Reading Pressure Sensor Zero Parameter Value is:%2.2f\r\n", TPSensor.fPressSensorZeroPara);
 
         //21-读取仪器黑匣子记录严重故障的条数
-        TMPry.ulTotalNumOfFaultPara = AT24.Read_Multi_Bytes(pubTOTALNUMOFFAULT_ADDR, 4);
-        Log_printf(TMPry.ubLogFun, "Reading Number of Fault Record is:%d\r\n", TMPry.ulTotalNumOfFaultPara);
+            TMPry.ulTotalNumOfFaultPara = AT24.Read_Multi_Bytes(pubTOTALNUMOFFAULT_ADDR, 4);
+        // Log_printf(TMPry.ubLogFun, "Reading Number of Fault Record is:%d\r\n", TMPry.ulTotalNumOfFaultPara);
         //        Log_printf(TMPry.ubLogFun,"TPSensor.fPress2SensorZero:%2.2f,PreChg.usTimeOut:%d---CylDrain.usTimeOut:%d---TMPry.usTempMaxLimitPara:%d \
         //             ---TMPry.fDefTempOfResetPara:%d---Magnetron.ulMagWorkTotalTime:%d---Magnetron.usHeatTimeLimitPara:%d---CylDrain.usTimeDelay:%d\
         //             ---TMPry.ulTotalNumOfFaultPara:%d---FlowSensor.ucCoolingHL:%d---FlowSensor.ucCoolingLL:%d---PreChg.ucTimeClear:%d\r\n",\

@@ -211,14 +211,9 @@ typedef struct
     ubool_t(*EnHeating)(void);          //检测是否可以加热
     ubool_t(*ClosePosChk)(void);        //Close position check 闭合位置检测
     ubool_t(*ChgPosChk)(void);          //Charge Position Check 加压位置检测
-    void (*vGetStartTime)(uint32_t*, uint32_t*);                         //获取起始时间
-    void (*vGetIntervalTime)(uint32_t, uint32_t, uint32_t*, uint32_t*);    //获取时间间隔 
-
 }TMPry_t;
 
 extern TMPry_t TMPry;
-
-
 
 /* extern variables-----------------------------------------------------------*/
 

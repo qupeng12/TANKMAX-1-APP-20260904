@@ -43,8 +43,6 @@ CylLift_t  CylLift =
     Down        //ubool_t (*Down)(void);                    //下降罐盖
 };
 
-/* Private function prototypes------------------------------------------------*/
-
 /*
     * @name   ChkInOk
     * @brief  检测气缸缩回是否达到
@@ -53,7 +51,6 @@ CylLift_t  CylLift =
 */
 static ubool_t ChkInOk(void)
 {
-
     if(DOWN_ACT())//下降罐盖位置传感器为Active  PF7
     {
         CylLift.ubInOk = TRUE;
@@ -64,7 +61,6 @@ static ubool_t ChkInOk(void)
         CylLift.ubInOk = FALSE;
         return FALSE;
     }
-
 }
 
 /*
@@ -75,7 +71,6 @@ static ubool_t ChkInOk(void)
 */
 static ubool_t ChkOutOk(void)
 {
-
     if(UP_ACT())  //提升罐盖位置传感器Active    PF6
     {
         CylLift.ubOutOk = TRUE;
@@ -86,7 +81,6 @@ static ubool_t ChkOutOk(void)
         CylLift.ubOutOk = FALSE;
         return FALSE;
     }
-
 }
 
 /*
@@ -114,11 +108,8 @@ static ubool_t Up(void)
         //再打开提升指令        PE6
         COM_UP_ON();
         CylLift.ubValveUp = TRUE;
-
-
         //延时检查开始
         Timer6.usCyl_Lift_Timer = 0;
-
         do
         {
             if(Timer6.usCyl_Lift_Timer > TIMER_10s) //超时
@@ -131,18 +122,14 @@ static ubool_t Up(void)
             osDelay(1000);//把HAL_Delay(1000)改成阻塞式延时osDelay(1000)释放CPU
 
         } while(!CylLift.ubOutOk);
-
         return TRUE;
     }
-
     else                    //3-不具备运行条件
     {
         //不具备指令执行条件
     //        Log_printf(TMPry.ubLogFun,"提升罐盖不具备执行条件\r\n");
-
         return FALSE;
     }
-
 }
 
 /*
@@ -165,11 +152,9 @@ static ubool_t Down(void)
         //先关闭提升指令
         COM_UP_OFF();
         CylLift.ubValveUp = FALSE;
-
         //再打开下降指令
         COM_DOWN_ON();
         CylLift.ubValveDown = TRUE;
-
         //延时检查开始
         Timer6.usCyl_Lift_Timer = 0;
         do
@@ -182,18 +167,14 @@ static ubool_t Down(void)
                 break;
             }
             osDelay(1000);//把HAL_Delay(1000)改成阻塞式延时osDelay(1000)释放CPU
-
         } while(!CylLift.ubInOk);
         return TRUE;
     }
     else                  //3-不具备指令执行条件
     {
-
         //        Log_printf(TMPry.ubLogFun,"下降罐盖不具备执行条件\r\n");
-
         return FALSE;
     }
-
 }
 /********************************************************
   End Of File

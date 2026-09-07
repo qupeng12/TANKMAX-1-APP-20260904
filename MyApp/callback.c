@@ -147,7 +147,7 @@ void HAL_GPIO_EXTI_Callback(uint16_t GPIO_Pin)
         }
         break;
     default:
-        Log_printf(TMPry.ubLogFun, "Err - extenal pin number is incorrect£¡\r\n");
+        // Log_printf(TMPry.ubLogFun, "Err - extenal pin number is incorrect£¡\r\n");
     }
 }
 

@@ -16,9 +16,6 @@
   /* Includes ------------------------------------------------------------------*/
 #include "myapp.h"
 
-/* Private define-------------------------------------------------------------*/
-
-
 /* Private variables----------------------------------------------------------*/
 static void ExhaustChk(void);                       //检测风机状态
 static void ExhaustOn(void);                        //打开风机
@@ -66,14 +63,10 @@ static void ExhaustChk(void)
         FanExhaust.ucNumNG++;
         if(FanExhaust.ucNumNG > fanNUM)
         {
-
             FanExhaust.ubErr = TRUE;
             FanExhaust.ucNumNG = 0;
         }
     }
-
-
-
 }
 
 /*
@@ -86,7 +79,6 @@ static void ExhaustOn(void)
 {
     COM_EXHAUST_ON();
     FanExhaust.ubValve = TRUE;
-
 }
 
 /*
@@ -97,10 +89,8 @@ static void ExhaustOn(void)
 */
 static void ExhaustOff(void)
 {
-
     COM_EXHAUST_OFF();
     FanExhaust.ubValve = FALSE;
-
 }
 /********************************************************
   End Of File

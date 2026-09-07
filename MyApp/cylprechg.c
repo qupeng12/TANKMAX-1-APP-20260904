@@ -18,7 +18,6 @@
 
 /* Private define-------------------------------------------------------------*/
 
-
 /* Private variables----------------------------------------------------------*/
 static ubool_t ChkOpenOk(void);                       //检测气缸是否打开达到
 static ubool_t ChkCloseOk(void);                      //检测气缸是否关闭达到
@@ -55,8 +54,6 @@ CylPreChg_t  CylPreChg =
     PreChargePrs,       //ubool_t (*PreChargePrs)(void);          //预加压流程
 };
 
-/* Private function prototypes------------------------------------------------*/
-
 /*
     * @name   ChkOpenOk
     * @brief  检测气缸打开是否达到
@@ -65,7 +62,6 @@ CylPreChg_t  CylPreChg =
 */
 static ubool_t ChkOpenOk(void)
 {
-
     if(PRECHGOPEN_ACT())//打开位置传感器为Active    PG12
     {
         CylPreChg.ubOpenOk = TRUE;
@@ -76,7 +72,6 @@ static ubool_t ChkOpenOk(void)
         CylPreChg.ubOpenOk = FALSE;
         return FALSE;
     }
-
 }
 
 /*
@@ -87,7 +82,6 @@ static ubool_t ChkOpenOk(void)
 */
 static ubool_t ChkCloseOk(void)
 {
-
     if(PRECHGCLOSE_ACT())  //关闭位置传感器Active   PE1
     {
         CylPreChg.ubCloseOk = TRUE;
@@ -98,7 +92,6 @@ static ubool_t ChkCloseOk(void)
         CylPreChg.ubCloseOk = FALSE;
         return FALSE;
     }
-
 }
 
 /*
@@ -111,7 +104,6 @@ static ubool_t ChkCloseOk(void)
 static ubool_t PreChargeOn(void)
 {
     CylPreChg.ucErr = 0;//给初始值无故障
-
     if(CylPreChg.ChkOpenOk())//1-如果已经在打开预加压阀位置，直接反馈打开预加压阀成功
     {
         return TRUE;
@@ -121,7 +113,6 @@ static ubool_t PreChargeOn(void)
         //先关闭（关闭预加压阀）    PB0
         COM_PRECHARGEOFF_OFF();
         CylPreChg.ubValvePreOff = FALSE;
-
         //再打开    PC5
         COM_PRECHARGEON_ON();
         CylPreChg.ubValvePreOn = TRUE;
@@ -138,7 +129,6 @@ static ubool_t PreChargeOn(void)
             osDelay(1000);//把HAL_Delay(1000)改成阻塞式延时osDelay(1000)释放CPU
 
         } while(!CylPreChg.ChkOpenOk()); //由于预加压阀位置传感器没有外部中断，每次需要读取一下状态
-
         return TRUE;
     }
     else
@@ -158,7 +148,6 @@ static ubool_t PreChargeOn(void)
 static ubool_t PreChargeOff(void)
 {
     CylPreChg.ucErr = 0;//给初始值无故障
-
     if(CylPreChg.ChkCloseOk())//1-如果已经在关闭预加压阀位置，直接反馈关闭预加压阀成功
     {
         return TRUE;
@@ -168,13 +157,11 @@ static ubool_t PreChargeOff(void)
         //先关闭（打开预加压阀）
         COM_PRECHARGEON_OFF();
         CylPreChg.ubValvePreOn = FALSE;
-
         //再打开（关闭预加压阀）
         COM_PRECHARGEOFF_ON();
         CylPreChg.ubValvePreOff = TRUE;
         //延时检查开始
         Timer6.usCyl_Prechg_Timer = 0;
-
         do
         {
             if(Timer6.usCyl_Prechg_Timer > TIMER_10s) //超时
@@ -184,9 +171,7 @@ static ubool_t PreChargeOff(void)
                 break;
             }
             osDelay(1000);//把HAL_Delay(1000)改成阻塞式延时osDelay(1000)释放CPU
-
         } while(!CylPreChg.ChkCloseOk());//由于预加压阀位置传感器没有外部中断，每次需要读取一下状态
-
         //根据ucErr结果进行区分
         if(CylPreChg.ucErr == 0)
         {
@@ -195,16 +180,9 @@ static ubool_t PreChargeOff(void)
         else
         {
             return FALSE;
-
         }
-
-
     }
-
-
-
 }
-
 
 /*
     * @name   PreChargePrs
@@ -212,7 +190,6 @@ static ubool_t PreChargeOff(void)
     * @param  None
     * @retval TRUE->执行成功；->FALSE不具备执行条件
     * @note
-
 */
 static ubool_t PreChargePrs(void)
 {
@@ -221,7 +198,6 @@ static ubool_t PreChargePrs(void)
 
     if(CylPreChg.ubEnChg)
     {
-
         //给初始值无故障
         CylPreChg.ubErrPrs = FALSE;
         //延时检查开始
@@ -239,21 +215,16 @@ static ubool_t PreChargePrs(void)
             }
             Log_printf(TMPry.ubLogFun, "Pressure-Current：%d ;Pressure-Target:%d;Time：%d\r\n", (uint16_t)(CylPreChg.fCurPress * 10), CylPreChg.usTarPress + prePRESSCON, (uint16_t)(Timer6.usPrs_Prechg_Timer / TIMER_1s));
             osDelay(1000);//把HAL_Delay(1000)改成阻塞式延时osDelay(1000)释放CPU
-
         } while(((uint16_t)(CylPreChg.fCurPress * 10) < (CylPreChg.usTarPress + prePRESSCON)) && CylPreChg.ubFlag);
         //维持预加压流程条件 1 且 2           [3.预加压超时直接退出]
         //1.当前压力值 < （设定值+压力补偿系数）
         //2.关闭预加压阀45- 指令   没有下来(意思是通过关预加压阀指令来强制退出预加压流程的循环)
-
        //关闭预加压阀
         CylPreChg.PreChargeOff();
-
         if(!CylPreChg.ubErrPrs)//如果无故障，说明预加压流程完成
             CylPreChg.ubDone = TRUE;
         else//如果故障，预加压流程未完成
             CylPreChg.ubDone = FALSE;
-
-
         //Err=FALSE时到此预加压成功，Err=TRUE有故障
         return TRUE;
     }
@@ -262,8 +233,6 @@ static ubool_t PreChargePrs(void)
         //        Log_printf(TMPry.ubLogFun,"打开预加压阀：不具备执行条件！\r\n");
         return FALSE;
     }
-
-
 }
 
 /********************************************************

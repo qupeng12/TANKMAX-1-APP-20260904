@@ -150,10 +150,10 @@ void MX_FREERTOS_Init(void) {
     /* USER CODE BEGIN Init */
     //创建事件组
     MyEvent01Handle = xEventGroupCreate();
-    if(MyEvent01Handle == NULL)
-        Log_printf(TMPry.ubLogFun, "EventGroup have been created unsuccessfully\r\n\r\n");
-    else
-        Log_printf(TMPry.ubLogFun, "EventGroup have been created successfully\r\n\r\n");
+    // if(MyEvent01Handle == NULL)
+    //     Log_printf(TMPry.ubLogFun, "EventGroup have been created unsuccessfully\r\n\r\n");
+    // else
+    //     Log_printf(TMPry.ubLogFun, "EventGroup have been created successfully\r\n\r\n");
     /* USER CODE END Init */
     /* USER CODE BEGIN RTOS_MUTEX */
     osMutexDef(MutexSendArr);
@@ -469,10 +469,10 @@ void TPM_TASK(void const* argument) //测量温度和压力、各个故障检测
         /********************************************5-水流量故障检测********************************************/
         if(FlowSensor.ubLowTreat)        //水流量不足
         {
-            Log_printf(TMPry.ubLogFun, "Cooling Low Counting：%d\r\n", FlowSensor.ucNum2Low);
+            // Log_printf(TMPry.ubLogFun, "Cooling Low Counting：%d\r\n", FlowSensor.ucNum2Low);
             if(FlowSensor.ucNum2Low == 0)
             {
-                Log_printf(TMPry.ubLogFun, "Cooling Low Error!\r\n");
+                // Log_printf(TMPry.ubLogFun, "Cooling Low Error!\r\n");
                 SldRelay.WavePowerOff();//1.停止微波电源
                 SendHmiMsg(hmiPOSTALARMBIT1, 0x0C, (uint16_t)(hmiECCOOLRATELOW << 8 | hmiECFAULT0));
                 FlowSensor.ucNumLow = 0;
@@ -742,7 +742,7 @@ void HEAT_TASK(void const* argument)
                     if(!Magnetron.ubEnFlag)
                     {
                         Timer6.ulPrs_Heat_Timer = 0;
-                        Log_printf(TMPry.ubLogFun, "Timer of heating time is reseted:%d\r\n", Timer6.ulPrs_Heat_Timer);
+                        // Log_printf(TMPry.ubLogFun, "Timer of heating time is reseted:%d\r\n", Timer6.ulPrs_Heat_Timer);
                     }
                     Magnetron.ubEnFlag = TRUE;//给持续加热标志置1
                     SendHmiMsg(hmiHEATONBIT1, 0x0B, 0x0000);
@@ -770,7 +770,7 @@ void HEAT_TASK(void const* argument)
                     TMPry.ubAliveHeat = FALSE;
                 }
                 Magnetron.HeatOn(); //开始PID调节
-                Log_printf(TMPry.ubLogFun, "Timer of heating:%d s ---Setting:%d s ---Times:%d\r\n", (uint16_t)(Timer6.ulPrs_Heat_Timer / TIMER_1s), Magnetron.usHeatTimeLimitPara * 60, Magnetron.usHTime);
+                // Log_printf(TMPry.ubLogFun, "Timer of heating:%d s ---Setting:%d s ---Times:%d\r\n", (uint16_t)(Timer6.ulPrs_Heat_Timer / TIMER_1s), Magnetron.usHeatTimeLimitPara * 60, Magnetron.usHTime);
             }
             else
             {
@@ -831,8 +831,8 @@ void HEAT_TASK(void const* argument)
             if(Timer6.ulPrs_Heat_Timer >= Magnetron.usHeatTimeLimitPara * TIMER_1min)
             {
                 SldRelay.WavePowerOff();
-                Log_printf(TMPry.ubLogFun, "Heatting time over---setting:%d---value:%d\r\n",
-                    Magnetron.usHeatTimeLimitPara, (uint16_t)(Timer6.ulPrs_Heat_Timer / TIMER_1min));
+                // Log_printf(TMPry.ubLogFun, "Heatting time over---setting:%d---value:%d\r\n",
+                // Magnetron.usHeatTimeLimitPara, (uint16_t)(Timer6.ulPrs_Heat_Timer / TIMER_1min));
                 SendHmiMsg(hmiPOSTALARMBIT1, 0x0C, (uint16_t)(hmiECHEATTIMEOVER << 8 | hmiECFAULT1));
                 Magnetron.ucMRun = 0;
                 Magnetron.ubEnFlag = FALSE;
@@ -1297,14 +1297,14 @@ void MOVE_TASK(void const* argument)
         //==================== 0x2C 打开泄压阀 ====================
         if(CylDrain.ubDisChargeOnTreat)
         {
-            Log_printf(TMPry.ubLogFun, "a-In Openning DisCharge section.\r\n");
+            // Log_printf(TMPry.ubLogFun, "a-In Openning DisCharge section.\r\n");
             uint8_t ucFlag = 0;
             TMPry.Update();
             if(CylDrain.DisChargeOn())
             {
                 if(CylDrain.ucErr == 0)
                 {
-                    Log_printf(TMPry.ubLogFun, "b-Open DisCharge Successfully!\r\n");
+                    // Log_printf(TMPry.ubLogFun, "b-Open DisCharge Successfully!\r\n");
                     ucFlag = 1;
                 }
                 else if(CylDrain.ucErr == 1)
@@ -1326,14 +1326,14 @@ void MOVE_TASK(void const* argument)
         //==================== 0x2D 关闭泄压阀 ====================
         if(CylDrain.ubDisChargeOffTreat)
         {
-            Log_printf(TMPry.ubLogFun, "04-In Closing DisCharge section.\r\n");
+            // Log_printf(TMPry.ubLogFun, "04-In Closing DisCharge section.\r\n");
             uint8_t ucFlag = 0;
             TMPry.Update();
             if(CylDrain.DisChargeOff())
             {
                 if(CylDrain.ucErr == 0)
                 {
-                    Log_printf(TMPry.ubLogFun, "05-Close DisCharge Successfully!\r\n");
+                    // Log_printf(TMPry.ubLogFun, "05-Close DisCharge Successfully!\r\n");
                     ucFlag = 1;
                 }
                 else if(CylDrain.ucErr == 2)
@@ -1766,17 +1766,17 @@ void DEV_TASK(void const* argument)
             if(CylPreChg.ubValvePreOn && CylPreChg.ChkOpenOk())
             {
                 ubOneOpen = FALSE;
-                Log_printf(TMPry.ubLogFun, "01-PreCharge Value have been openned!\r\n");
+                // Log_printf(TMPry.ubLogFun, "01-PreCharge Value have been openned!\r\n");
                 Timer6.usPrs_Clean_Timer = 0;
 
                 //【重要警告】此处阻塞延时会卡住整个DEV_TASK，建议后续改造非阻塞状态机
                 do
                 {
                     osDelay(1000);//1000不合适，可以改成100精度更好
-                    Log_printf(TMPry.ubLogFun, "02-PreCharge Value have been openned! times increasing...\r\n");
+                    // Log_printf(TMPry.ubLogFun, "02-PreCharge Value have been openned! times increasing...\r\n");
                 } while(Timer6.usPrs_Clean_Timer < CylPreChg.ucTimeClear * TIMER_1s);
 
-                Log_printf(TMPry.ubLogFun, "03-PreCharge Value have been openned! TimeClear arrived-%d...\r\n", CylPreChg.ucTimeClear);
+                // Log_printf(TMPry.ubLogFun, "03-PreCharge Value have been openned! TimeClear arrived-%d...\r\n", CylPreChg.ucTimeClear);
                 CylDrain.ubDisChargeOffTreat = TRUE;//关闭泄压阀
                 CylPreChg.ubSpFun = FALSE;
             }
@@ -1987,10 +1987,10 @@ void PRS_TASK(void const* argument)
         //==================== 0x72 压力传感器调零 ====================
         if(TPSensor.ubPressSensorZeroTreat)
         {
-            Log_printf(TMPry.ubLogFun, "PressSensorZero ing....0\r\n");
+            // Log_printf(TMPry.ubLogFun, "PressSensorZero ing....0\r\n");
             if(TMPry.OriginPosChk() && TPSensor.PressSensorZero())
             {
-                Log_printf(TMPry.ubLogFun, "PressSensorZero ing....2\r\n");
+                // Log_printf(TMPry.ubLogFun, "PressSensorZero ing....2\r\n");
                 //写入EEPROM 符号、整数、两位小数
                 if(TPSensor.fPress2SensorZero < 0.0f)
                 {
@@ -2064,7 +2064,7 @@ void MYIWDG_TASK(void const* argument)
         );
         if((xEvent & (BIT_TASKALL_EVENT)) == (BIT_TASKALL_EVENT))
         {
-            Log_printf(TMPry.ubLogFun, "IWDG-ALLTASK-RUNNING...\r\n");
+            // Log_printf(TMPry.ubLogFun, "IWDG-ALLTASK-RUNNING...\r\n");
             MyIWDG.FeedDog();
         }
         else

@@ -31,10 +31,6 @@ FanCooling_t  FanCooling =
     CoolingOff  //void (*CoolingOff)(void);           //关闭罐盖冷却电机
 };
 
-/* Private function prototypes------------------------------------------------*/
-
-
-
 /*
     * @name   CoolingOn
     * @brief  打开罐盖冷却电机  PF0
@@ -44,7 +40,6 @@ FanCooling_t  FanCooling =
 static void CoolingOn(void)
 {
     COM_COOLING_ON();
-
 }
 
 /*
@@ -55,9 +50,7 @@ static void CoolingOn(void)
 */
 static void CoolingOff(void)
 {
-
     COM_COOLING_OFF();
-
 }
 /********************************************************
   End Of File

@@ -37,7 +37,7 @@ MyInit_t MyInit =
 */
 static void Peripheral_Set()
 {
-    Log_printf(TMPry.ubLogFun, "*****************TANK-MAX-APP*****************\r\n");
+    // Log_printf(TMPry.ubLogFun, "*****************TANK-MAX-APP*****************\r\n");
 
     Timer6.Timer6_Start_IT();                                           //启动硬件定时器
     //1-CPU运行时间-启动定时器7用于统计CPU运行时间(不需要注释以下一行)

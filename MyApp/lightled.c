@@ -87,20 +87,6 @@ static void RGB(uint8_t ucRed, uint8_t ucGreen, uint8_t ucBlue)
     }
     //DMA模式启动并发送PWM数据
     HAL_TIM_PWM_Start_DMA(&htim4, TIM_CHANNEL_3, LightLed.usLed_buffer, ligNUM);
-
-    //    //打印数组数据，测试用
-    //    Log_printf(TMPry.ubLogFun,"\r\n") ;
-    //    
-    //    if(TMPry.ubLogFun)
-    //    {
-    //        for(usI=0;usI<ligBIT_N*ligBIT_NS;usI++)
-    //        {
-    //            printf("%d-",LightLed.usLed_buffer[usI]) ;
-    //            if( (usI+1)%24==0)
-    //                printf("%d-%d-%d-%d\r\n",ligNUM,ucRed,ucGreen,ucBlue);
-    //        }
-    //    }
-
 }
 
 /*

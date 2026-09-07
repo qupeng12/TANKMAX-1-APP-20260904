@@ -16,9 +16,6 @@
   /* Includes ------------------------------------------------------------------*/
 #include "myapp.h"
 
-/* Private define-------------------------------------------------------------*/
-
-
 /* Private variables----------------------------------------------------------*/
 static ubool_t ChkInOk(void);                         //检测气缸是否缩回达到
 static ubool_t ChkOutOk(void);                        //检测气缸是否伸出达到
@@ -52,7 +49,6 @@ CylRotate_t  CylRotate =
 */
 static ubool_t ChkInOk(void)
 {
-
     if(REGRESS_ACT())//归中罐盖位置传感器为Active   PF9
     {
         CylRotate.ubInOk = TRUE;
@@ -63,7 +59,6 @@ static ubool_t ChkInOk(void)
         CylRotate.ubInOk = FALSE;
         return FALSE;
     }
-
 }
 
 /*
@@ -74,7 +69,6 @@ static ubool_t ChkInOk(void)
 */
 static ubool_t ChkOutOk(void)
 {
-
     if(DIVERSION_ACT())  //转开罐盖位置传感器Active PF8
     {
         CylRotate.ubOutOk = TRUE;
@@ -85,9 +79,7 @@ static ubool_t ChkOutOk(void)
         CylRotate.ubOutOk = FALSE;
         return FALSE;
     }
-
 }
-
 
 /*
     * @name   Diversion
@@ -95,7 +87,6 @@ static ubool_t ChkOutOk(void)
     * @param  None
     * @retval None
     * @note
-
 */
 static ubool_t Diversion(void)
 {
@@ -142,7 +133,6 @@ static ubool_t Diversion(void)
     * @param  None
     * @retval None
     * @note
-
 */
 static ubool_t Regress(void)
 {
@@ -173,16 +163,13 @@ static ubool_t Regress(void)
             osDelay(500);//把HAL_Delay(500)改成阻塞式延时osDelay(500)释放CPU
 
         } while(!CylRotate.ubInOk);
-
         return TRUE;
     }
     else                    //3-不具备指令执行条件
     {
-        //
-    //        Log_printf(TMPry.ubLogFun,"归中罐盖不具备执行条件\r\n");
+        //        Log_printf(TMPry.ubLogFun,"归中罐盖不具备执行条件\r\n");
         return FALSE;
     }
-
 }
 
 /********************************************************
