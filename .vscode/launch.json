@@ -1,0 +1,29 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "cwd": "${workspaceRoot}",
+            "type": "cortex-debug",
+            "request": "launch",
+            "name": "V3.0-HAL-FRAME-PWM-Heating: OpenOCD",
+            "servertype": "openocd",
+            "runToEntryPoint": "main",
+            "executable": "build/Mdigest/Project.axf",
+            "configFiles": [
+                "interface/stlink.cfg",
+                "target/stm32f1x.cfg"
+            ],
+            "loadFiles": [
+                "build/V3.0-HAL-FRAME-PWM-Heating/V3.0-HAL-FRAME-PWM-Heating.hex"
+            ],
+            "symbolFiles": [
+                "build/V3.0-HAL-FRAME-PWM-Heating/V3.0-HAL-FRAME-PWM-Heating.axf"
+            ],
+            "svdFile": ".pack/Keil/STM32F1xx_DFP.2.3.0/SVD/STM32F103xx.svd",
+            "liveWatch": { //必加，用于实时显示liveWatch
+                "enabled": true,
+                "samplesPerSecond": 2
+            }
+        }
+    ]
+}
