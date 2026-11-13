@@ -30,9 +30,7 @@
 //定义结构体类型
 typedef struct
 {
-    uint8_t ucNumOK;                                  //气源正常达到次数
     uint8_t ucNumNG;                                  //气源异常达到次数
-    ubool_t ubNGTreat;                                //FALSE-不需要处理；TRUE-需要处理 低压气源异常
     ubool_t ubEnOn;                                   //FALSE-不满足；TRUE-满足，是否满足开低压气源条件
     ubool_t ubEnOff;                                  //FALSE-不满足；TRUE-满足，是否满足关低压气源条件
     ubool_t ubErr;                                    //FALSE-无故障；TRUE-故障
@@ -42,7 +40,6 @@ typedef struct
     void (*AirPressChk)(void);                        //读取气源状态
     ubool_t(*AirPressOn)(void);                      //打开低压气源
     ubool_t(*AirPressOff)(void);                     //关闭低压气源
-
 } AirPress_t;
 
 /* extern variables-----------------------------------------------------------*/

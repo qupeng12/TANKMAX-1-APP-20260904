@@ -8,12 +8,12 @@
   * @Version        :1.0
   * @Author         :George.Xie.
   * @Date           :2023.06
-  * @note           
-  *                 
-  *                 
+  * @note
+  *
+  *
   ******************************************************************************
   */
-/* Header */
+  /* Header */
 #ifndef __MYINIT_H__
 #define __MYINIT_H__
 
@@ -25,6 +25,7 @@ typedef struct
 
 /* extern variables-----------------------------------------------------------*/
 extern MyInit_t  MyInit;
+void DWT_Delay_us(uint32_t us);
 /* extern function prototypes-------------------------------------------------*/
 
 #endif

@@ -39,13 +39,13 @@ typedef struct
 {
     ubool_t ubComOpen;                         //打开泄压条件
     ubool_t ubComClose;                        //关闭泄压条件
-    ubool_t ubOpenOk;                          //气缸打开达到
-    ubool_t ubCloseOk;                         //气缸关闭达到
+    ubool_t ubOpenOk;                          //气缸打开达到，传感器状态
+    ubool_t ubCloseOk;                         //气缸关闭达到，传感器状态
     uint8_t ucErr;                             //打开泄压阀故障标志：0-无故障 1-In故障 2-Out故障
     ubool_t ubErrPrs;                          //流程泄压故障标志：FALSE-无故障；TRUE-泄压流程超时故障
     ubool_t ubAlarmPrs;                        //异常开罐标志，在流程泄压过程中，压力达到安全阀值后，超过3min，激活标志;FALSE-未超时 ；TRUE-超时
-    ubool_t ubValveDisOn;                      //FALSE-未激活；TRUE-激活
-    ubool_t ubValveDisOff;                     //FALSE-未激活；TRUE-激活
+    ubool_t ubValveDisOn;                      //FALSE-未激活；TRUE-激活，电磁阀状态
+    ubool_t ubValveDisOff;                     //FALSE-未激活；TRUE-激活，电磁阀状态
     ubool_t ubDisChargeOnTreat;                //打开泄压阀指令 需要处理
     ubool_t ubDisChargeOffTreat;               //关闭泄压阀指令 需要处理
     ubool_t ubDisChargePrsTreat;               //泄压流程指令 需要处理

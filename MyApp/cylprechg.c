@@ -123,7 +123,7 @@ static ubool_t PreChargeOn(void)
             if(Timer6.usCyl_Prechg_Timer > TIMER_10s) //超时
             {
                 CylPreChg.ucErr = 1;                        //气缸打开故障
-                //                Log_printf(TMPry.ubLogFun,"打开预加压阀未到达\r\n");
+                Log_printf(TMPry.ubLogFun, "打开预加压阀未到达\r\n");
                 break;
             }
             osDelay(1000);//把HAL_Delay(1000)改成阻塞式延时osDelay(1000)释放CPU
@@ -133,7 +133,7 @@ static ubool_t PreChargeOn(void)
     }
     else
     {
-        //        Log_printf(TMPry.ubLogFun,"打开预加压阀：不具备执行条件！\r\n");
+        Log_printf(TMPry.ubLogFun, "打开预加压阀：不具备执行条件！\r\n");
         return FALSE;
     }
 }
@@ -167,7 +167,7 @@ static ubool_t PreChargeOff(void)
             if(Timer6.usCyl_Prechg_Timer > TIMER_10s) //超时
             {
                 CylPreChg.ucErr = 2;                        //气缸关闭故障
-                //                Log_printf(TMPry.ubLogFun,"关闭预加压阀未到达\r\n");
+                Log_printf(TMPry.ubLogFun, "关闭预加压阀未到达\r\n");
                 break;
             }
             osDelay(1000);//把HAL_Delay(1000)改成阻塞式延时osDelay(1000)释放CPU
@@ -206,14 +206,14 @@ static ubool_t PreChargePrs(void)
         {
             //打开预加压阀开始加压
             CylPreChg.PreChargeOn();
-            Log_printf(TMPry.ubLogFun, "PreCharge_On_ing\r\n");
+            //Log_printf(TMPry.ubLogFun, "PreCharge_On_ing\r\n");
             if(Timer6.usPrs_Prechg_Timer > CylPreChg.usTimeOut * TIMER_1s) //超时 预加压超时设定值*1秒
             {
                 CylPreChg.ubErrPrs = TRUE;                         //预加压超时，有故障
-                //                Log_printf(TMPry.ubLogFun,"预加压超时！\r\n");
+                Log_printf(TMPry.ubLogFun, "预加压超时！\r\n");
                 break;
             }
-            Log_printf(TMPry.ubLogFun, "Pressure-Current：%d ;Pressure-Target:%d;Time：%d\r\n", (uint16_t)(CylPreChg.fCurPress * 10), CylPreChg.usTarPress + prePRESSCON, (uint16_t)(Timer6.usPrs_Prechg_Timer / TIMER_1s));
+            //Log_printf(TMPry.ubLogFun, "Pressure-Current：%d ;Pressure-Target:%d;Time：%d\r\n", (uint16_t)(CylPreChg.fCurPress * 10), CylPreChg.usTarPress + prePRESSCON, (uint16_t)(Timer6.usPrs_Prechg_Timer / TIMER_1s));
             osDelay(1000);//把HAL_Delay(1000)改成阻塞式延时osDelay(1000)释放CPU
         } while(((uint16_t)(CylPreChg.fCurPress * 10) < (CylPreChg.usTarPress + prePRESSCON)) && CylPreChg.ubFlag);
         //维持预加压流程条件 1 且 2           [3.预加压超时直接退出]
@@ -230,7 +230,7 @@ static ubool_t PreChargePrs(void)
     }
     else
     {
-        //        Log_printf(TMPry.ubLogFun,"打开预加压阀：不具备执行条件！\r\n");
+        Log_printf(TMPry.ubLogFun, "打开预加压阀：不具备执行条件！\r\n");
         return FALSE;
     }
 }

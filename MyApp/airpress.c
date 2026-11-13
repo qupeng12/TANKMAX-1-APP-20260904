@@ -27,9 +27,7 @@ static ubool_t AirPressOff(void);                       //关闭低压气源总阀
 
 AirPress_t  AirPress =
 {
-    0,          //uint8_t ucNumOK;                                  //气源正常达到次数
     0,          //uint8_t ucNumNG;                                  //气源异常达到次数
-    FALSE,      //ubool_t ubNGTreat;                                //FALSE-不需要处理；TRUE-需要处理 低压气源异常
     FALSE,      //ubool_t ubEnOn;                                   //无故障时为true
     FALSE,      //ubool_t ubEnOff;                                  //FALSE-不满足；TRUE-满足
     FALSE,      //ubool_t ubErr;                                    //检测低压气源，FALSE-无故障；TRUE-故障

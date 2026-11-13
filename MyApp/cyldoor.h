@@ -36,11 +36,11 @@ typedef struct
 {
     ubool_t ubComIn;                          //气缸可缩回条件(关门指令)
     ubool_t ubComOut;                         //气缸可伸出条件（开门指令）
-    ubool_t ubInOk;                           //气缸缩回达到（关门位置到达）
-    ubool_t ubOutOk;                          //气缸可伸出达到（开门位置到达）
+    ubool_t ubInOk;                           //气缸缩回达到（关门位置到达），传感器状态
+    ubool_t ubOutOk;                          //气缸可伸出达到（开门位置到达），传感器状态
     uint8_t ucErr;                            //气缸故障0-无故障 1-In故障 2-Out故障
-    ubool_t ubValveOpen;                      //FALSE-未激活；TRUE-激活
-    ubool_t ubValveClose;                     //FALSE-未激活；TRUE-激活
+    ubool_t ubValveOpen;                      //FALSE-未激活；TRUE-激活，电磁阀状态
+    ubool_t ubValveClose;                     //FALSE-未激活；TRUE-激活，电磁阀状态
     ubool_t ubOpenTreat;                      //开门指令 需要处理
     ubool_t ubCloseTreat;                     //关门指令 需要处理
     ubool_t(*ChkInOk)(void);                 //检测气缸缩回是否达到

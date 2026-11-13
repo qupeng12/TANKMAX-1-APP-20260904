@@ -35,22 +35,7 @@
 
 /* Private define ------------------------------------------------------------*/
 /* USER CODE BEGIN PD */
-//CPU运行时间-在freertos.c中，声明外部变量ulCPU_RunTime（如不需要注释以下一行）
-//extern uint32_t ulCPU_RunTime;                    //main.c里面定义了CPU的运行时间变量
 
-//定义事件组用于独立看门够监控每个任务 (HMI PRS这两个任务无法监控，因为时间太长)
-
-#define BIT_EMSTOPTASK01_EVENT      (EventBits_t)(0x0001 << 0) //设置事件掩码位1
-#define BIT_TPMTASK02_EVENT         (EventBits_t)(0x0001 << 1) //设置事件掩码位2
-#define BIT_CHKTASK03_EVENT         (EventBits_t)(0x0001 << 2) //设置事件掩码位3
-#define BIT_HEATTASK04_EVENT        (EventBits_t)(0x0001 << 3) //设置事件掩码位4
-#define BIT_STATASK05_EVENT         (EventBits_t)(0x0001 << 4) //设置事件掩码位5
-#define BIT_FTHTASK06_EVENT         (EventBits_t)(0x0001 << 5) //设置事件掩码位6
-#define BIT_MOVETASK07_EVENT        (EventBits_t)(0x0001 << 6) //设置事件掩码位7
-#define BIT_LED0TASK08_EVENT        (EventBits_t)(0x0001 << 7) //设置事件掩码位8
-#define BIT_DEVTASK09_EVENT         (EventBits_t)(0x0001 << 8) //设置事件掩码位9
-#define BIT_LIGHTTASK10_EVENT       (EventBits_t)(0x0001 << 9) //设置事件掩码位10
-#define BIT_TASKALL_EVENT           (BIT_EMSTOPTASK01_EVENT | BIT_TPMTASK02_EVENT | BIT_CHKTASK03_EVENT | BIT_HEATTASK04_EVENT | BIT_STATASK05_EVENT | BIT_FTHTASK06_EVENT | BIT_MOVETASK07_EVENT | BIT_LED0TASK08_EVENT | BIT_DEVTASK09_EVENT | BIT_LIGHTTASK10_EVENT)
 /* USER CODE END PD */
 
 /* Private macro -------------------------------------------------------------*/
@@ -62,6 +47,8 @@
 /* USER CODE BEGIN Variables */
 //定义事件组，用于看门狗监控任务去监控其它任务
 EventGroupHandle_t MyEvent01Handle = NULL;
+EventGroupHandle_t MyEvent02Handle = NULL;
+EventGroupHandle_t MyEvent03Handle = NULL;
 /* USER CODE END Variables */
 osThreadId LED0Handle;
 osThreadId HMIHandle;
@@ -77,22 +64,21 @@ osThreadId DEVHandle;
 osThreadId CHKHandle;
 osThreadId PRSHandle;
 osThreadId MYIWDGHandle;
-osTimerId MyTimer_TPMHandle;
+osThreadId BUZZERHandle;
 osTimerId MyTimer_FTHHandle;
 osTimerId MyTimer_STAHandle;
 osMutexId MutexSendArrHandle;
 osSemaphoreId hmiBinarySemHandle;
-osSemaphoreId tpmBinarySemHandle;
 
 /* Private function prototypes -----------------------------------------------*/
 /* USER CODE BEGIN FunctionPrototypes */
 
 /* USER CODE END FunctionPrototypes */
 
-void LED0_Task(void const* argument);   //LED心跳
-void HMI_TASK(void const* argument);    //串口接收数据处理
-void CPUINFO_TASK(void const* argument);//CPU运行时间
-void TPM_TASK(void const* argument);    //测量温度和压力
+void LED0_Task(void const* argument);
+void HMI_TASK(void const* argument);
+void CPUINFO_TASK(void const* argument);
+void TPM_TASK(void const* argument);
 void HEAT_TASK(void const* argument);
 void STA_TASK(void const* argument);
 void LIGHT_TASK(void const* argument);
@@ -103,7 +89,7 @@ void DEV_TASK(void const* argument);
 void CHK_TASK(void const* argument);
 void PRS_TASK(void const* argument);
 void MYIWDG_TASK(void const* argument);
-void vMyTimer_TPM_CallBack(void const* argument);
+void BUZZER_TASK(void const* argument);
 void vMyTimer_FTH_Callback(void const* argument);
 void vMyTimer_STA_Callback(void const* argument);
 
@@ -148,57 +134,49 @@ void vApplicationGetTimerTaskMemory(StaticTask_t** ppxTimerTaskTCBBuffer, StackT
   */
 void MX_FREERTOS_Init(void) {
     /* USER CODE BEGIN Init */
-    //创建事件组
+                  //创建事件组
     MyEvent01Handle = xEventGroupCreate();
-    // if(MyEvent01Handle == NULL)
-    //     Log_printf(TMPry.ubLogFun, "EventGroup have been created unsuccessfully\r\n\r\n");
-    // else
-    //     Log_printf(TMPry.ubLogFun, "EventGroup have been created successfully\r\n\r\n");
+    MyEvent02Handle = xEventGroupCreate();
+    MyEvent03Handle = xEventGroupCreate();
     /* USER CODE END Init */
-    /* USER CODE BEGIN RTOS_MUTEX */
+    /* Create the mutex(es) */
+    /* definition and creation of MutexSendArr */
     osMutexDef(MutexSendArr);
     MutexSendArrHandle = osMutexCreate(osMutex(MutexSendArr));
+
+    /* USER CODE BEGIN RTOS_MUTEX */
+
     /* USER CODE END RTOS_MUTEX */
+
+    /* Create the semaphores(s) */
     /* definition and creation of hmiBinarySem */
     osSemaphoreDef(hmiBinarySem);
     hmiBinarySemHandle = osSemaphoreCreate(osSemaphore(hmiBinarySem), 1);
-    /* definition and creation of tpmBinarySem */
-    osSemaphoreDef(tpmBinarySem);
-    tpmBinarySemHandle = osSemaphoreCreate(osSemaphore(tpmBinarySem), 1);
+
     /* USER CODE BEGIN RTOS_SEMAPHORES */
-    /* add semaphores, ... */
-      //STM32CubeMX生成的FreeRTOS代码创建的二值信号量时，默认为1，意思是创建成功后立即释放了一次二值信号量，这里赋值0，此处获取一次，避免误同步
+                  /* add semaphores, ... */
+              //STM32CubeMX生成的FreeRTOS代码创建的二值信号量时，默认为1，意思是创建成功后立即释放了一次二值信号量，这里赋值0，此处获取一次，避免误同步
     xSemaphoreTake(hmiBinarySemHandle, 0);
-    xSemaphoreTake(tpmBinarySemHandle, 0);
 
     /* USER CODE END RTOS_SEMAPHORES */
+
     /* Create the timer(s) */
-    /* definition and creation of MyTimer_TPM */
-    osTimerDef(MyTimer_TPM, vMyTimer_TPM_CallBack);
-    MyTimer_TPMHandle = osTimerCreate(osTimer(MyTimer_TPM), osTimerPeriodic, NULL);
     /* definition and creation of MyTimer_FTH */
     osTimerDef(MyTimer_FTH, vMyTimer_FTH_Callback);
     MyTimer_FTHHandle = osTimerCreate(osTimer(MyTimer_FTH), osTimerPeriodic, NULL);
+
     /* definition and creation of MyTimer_STA */
     osTimerDef(MyTimer_STA, vMyTimer_STA_Callback);
     MyTimer_STAHandle = osTimerCreate(osTimer(MyTimer_STA), osTimerPeriodic, NULL);
+
     /* USER CODE BEGIN RTOS_TIMERS */
-      //1-启动TPM软件定时器，温度和压力测量
-    if(MyTimer_TPMHandle != NULL)
-    {
-        xTimerChangePeriod(MyTimer_TPMHandle, 1000, 0);
-        if(xTimerStart(MyTimer_TPMHandle, 0) == pdPASS)
-        {
-            Log_printf(TMPry.ubLogFun, "Timer of TPM start！\r\n");
-        }
-    }
-    //1-启动FTH软件定时器，水流量和温湿度测量
+            //1-启动FTH软件定时器，水流量和温湿度测量
     if(MyTimer_FTHHandle != NULL)
     {
         xTimerChangePeriod(MyTimer_FTHHandle, 3000, 0);
         if(xTimerStart(MyTimer_FTHHandle, 0) == pdPASS)
         {
-            Log_printf(TMPry.ubLogFun, "Timer of FTH start！\r\n");
+            Log_printf(TMPry.ubLogFun, "Timer of FTH start\r\n");
         }
     }
     //1-启动STA软件定时器，仪器状态刷新
@@ -207,59 +185,80 @@ void MX_FREERTOS_Init(void) {
         xTimerChangePeriod(MyTimer_STAHandle, 1000, 0);
         if(xTimerStart(MyTimer_STAHandle, 0) == pdPASS)
         {
-            Log_printf(TMPry.ubLogFun, "Timer of STA start！\r\n");
+            Log_printf(TMPry.ubLogFun, "Timer of STA start\r\n");
         }
     }
     /* USER CODE END RTOS_TIMERS */
+
     /* USER CODE BEGIN RTOS_QUEUES */
 
     /* USER CODE END RTOS_QUEUES */
+
     /* Create the thread(s) */
     /* definition and creation of LED0 */
-    osThreadDef(LED0, LED0_Task, osPriorityLow, 0, 128);    //优先级-1  +3
+    osThreadDef(LED0, LED0_Task, osPriorityBelowNormal, 0, 128);
     LED0Handle = osThreadCreate(osThread(LED0), NULL);
+
     /* definition and creation of HMI */
-    osThreadDef(HMI, HMI_TASK, osPriorityHigh, 0, 256);             //优先级2  +3
+    osThreadDef(HMI, HMI_TASK, osPriorityHigh, 0, 256);
     HMIHandle = osThreadCreate(osThread(HMI), NULL);
+
     /* definition and creation of CPUINFO */
-    osThreadDef(CPUINFO, CPUINFO_TASK, osPriorityLow, 0, 512);    //优先级-1  +3
+    osThreadDef(CPUINFO, CPUINFO_TASK, osPriorityBelowNormal, 0, 512);
     CPUINFOHandle = osThreadCreate(osThread(CPUINFO), NULL);
+
     /* definition and creation of TPM */
-    osThreadDef(TPM, TPM_TASK, osPriorityAboveNormal, 0, 384);//软件定时器控制      //优先级1  +3
+    osThreadDef(TPM, TPM_TASK, osPriorityAboveNormal, 0, 384);
     TPMHandle = osThreadCreate(osThread(TPM), NULL);
+
     /* definition and creation of HEAT */
-    osThreadDef(HEAT, HEAT_TASK, osPriorityNormal, 0, 384);         //优先级0  +3
+    osThreadDef(HEAT, HEAT_TASK, osPriorityNormal, 0, 384);
     HEATHandle = osThreadCreate(osThread(HEAT), NULL);
+
     /* definition and creation of STA */
-    osThreadDef(STA, STA_TASK, osPriorityBelowNormal, 0, 256);//软件定时器控制           //优先级0  +3
+    osThreadDef(STA, STA_TASK, osPriorityNormal, 0, 256);
     STAHandle = osThreadCreate(osThread(STA), NULL);
+
     /* definition and creation of LIGHT */
-    osThreadDef(LIGHT, LIGHT_TASK, osPriorityBelowNormal, 0, 256);          //优先级-2  +3
+    osThreadDef(LIGHT, LIGHT_TASK, osPriorityLow, 0, 256);
     LIGHTHandle = osThreadCreate(osThread(LIGHT), NULL);
+
     /* definition and creation of EMSTOP */
-    osThreadDef(EMSTOP, EMSTOP_TASK, osPriorityHigh, 0, 128);       //优先级2  +3
+    osThreadDef(EMSTOP, EMSTOP_TASK, osPriorityHigh, 0, 128);
     EMSTOPHandle = osThreadCreate(osThread(EMSTOP), NULL);
+
     /* definition and creation of FTH */
-    osThreadDef(FTH, FTH_TASK, osPriorityBelowNormal, 0, 256);//软件定时器控制           //优先级0  +3
+    osThreadDef(FTH, FTH_TASK, osPriorityNormal, 0, 256);
     FTHHandle = osThreadCreate(osThread(FTH), NULL);
+
     /* definition and creation of MOVE */
-    osThreadDef(MOVE, MOVE_TASK, osPriorityNormal, 0, 256);         //优先级0  +3
+    osThreadDef(MOVE, MOVE_TASK, osPriorityNormal, 0, 256);
     MOVEHandle = osThreadCreate(osThread(MOVE), NULL);
+
     /* definition and creation of DEV */
-    osThreadDef(DEV, DEV_TASK, osPriorityAboveNormal, 0, 256);      //优先级-1  +3
+    osThreadDef(DEV, DEV_TASK, osPriorityBelowNormal, 0, 256);
     DEVHandle = osThreadCreate(osThread(DEV), NULL);
+
     /* definition and creation of CHK */
-    osThreadDef(CHK, CHK_TASK, osPriorityNormal, 0, 256);      //优先级1  +3
+    osThreadDef(CHK, CHK_TASK, osPriorityAboveNormal, 0, 256);
     CHKHandle = osThreadCreate(osThread(CHK), NULL);
+
     /* definition and creation of PRS */
-    osThreadDef(PRS, PRS_TASK, osPriorityAboveNormal, 0, 256);               //优先级-2  +3
+    osThreadDef(PRS, PRS_TASK, osPriorityLow, 0, 256);
     PRSHandle = osThreadCreate(osThread(PRS), NULL);
+
     /* definition and creation of MYIWDG */
-    osThreadDef(MYIWDG, MYIWDG_TASK, osPriorityRealtime, 0, 128);    //优先级3  +3
+    osThreadDef(MYIWDG, MYIWDG_TASK, osPriorityRealtime, 0, 128);
     MYIWDGHandle = osThreadCreate(osThread(MYIWDG), NULL);
+
+    /* definition and creation of BUZZER */
+    osThreadDef(BUZZER, BUZZER_TASK, osPriorityHigh, 0, 128);
+    BUZZERHandle = osThreadCreate(osThread(BUZZER), NULL);
+
     /* USER CODE BEGIN RTOS_THREADS */
-    /* add threads, ... */
+                  /* add threads, ... */
     /* USER CODE END RTOS_THREADS */
+
 }
 
 /* USER CODE BEGIN Header_LED0_Task */
@@ -283,7 +282,7 @@ static void SendHmiMsg(uint16_t usBit, uint8_t ucCmd, uint16_t usData)
 void LED0_Task(void const* argument)
 {
     /* USER CODE BEGIN LED0_Task */
-    /* Infinite loop */
+                  /* Infinite loop */
     for(;;)
     {
         osDelay(1000);
@@ -333,26 +332,22 @@ void HMI_TASK(void const* argument)
 void CPUINFO_TASK(void const* argument)
 {
     /* USER CODE BEGIN CPUINFO_TASK */
-      //6-CPU运行时间-创建数组（如不需要注释以下一行）
-  //    uint8_t CPU_RunInfo[1000];  //保存任务运行时间信息
+        //6-CPU运行时间-需要修改FreeRTOSConfig.h文件，main.c文件
+    char CPU_RunInfo[1000];  //保存任务运行时间信息
     /* Infinite loop */
     for(;;)
     {
-        //6-CPU运行时间-打印结果（如不需要注释以下代码）
-//        vTaskList((char*)&CPU_RunInfo);
-//        Log_printf(TMPry.ubLogFun,"---------------------------------\r\n");
-//        Log_printf(TMPry.ubLogFun,"TaskName               Status      Priority   RemainingStack       TaskId\r\n");
-//        Log_printf(TMPry.ubLogFun,"%s",CPU_RunInfo);
-//        Log_printf(TMPry.ubLogFun,"---------------------------------\r\n");
-//        
-//        vTaskGetRunTimeStats((char*)&CPU_RunInfo);
-//        Log_printf(TMPry.ubLogFun,"---------------------------------\r\n");
-//        Log_printf(TMPry.ubLogFun,"TaskName                 RunningCounting        UtilizationRate\r\n");
-//        Log_printf(TMPry.ubLogFun,"%s",CPU_RunInfo);
-//        Log_printf(TMPry.ubLogFun,"---------------------------------\r\n");
-//        
-//        osDelay(5000);
-        osDelay(500);
+        // 6 - CPU运行时间 - 打印结果（如不需要注释以下代码）
+        vTaskList((char*)&CPU_RunInfo);
+        Log_printf(TMPry.ubLogFun, "TaskName               Status      Priority   RemainingStack       TaskId\r\n");
+        Log_printf(TMPry.ubLogFun, "%s", CPU_RunInfo);
+        Log_printf(TMPry.ubLogFun, "---------------------------------\r\n");
+
+        vTaskGetRunTimeStats((char*)&CPU_RunInfo);
+        Log_printf(TMPry.ubLogFun, "TaskName                 RunningCounting        UtilizationRate\r\n");
+        Log_printf(TMPry.ubLogFun, "%s", CPU_RunInfo);
+        Log_printf(TMPry.ubLogFun, "---------------------------------\r\n");
+        osDelay(1500);
     }
     /* USER CODE END CPUINFO_TASK */
 }
@@ -364,10 +359,10 @@ void CPUINFO_TASK(void const* argument)
 * @retval None
 */
 /* USER CODE END Header_TPM_TASK */
-void TPM_TASK(void const* argument) //测量温度和压力、各个故障检测
+void TPM_TASK(void const* argument)
 {
     /* USER CODE BEGIN TPM_TASK */
-     //故障间隔上报计数器
+            //故障间隔上报计数器
     uint16_t usCntTempOver = 0;         //温度极限超限
     uint16_t usCntTempSensorErr = 0;    //温度传感器异常
     uint16_t usCntPressSensorErr = 0;   //压力传感器异常
@@ -382,18 +377,18 @@ void TPM_TASK(void const* argument) //测量温度和压力、各个故障检测
     /* Infinite loop */
     for(;;)
     {
-        //等待软件定时器1000ms通知，1秒执行一次采集
-        ulTaskNotifyTake(pdTRUE, portMAX_DELAY);
-        TPSensor.Measure(); //测量温度和压力
-
+        xEventGroupWaitBits(
+            MyEvent02Handle,   //事件句柄
+            BIT_TPM_EVENT, //事件
+            pdTRUE,            //退出时清除事件位
+            pdTRUE,            //"逻辑与" - 满足所有事件
+            portMAX_DELAY       //等待时间
+        );
         //主动上报机器参数
         if(TMPry.ubPost)
         {
             SendHmiMsg(hmiPOSTPARASBIT1, 0x1F, 0x0000);
         }
-
-        //================【修复原BUG】普通任务禁止使用FromISR API================
-        xSemaphoreGive(tpmBinarySemHandle);
 
         /********************************************1-预测压力计算********************************************/
         if(Magnetron.usTarTemp > TPSensor.usTempStartCalculate && (uint16_t)TPSensor.fTempLiq2 > TPSensor.usTempStartDetect)
@@ -469,10 +464,8 @@ void TPM_TASK(void const* argument) //测量温度和压力、各个故障检测
         /********************************************5-水流量故障检测********************************************/
         if(FlowSensor.ubLowTreat)        //水流量不足
         {
-            // Log_printf(TMPry.ubLogFun, "Cooling Low Counting：%d\r\n", FlowSensor.ucNum2Low);
             if(FlowSensor.ucNum2Low == 0)
             {
-                // Log_printf(TMPry.ubLogFun, "Cooling Low Error!\r\n");
                 SldRelay.WavePowerOff();//1.停止微波电源
                 SendHmiMsg(hmiPOSTALARMBIT1, 0x0C, (uint16_t)(hmiECCOOLRATELOW << 8 | hmiECFAULT0));
                 FlowSensor.ucNumLow = 0;
@@ -620,10 +613,9 @@ void TPM_TASK(void const* argument) //测量温度和压力、各个故障检测
         }
 
         /********************************************14-低压气源异常********************************************/
-        if(AirPress.ubNGTreat && AirPress.ubErr)
+        if(AirPress.ubErr)
         {
             SendHmiMsg(hmiPOSTALARMBIT1, 0x0C, (uint16_t)(hmiECPRESSNG << 8 | hmiECFAULT0));
-            AirPress.ubNGTreat = FALSE;
         }
 
         /********************************************15-风机异常********************************************/
@@ -708,12 +700,16 @@ void HEAT_TASK(void const* argument)
     /* USER CODE BEGIN HEAT_TASK */
     uint16_t usCntDoorAlarm = 0;    //加热过程舱门打开警告上报计数器
     BaseType_t xResult;
-
     /* Infinite loop */
     for(;;)
     {
-        //等待温压采集完成信号量
-        xResult = xSemaphoreTake(tpmBinarySemHandle, portMAX_DELAY);
+        xEventGroupWaitBits(
+            MyEvent02Handle,   //事件句柄
+            BIT_HEAT_EVENT, //事件
+            pdTRUE,            //退出时清除事件位
+            pdTRUE,            //"逻辑与" - 满足所有事件
+            portMAX_DELAY       //等待时间
+        );
 
         //同步最新温压数据
         CylPreChg.fCurPress = TPSensor.fPress2;//赋值当前压力
@@ -742,7 +738,6 @@ void HEAT_TASK(void const* argument)
                     if(!Magnetron.ubEnFlag)
                     {
                         Timer6.ulPrs_Heat_Timer = 0;
-                        // Log_printf(TMPry.ubLogFun, "Timer of heating time is reseted:%d\r\n", Timer6.ulPrs_Heat_Timer);
                     }
                     Magnetron.ubEnFlag = TRUE;//给持续加热标志置1
                     SendHmiMsg(hmiHEATONBIT1, 0x0B, 0x0000);
@@ -770,7 +765,7 @@ void HEAT_TASK(void const* argument)
                     TMPry.ubAliveHeat = FALSE;
                 }
                 Magnetron.HeatOn(); //开始PID调节
-                // Log_printf(TMPry.ubLogFun, "Timer of heating:%d s ---Setting:%d s ---Times:%d\r\n", (uint16_t)(Timer6.ulPrs_Heat_Timer / TIMER_1s), Magnetron.usHeatTimeLimitPara * 60, Magnetron.usHTime);
+                Log_printf(TMPry.ubLogFun, "Timer of heating:%d s ---Setting:%d s ---Times:%d\r\n", (uint16_t)(Timer6.ulPrs_Heat_Timer / TIMER_1s), Magnetron.usHeatTimeLimitPara * 60, Magnetron.usHTime);
             }
             else
             {
@@ -831,8 +826,6 @@ void HEAT_TASK(void const* argument)
             if(Timer6.ulPrs_Heat_Timer >= Magnetron.usHeatTimeLimitPara * TIMER_1min)
             {
                 SldRelay.WavePowerOff();
-                // Log_printf(TMPry.ubLogFun, "Heatting time over---setting:%d---value:%d\r\n",
-                // Magnetron.usHeatTimeLimitPara, (uint16_t)(Timer6.ulPrs_Heat_Timer / TIMER_1min));
                 SendHmiMsg(hmiPOSTALARMBIT1, 0x0C, (uint16_t)(hmiECHEATTIMEOVER << 8 | hmiECFAULT1));
                 Magnetron.ucMRun = 0;
                 Magnetron.ubEnFlag = FALSE;
@@ -880,10 +873,11 @@ void STA_TASK(void const* argument)
     {
         //3-获取任务通知(间隔1000ms软件定时器MyTimer_STA会发送一次任务通知
         ulTaskNotifyTake(pdTRUE, portMAX_DELAY);//第一各参数设置为pdTRUE时，其作用与二值信号量是一样的
-        TMPry.Update();                     //刷新
-        osDelay(10);
+        TMPry.Update();                     //刷新温压、流量、温湿度、舱门、气源、风机等传感器数据
+        TPSensor.Measure();                 //刷新温度和压力传感器数据
         //设置事件标志
         xEventGroupSetBits(MyEvent01Handle, BIT_STATASK05_EVENT);
+        xEventGroupSetBits(MyEvent02Handle, BIT_TPH_EVENT);
     }
     /* USER CODE END STA_TASK */
 }
@@ -898,7 +892,7 @@ void STA_TASK(void const* argument)
 void LIGHT_TASK(void const* argument)
 {
     /* USER CODE BEGIN LIGHT_TASK */
-    /* Infinite loop */
+                  /* Infinite loop */
     for(;;)
     {
         switch(LightLed.ucColor)
@@ -934,6 +928,7 @@ void LIGHT_TASK(void const* argument)
     }
     /* USER CODE END LIGHT_TASK */
 }
+
 /* USER CODE BEGIN Header_EMSTOP_TASK */
 /**
 * @brief Function implementing the EMSTOP thread.
@@ -944,7 +939,7 @@ void LIGHT_TASK(void const* argument)
 void EMSTOP_TASK(void const* argument)
 {
     /* USER CODE BEGIN EMSTOP_TASK */
-        /* Infinite loop */
+                      /* Infinite loop */
     for(;;)
     {
         if(EmStop.ubErr) //急停按钮按下
@@ -981,11 +976,10 @@ void EMSTOP_TASK(void const* argument)
 * @retval None
 */
 /* USER CODE END Header_FTH_TASK */
-void FTH_TASK(void const* argument)//3S
+void FTH_TASK(void const* argument)
 {
     /* USER CODE BEGIN FTH_TASK */
-
-    /* Infinite loop */
+                  /* Infinite loop */
     for(;;)
     {
         //3-获取任务通知(间隔3000ms软件定时器MyTimer_FTH会发送一次任务通知即间隔3000ms测量一次冷却水流量及温湿度)
@@ -1766,17 +1760,17 @@ void DEV_TASK(void const* argument)
             if(CylPreChg.ubValvePreOn && CylPreChg.ChkOpenOk())
             {
                 ubOneOpen = FALSE;
-                // Log_printf(TMPry.ubLogFun, "01-PreCharge Value have been openned!\r\n");
+                Log_printf(TMPry.ubLogFun, "01-PreCharge Value have been openned!\r\n");
                 Timer6.usPrs_Clean_Timer = 0;
 
                 //【重要警告】此处阻塞延时会卡住整个DEV_TASK，建议后续改造非阻塞状态机
                 do
                 {
                     osDelay(1000);//1000不合适，可以改成100精度更好
-                    // Log_printf(TMPry.ubLogFun, "02-PreCharge Value have been openned! times increasing...\r\n");
+                    Log_printf(TMPry.ubLogFun, "02-PreCharge Value have been openned! times increasing...\r\n");
                 } while(Timer6.usPrs_Clean_Timer < CylPreChg.ucTimeClear * TIMER_1s);
 
-                // Log_printf(TMPry.ubLogFun, "03-PreCharge Value have been openned! TimeClear arrived-%d...\r\n", CylPreChg.ucTimeClear);
+                Log_printf(TMPry.ubLogFun, "03-PreCharge Value have been openned! TimeClear arrived-%d...\r\n", CylPreChg.ucTimeClear);
                 CylDrain.ubDisChargeOffTreat = TRUE;//关闭泄压阀
                 CylPreChg.ubSpFun = FALSE;
             }
@@ -1987,10 +1981,10 @@ void PRS_TASK(void const* argument)
         //==================== 0x72 压力传感器调零 ====================
         if(TPSensor.ubPressSensorZeroTreat)
         {
-            // Log_printf(TMPry.ubLogFun, "PressSensorZero ing....0\r\n");
+            Log_printf(TMPry.ubLogFun, "PressSensorZero ing....0\r\n");
             if(TMPry.OriginPosChk() && TPSensor.PressSensorZero())
             {
-                // Log_printf(TMPry.ubLogFun, "PressSensorZero ing....2\r\n");
+                Log_printf(TMPry.ubLogFun, "PressSensorZero ing....2\r\n");
                 //写入EEPROM 符号、整数、两位小数
                 if(TPSensor.fPress2SensorZero < 0.0f)
                 {
@@ -2064,7 +2058,7 @@ void MYIWDG_TASK(void const* argument)
         );
         if((xEvent & (BIT_TASKALL_EVENT)) == (BIT_TASKALL_EVENT))
         {
-            // Log_printf(TMPry.ubLogFun, "IWDG-ALLTASK-RUNNING...\r\n");
+            Log_printf(TMPry.ubLogFun, "IWDG-ALLTASK-RUNNING...\r\n");
             MyIWDG.FeedDog();
         }
         else
@@ -2074,24 +2068,67 @@ void MYIWDG_TASK(void const* argument)
     /* USER CODE END MYIWDG_TASK */
 }
 
-/* vMyTimer_TPM_CallBack function */
-void vMyTimer_TPM_CallBack(void const* argument)
+/* USER CODE BEGIN Header_BUZZER_TASK */
+/**
+* @brief Function implementing the BUZZER thread.
+* @param argument: Not used
+* @retval None
+*/
+/* USER CODE END Header_BUZZER_TASK */
+void BUZZER_TASK(void const* argument)
 {
-    /* USER CODE BEGIN vMyTimer_TPM_CallBack */
-      //2-编写软件定时器回调函数
-      //校验形参
-    configASSERT(argument);
-    //发送任务通知，开始温度及压力测量
-    xTaskNotifyGive(TPMHandle);
-    /* USER CODE END vMyTimer_TPM_CallBack */
+    /* USER CODE BEGIN BUZZER_TASK */
+    EventBits_t xEvent;
+    /* Infinite loop */
+    for(;;)
+    {
+        xEvent = xEventGroupWaitBits(
+            MyEvent03Handle,   //事件句柄
+            BIT_BUT_CLK_EVENT | BIT_BUT_DCLK_EVENT | BIT_BUT_LCLK_EVENT, //事件
+            pdTRUE,            //退出时清除事件位
+            pdFALSE,            //"逻辑或"
+            portMAX_DELAY       //等待时间
+        );
+        if(xEvent & BIT_BUT_CLK_EVENT)
+        {
+            Buz_Start();   // 响
+            osDelay(200);
+            Buz_Stop();    // 停
+        }
+        else if(xEvent & BIT_BUT_DCLK_EVENT)
+        {
+            Buz_Start();   // 响
+            osDelay(200);
+            Buz_Stop();    // 停
+            osDelay(200);
+            Buz_Start();   // 响
+            osDelay(200);
+            Buz_Stop();    // 停
+        }
+        else if(xEvent & BIT_BUT_LCLK_EVENT)
+        {
+            Buz_Start();   // 响
+            osDelay(200);
+            Buz_Stop();    // 停
+            osDelay(200);
+            Buz_Start();   // 响
+            osDelay(200);
+            Buz_Stop();    // 停
+            osDelay(200);
+            Buz_Start();   // 响
+            osDelay(200);
+            Buz_Stop();    // 停
+        }
+    }
+    /* USER CODE END BUZZER_TASK */
 }
 
 /* vMyTimer_FTH_Callback function */
 void vMyTimer_FTH_Callback(void const* argument)
 {
     /* USER CODE BEGIN vMyTimer_FTH_Callback */
-      //2-编写软件定时器回调函数
-      //校验形参
+                    //2-编写软件定时器回调函数
+                    //校验形参
     configASSERT(argument);
     //发送任务通知，开始冷却水流量及温湿度测量
     xTaskNotifyGive(FTHHandle);
@@ -2102,8 +2139,8 @@ void vMyTimer_FTH_Callback(void const* argument)
 void vMyTimer_STA_Callback(void const* argument)
 {
     /* USER CODE BEGIN vMyTimer_STA_Callback */
-      //2-编写软件定时器回调函数
-      //校验形参
+                    //2-编写软件定时器回调函数
+                    //校验形参
     configASSERT(argument);
     //发送任务通知，开始仪器状态刷新
     xTaskNotifyGive(STAHandle);

@@ -7,7 +7,7 @@
     "buildMode": "fast|multhread",
     "showRepathOnLog": true,
     "threadNum": 12,
-    "rootDir": "c:\\Users\\Administrator\\Desktop\\TANKMAX\\Improved-Code\\1-APP-20260904",
+    "rootDir": "c:\\Users\\Administrator\\Desktop\\TANKMAX\\Improved-Code\\1-APP-20261110",
     "dumpPath": "build\\V3.0-HAL-FRAME-PWM-Heating",
     "outDir": "build\\V3.0-HAL-FRAME-PWM-Heating",
     "ram": 65536,
@@ -75,6 +75,7 @@
         "Middlewares/Third_Party/FreeRTOS/Source/timers.c",
         "MyApp/airpress.c",
         "MyApp/at24.c",
+        "MyApp/bsp_buz.c",
         "MyApp/callback.c",
         "MyApp/cylclamp.c",
         "MyApp/cyldoor.c",
@@ -92,6 +93,7 @@
         "MyApp/i2cat.c",
         "MyApp/i2cth.c",
         "MyApp/isensor.c",
+        "MyApp/key.c",
         "MyApp/led.c",
         "MyApp/lightled.c",
         "MyApp/magnetron.c",
@@ -134,22 +136,22 @@
             ],
             "output-format": "elf",
             "link-scatter": [
-                "c:/Users/Administrator/Desktop/TANKMAX/Improved-Code/1-APP-20260904/build/V3.0-HAL-FRAME-PWM-Heating/V3.0-HAL-FRAME-PWM-Heating.sct"
+                "c:/Users/Administrator/Desktop/TANKMAX/Improved-Code/1-APP-20261110/build/V3.0-HAL-FRAME-PWM-Heating/V3.0-HAL-FRAME-PWM-Heating.sct"
             ]
         }
     },
     "env": {
         "KEIL_OUTPUT_DIR": "OutPut",
         "KEIL_OUTPUT_NAME": "OutPut",
-        "workspaceFolder": "c:\\Users\\Administrator\\Desktop\\TANKMAX\\Improved-Code\\1-APP-20260904",
-        "workspaceFolderBasename": "1-APP-20260904",
-        "OutDir": "c:\\Users\\Administrator\\Desktop\\TANKMAX\\Improved-Code\\1-APP-20260904\\build\\V3.0-HAL-FRAME-PWM-Heating",
+        "workspaceFolder": "c:\\Users\\Administrator\\Desktop\\TANKMAX\\Improved-Code\\1-APP-20261110",
+        "workspaceFolderBasename": "1-APP-20261110",
+        "OutDir": "c:\\Users\\Administrator\\Desktop\\TANKMAX\\Improved-Code\\1-APP-20261110\\build\\V3.0-HAL-FRAME-PWM-Heating",
         "OutDirRoot": "build",
         "OutDirBase": "build\\V3.0-HAL-FRAME-PWM-Heating",
         "ProjectName": "V3.0-HAL-FRAME-PWM-Heating",
         "ConfigName": "V3.0-HAL-FRAME-PWM-Heating",
-        "ProjectRoot": "c:\\Users\\Administrator\\Desktop\\TANKMAX\\Improved-Code\\1-APP-20260904",
-        "ExecutableName": "c:\\Users\\Administrator\\Desktop\\TANKMAX\\Improved-Code\\1-APP-20260904\\build\\V3.0-HAL-FRAME-PWM-Heating\\V3.0-HAL-FRAME-PWM-Heating",
+        "ProjectRoot": "c:\\Users\\Administrator\\Desktop\\TANKMAX\\Improved-Code\\1-APP-20261110",
+        "ExecutableName": "c:\\Users\\Administrator\\Desktop\\TANKMAX\\Improved-Code\\1-APP-20261110\\build\\V3.0-HAL-FRAME-PWM-Heating\\V3.0-HAL-FRAME-PWM-Heating",
         "ChipPackDir": ".pack/Keil/STM32F1xx_DFP.2.3.0",
         "ChipName": "STM32F103ZE",
         "SYS_Platform": "win32",

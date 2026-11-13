@@ -34,7 +34,7 @@ static void HMI_Handler(void);                          //数据处理
 HMI_t HMI =
 {
     0,                                          //uint8_t ucRecX;
-    {{0},{0},{0},{0},{0},{0},{0},{0},{0},{0},{0},{0},{0},{0},{0}},  //uint8_t ucRec_Buff[hmiREC_BUFF_SIZE][hmiREC_BUFF_LEN];                //接收缓存
+    { { 0 },{ 0 },{ 0 },{ 0 },{ 0 },{ 0 },{ 0 },{ 0 },{ 0 },{ 0 },{ 0 },{ 0 },{ 0 },{ 0 },{ 0 } },  //uint8_t ucRec_Buff[hmiREC_BUFF_SIZE][hmiREC_BUFF_LEN];                //接收缓存
     HMI_Init,                                   //void(*Init)(void);                                                      //HMI初始化
     HMI_Start,                                  //void(*Start)(void);                                                     //HMI启动
     HMI_Stop,                                   //void(*Stop)(void);                                                      //HMI停止
@@ -42,7 +42,6 @@ HMI_t HMI =
     HMI_SendStr,                                //void(*SendStr)(uint8_t *,uint16_t);                                     //发送字符串给HMI
     HMI_Protocol,                               //void(*Protocal)(void);                                                  //接口协议
     HMI_Handler                                 //void(*Handler)(void);                                                   //数据处理
-
 };
 
 /* Private function prototypes------------------------------------------------*/
@@ -57,7 +56,6 @@ static void HMI_Init(void)
 {
     //开启DMA空闲中断自动接收
     HAL_UARTEx_ReceiveToIdle_DMA(&hmiHUART_HMI, ucHMI_Rec_Buff, (uint16_t)hmiREC_BUFF_LEN);
-
 }
 /*
     * @name   HMI_Start
@@ -67,10 +65,8 @@ static void HMI_Init(void)
 */
 static void HMI_Start(void)
 {
-
     //开启DMA空闲中断自动接收
     HAL_UARTEx_ReceiveToIdle_DMA(&hmiHUART_HMI, ucHMI_Rec_Buff, (uint16_t)hmiREC_BUFF_LEN);
-
 }
 
 /*
@@ -81,10 +77,8 @@ static void HMI_Start(void)
 */
 static void HMI_Stop(void)
 {
-
     //停止DMA空闲中断自动接收
     HAL_UART_DMAStop(&hmiHUART_HMI);
-
 }
 
 /*
@@ -97,7 +91,6 @@ static void HMI_SendStr(uint8_t* pucTmpStr, uint16_t usTmpLen)
 {
     HAL_UART_Transmit(&hmiHUART_HMI, pucTmpStr, usTmpLen, hmiSENDTIMEOVER);  //strlen((const char*)tmpStr)  
 }
-
 
 /*
     * @name   HMI_SendArr
@@ -287,8 +280,8 @@ static void HMI_SendArr(uint8_t ucCmd, uint8_t ucLen, uint16_t usData)
         ucTmpStr[8] = CylLift.ubInOk;             //罐盖下降
         ucTmpStr[9] = CylRotate.ubOutOk;          //罐盖转开
         ucTmpStr[10] = CylRotate.ubInOk;          //罐盖归中
-        ucTmpStr[11] = 0;//CylLock.ubInOk;            //安全锁上锁
-        ucTmpStr[12] = 1;//CylLock.ubOutOk;           //安全锁解锁
+        ucTmpStr[11] = CylLock.ubInOk;            //安全锁上锁
+        ucTmpStr[12] = CylLock.ubOutOk;           //安全锁解锁
         ucTmpStr[13] = CylClamp.ubInOk;           //罐盖松开
         ucTmpStr[14] = CylClamp.ubOutOk;          //罐盖夹紧
         ucTmpStr[15] = CylDrain.ubOpenOk;         //泄压阀打开
@@ -481,7 +474,6 @@ static void HMI_SendArr(uint8_t ucCmd, uint8_t ucLen, uint16_t usData)
 */
 static void HMI_Protocol(void)
 {
-
     uint8_t ucI, ucJ, ucK = 0, ucTmpCount = 0;
     uint16_t usTmpSum = 0;
     uint8_t ucTmpBuff[hmiREC_BUFF_LEN] = { 0 };
@@ -544,6 +536,7 @@ static void HMI_Protocol(void)
                     //HMI.ucRecX加1，并检查是否超过限定
                     if(++HMI.ucRecX > hmiREC_BUFF_SIZE - 1)
                         HMI.ucRecX = 0;
+                    break;
                 }
                 //最后清零
                 ubHead0 = FALSE;

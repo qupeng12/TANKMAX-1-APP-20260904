@@ -28,7 +28,7 @@ static void Off(void);
 
 LightLed_t LightLed =
 {
-    {0},
+    { 0 },
     2,      //uint8_t ucColor;                        //0-red;1-green;2-blue      //默认蓝色
     FALSE,  //ubool_t ubRedTreat;                     //开红灯指令 需要处理
     FALSE,  //ubool_t ubGreenTreat;                   //开绿灯指令 需要处理
@@ -36,6 +36,16 @@ LightLed_t LightLed =
     RGB,    //void(*RGB)(uint8_t,uint8_t,uint8_t);    //显示灯
     Off     //void(*Off)(void);                       //关闭灯
 };
+
+volatile uint8_t dma_busy = 0;
+void HAL_TIM_PWM_PulseFinishedCallback(TIM_HandleTypeDef* htim)
+{
+    if(htim == &htim4)
+    {
+        HAL_TIM_PWM_Stop_DMA(&htim4, TIM_CHANNEL_3);
+        dma_busy = 0;
+    }
+}
 /* Private function prototypes------------------------------------------------*/
 /*
     * @name   RGB
@@ -85,8 +95,11 @@ static void RGB(uint8_t ucRed, uint8_t ucGreen, uint8_t ucBlue)
     {
         LightLed.usLed_buffer[usI] = 0;//复位信号，全为低电平
     }
-    //DMA模式启动并发送PWM数据
-    HAL_TIM_PWM_Start_DMA(&htim4, TIM_CHANNEL_3, LightLed.usLed_buffer, ligNUM);
+    //DMA模式启动并发送PWM数据，circle模式有问题，第一次缓存错一直错
+    while(dma_busy);  // 等待上一次完成
+    dma_busy = 1;
+    __HAL_TIM_SET_COMPARE(&htim4, TIM_CHANNEL_3, LightLed.usLed_buffer[0]);
+    HAL_TIM_PWM_Start_DMA(&htim4, TIM_CHANNEL_3, (uint32_t*)&LightLed.usLed_buffer[1], ligNUM - 1);
 }
 
 /*
@@ -98,15 +111,8 @@ static void RGB(uint8_t ucRed, uint8_t ucGreen, uint8_t ucBlue)
 static void Off(void)
 {
     memset(LightLed.usLed_buffer, 0, ligNUM);
-    //    uint16_t usI;
-    //    for(usI=0;usI<ligBIT_N*ligBIT_NS;usI++)
-    //        usLed_buffer[usI]=ligBIT_L;                     //写入0码给所有灯组
-    //    for(usI=ligBIT_N*ligBIT_NS;usI<ligNUM;usI++)        
-    //        usLed_buffer[usI]=0;                            //RESET码占空比为0，全为低电平
-    //    
-        //DMA模式启动并发送PWM数据(调用DMA将显存中的内容实时搬运至定时器的比较寄存器中)
+    //DMA模式启动并发送PWM数据(调用DMA将显存中的内容实时搬运至定时器的比较寄存器中)
     HAL_TIM_PWM_Start_DMA(&htim4, TIM_CHANNEL_3, LightLed.usLed_buffer, ligNUM);
-
     //    Log_printf(TMPry.ubLogFun,"PWM Off\r\n");
 }
 /********************************************************

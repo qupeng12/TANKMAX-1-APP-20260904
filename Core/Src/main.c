@@ -28,12 +28,14 @@
 
 /* Private includes ----------------------------------------------------------*/
 /* USER CODE BEGIN Includes */
-#include "myapp.h"                                                                  //MyApp头文件
+#include "myapp.h"                                                                  
 /* USER CODE END Includes */
 
 /* Private typedef -----------------------------------------------------------*/
 /* USER CODE BEGIN PTD */
-
+#define KEY_NUM     1
+key_t keys[KEY_NUM];
+uint8_t key0_read(void) { return HAL_GPIO_ReadPin(KEY_GPIO_Port, KEY_Pin); }
 /* USER CODE END PTD */
 
 /* Private define ------------------------------------------------------------*/
@@ -42,16 +44,42 @@
 
 /* Private macro -------------------------------------------------------------*/
 /* USER CODE BEGIN PM */
-
+extern EventGroupHandle_t MyEvent03Handle;  //事件组句柄
+// 按键回调函数（中断上下文！禁止阻塞）
+void key_callback(uint8_t key_idx, key_evt_t evt)
+{
+    BaseType_t xHigherPriorityTaskWoken = pdFALSE;
+    switch(evt)
+    {
+    case KEY_EVT_CLICK:
+        // key_idx号按键单击
+        xEventGroupSetBitsFromISR(MyEvent03Handle, BIT_BUT_CLK_EVENT, &xHigherPriorityTaskWoken);
+        portYIELD_FROM_ISR(xHigherPriorityTaskWoken);
+        break;
+    case KEY_EVT_DOUBLE_CLICK:
+        // key_idx号按键双击
+        xEventGroupSetBitsFromISR(MyEvent03Handle, BIT_BUT_DCLK_EVENT, &xHigherPriorityTaskWoken);
+        portYIELD_FROM_ISR(xHigherPriorityTaskWoken);
+        break;
+    case KEY_EVT_LONG_PRESS_3S:
+        // key_idx号按键长按3s
+        xEventGroupSetBitsFromISR(MyEvent03Handle, BIT_BUT_LCLK_EVENT, &xHigherPriorityTaskWoken);
+        portYIELD_FROM_ISR(xHigherPriorityTaskWoken);
+        break;
+    default:
+        break;
+    }
+}
 /* USER CODE END PM */
 
 /* Private variables ---------------------------------------------------------*/
 
 /* USER CODE BEGIN PV */
-//2-CPU运行时间-定义一个变量用于统计时间(如不需要注释以下一行)
-//volatile uint32_t ulCPU_RunTime = 0UL;  //声明一个统计CPU运行时间的变量,在中断中使用，加上volatile，告诉编译器这个变量是易变化的，别优化
-
-
+volatile unsigned long long FreeRTOSRunTimeTicks = 0;
+void ConfigureTimerForRunTimeStates(void)
+{
+    FreeRTOSRunTimeTicks = 0;
+}
 /* USER CODE END PV */
 
 /* Private function prototypes -----------------------------------------------*/
@@ -65,26 +93,22 @@ uint8_t flag_chec_rst = 0U;  //复位标志
 /* USER CODE BEGIN 0 */
 uint8_t Check_Rst(void)
 {
-    uint8_t flag_rcc_gf = 0U;
-
-    if(__HAL_RCC_GET_FLAG(RCC_FLAG_LPWRRST) != RESET)   //低功耗复位
-        flag_rcc_gf = 1U;
-    if(__HAL_RCC_GET_FLAG(RCC_FLAG_WWDGRST) != RESET)   //窗口看门狗复位
-        flag_rcc_gf = 2U;
-    if(__HAL_RCC_GET_FLAG(RCC_FLAG_IWDGRST) != RESET)   //独立看门狗复位
-        flag_rcc_gf = 3U;
-    if(__HAL_RCC_GET_FLAG(RCC_FLAG_SFTRST) != RESET)    //软件复位
-        flag_rcc_gf = 4U;
-    if(__HAL_RCC_GET_FLAG(RCC_FLAG_PORRST) != RESET)    //上电复位
-        flag_rcc_gf = 5U;
-    if(__HAL_RCC_GET_FLAG(RCC_FLAG_PINRST) != RESET)    //NRST引脚复位
-        flag_rcc_gf = 6U;
-
-    if(flag_rcc_gf != 0U)
-    {
-        __HAL_RCC_CLEAR_RESET_FLAGS(); //清除全部复位标志位
-    }
-    return flag_rcc_gf;
+    uint8_t flag_rcc_mask = 0U;
+    if(__HAL_RCC_GET_FLAG(RCC_FLAG_LPWRRST) != RESET)// 低功耗复位标志
+        flag_rcc_mask |= (1U << 0);
+    if(__HAL_RCC_GET_FLAG(RCC_FLAG_WWDGRST) != RESET)// 窗口看门狗复位标志
+        flag_rcc_mask |= (1U << 1);
+    if(__HAL_RCC_GET_FLAG(RCC_FLAG_IWDGRST) != RESET)// 独立看门狗复位标志（程序跑飞故障）
+        flag_rcc_mask |= (1U << 2);
+    if(__HAL_RCC_GET_FLAG(RCC_FLAG_SFTRST) != RESET)// 软件复位标志
+        flag_rcc_mask |= (1U << 3);
+    if(__HAL_RCC_GET_FLAG(RCC_FLAG_PORRST) != RESET)// POR上电复位标志
+        flag_rcc_mask |= (1U << 4);
+    if(__HAL_RCC_GET_FLAG(RCC_FLAG_PINRST) != RESET)// NRST外部引脚复位标志
+        flag_rcc_mask |= (1U << 5);
+    if(flag_rcc_mask != 0U) // 如果存在复位标志，清除全部复位标志，防止下次上电重复读取旧标志
+        __HAL_RCC_CLEAR_RESET_FLAGS();
+    return flag_rcc_mask;
 }
 /* USER CODE END 0 */
 
@@ -95,19 +119,9 @@ uint8_t Check_Rst(void)
 int main(void)
 {
     /* USER CODE BEGIN 1 */
-    //如果不需要BootLoader，需要修改以下三个地方
-    //1-魔术棒->Target->IROM1 start:0x8000000 Size:0x80000
-    //2-魔术棒->Debug->ST LINK Setting->Flash Download->start:0x8000000 Size:0x00080000
-    //3-注释掉下面这个行代码:SCB->VTOR = FLASH_BASE | 0x10000;
-
-    //如果需要BootLoader,需要修改以下三个地方
-    //1-魔术棒->Target->IROM1 start:0x8010000 Size:0x37800
-    //2-魔术棒->Debug->ST LINK Setting->Flash Download->start:0x08010000 Size:0x00037800
-    //3-启用这个行代码:SCB->VTOR = FLASH_BASE | 0x10000;
-
     flag_chec_rst = Check_Rst();  //检查复位标志位
     //启用BootLoader以后，需要设置偏移地址  SCB->VTOR = FLASH_BASE | 0x10000;
-    SCB->VTOR = FLASH_BASE | 0x10000;//设置中断向量表地址偏移量
+    SCB->VTOR = FLASH_BASE | 0x10000;//设置中断向量表地址偏移
     /* USER CODE END 1 */
 
     /* MCU Configuration--------------------------------------------------------*/
@@ -123,42 +137,21 @@ int main(void)
     SystemClock_Config();
 
     /* USER CODE BEGIN SysInit */
-    //BL中定时器分配
-    //高级定时器
-    //  TIM1-硬件定时器用
-    //  TIM8-无
-    //通用定时器
-    //  TIM2-无
-    //  TIM3-无
-    //  TIM4-无
-    //  TIM5-无
-    //基本定时器
-    //  TIM6-无
-    //  TIM7-无
-    //USART1_RX DMA1 Channel 5 （IAP 传送BIN数据包需要用，与APP TIM4_CH3 Led Light PWM 有冲突需取消）
-
-    //APP中定时器分配
-    //高级定时器
-    //  TIM1-无
-    //  TIM8-无
-    //通用定时器
-    //  TIM2-用于统计冷却液流量传感器脉冲数
-    //  TIM3-用于输出PWM波（给微波电源输出PWM调整微波功率）
-    //  TIM4-用于输出PWM波（给LED指示灯）
+    //  TIM2-用于统计冷却液流量传感器脉冲，最大计数到65535
+    //  TIM3-用于输出PWM波（给微波电源输出PWM调整微波功率），TIM3定时1ms，频率1khz
+    //  TIM4-用于输出PWM波（给LED指示灯），800khz，TIM4_CH3  DMA1 Channel 5(Led light PWM-DMA方式normal模式， 过中断方式关闭dma)
     //  TIM5-SYS
-    //基本定时器
-    //  TIM6-硬件定时器用
-    //  TIM7-用于统计CPU运行情况CPU_RunInfo
-    //USART2_RX DMA1 Channel 6
-    //ADC1      DMA1 Channel 1
-    //TIM4_CH3  DMA1 Channel 5(Led light PWM-DMA方式normal模式，通过中断方式关闭dma)
-
+    //  TIM6-硬件定时器用,定时5ms 
+    //  TIM7-硬件定时器用,定时200ms，蜂鸣器
+    //  USART2_RX DMA1 Channel 6
+    //  ADC1      DMA1 Channel 1 温湿度传感器和压力传感器采集数据
+    //  USART1-用于调试打印信息，波特率115200
     /* USER CODE END SysInit */
 
     /* Initialize all configured peripherals */
     MX_GPIO_Init();
-    MX_TIM6_Init();
     MX_DMA_Init();
+    MX_TIM6_Init();
     MX_TIM4_Init();
     MX_USART2_UART_Init();
     MX_USART1_UART_Init();
@@ -166,12 +159,11 @@ int main(void)
     MX_TIM3_Init();
     MX_TIM2_Init();
     MX_IWDG_Init();
+    MX_TIM7_Init();
     /* USER CODE BEGIN 2 */
-    //TIM6定时5ms 
-    //TIM4 PWM 800khz
-    //TIM3定时1ms，频率1khz
-    //TIM2最大计数到65535
-    MyInit.Peripheral_Set();                                                                  //MyApp初始化
+    key_init(&keys[0], key0_read, key_callback);    //按键初始化
+    MyInit.Peripheral_Set();                        //MyApp初始化
+    MyIWDG.FeedDog();
     /* USER CODE END 2 */
 
     /* Call init function for freertos objects (in freertos.c) */
@@ -242,7 +234,7 @@ void SystemClock_Config(void)
 }
 
 /* USER CODE BEGIN 4 */
-
+uint8_t tim_switch_flag = 0U;  //定时器切换标志
 /* USER CODE END 4 */
 
 /**
@@ -256,7 +248,7 @@ void SystemClock_Config(void)
 void HAL_TIM_PeriodElapsedCallback(TIM_HandleTypeDef* htim)
 {
     /* USER CODE BEGIN Callback 0 */
-    if(htim->Instance == htim6.Instance)    //5ms中断一次
+    if(htim->Instance == htim6.Instance)    //5ms中断
     {
         Timer6.usTHS_Measure_Timeout++;
         Timer6.usMCU_Run_Timer++;
@@ -276,20 +268,24 @@ void HAL_TIM_PeriodElapsedCallback(TIM_HandleTypeDef* htim)
         Timer6.ulPrs_Heat_Timer++;
         Timer6.usPre_ChgTreat_Timer++;
         Timer6.usPre_ChgTreat2_Timer++;
+        key_tick_all(keys, KEY_NUM);
     }
     /* USER CODE END Callback 0 */
     if(htim->Instance == TIM5) {
         HAL_IncTick();
     }
     /* USER CODE BEGIN Callback 1 */
+    if(htim->Instance == htim7.Instance)
+    {
+        tim_switch_flag++;
+        FreeRTOSRunTimeTicks++;     //50us中断cpu运行时间统计
+        if(tim_switch_flag >= 4)    //200us中断buzzer
+        {
+            tim_switch_flag = 0U;
+            Buz_TIM7_ISR();
+        }
 
-
-  //3-CPU运行时间-如果CPU运行时间统计不启用，注释以下三行
-  //  if (htim->Instance == TIM7)           //50us中断一次 
-  //      {
-  //        ulCPU_RunTime++;                  //50us加一次1
-  //      }
-
+    }
     /* USER CODE END Callback 1 */
 }
 
@@ -300,7 +296,7 @@ void HAL_TIM_PeriodElapsedCallback(TIM_HandleTypeDef* htim)
 void Error_Handler(void)
 {
     /* USER CODE BEGIN Error_Handler_Debug */
-    /* User can add his own implementation to report the HAL error return state */
+                        /* User can add his own implementation to report the HAL error return state */
     __disable_irq();
     while(1)
     {
@@ -319,8 +315,8 @@ void Error_Handler(void)
 void assert_failed(uint8_t* file, uint32_t line)
 {
     /* USER CODE BEGIN 6 */
-    /* User can add his own implementation to report the file name and line number,
-       ex: printf("Wrong parameters value: file %s on line %d\r\n", file, line) */
-       /* USER CODE END 6 */
+                        /* User can add his own implementation to report the file name and line number,
+                           ex: printf("Wrong parameters value: file %s on line %d\r\n", file, line) */
+                           /* USER CODE END 6 */
 }
 #endif /* USE_FULL_ASSERT */

@@ -37,11 +37,11 @@ typedef struct
 {
     ubool_t ubComIn;                          //气缸可缩回条件(打开卡箍指令)具备条件变换
     ubool_t ubComOut;                         //气缸可伸出条件（夹紧卡箍指令）
-    ubool_t ubInOk;                           //气缸缩回达到（打开卡箍位置到达）检测到变化
-    ubool_t ubOutOk;                          //气缸可伸出达到（夹紧卡箍位置到达）
+    ubool_t ubInOk;                           //气缸缩回达到（打开卡箍位置到达）检测到变化，传感器状态
+    ubool_t ubOutOk;                          //气缸可伸出达到（夹紧卡箍位置到达），传感器状态
     uint8_t ucErr;                            //气缸故障0-无故障 1-In故障 2-Out故障
-    ubool_t ubValveClamp;                     //要通过另一个串口发送的夹紧阀的状态，可改成ubInOk
-    ubool_t ubValveRelease;                   //要通过另一个串口发送的松开阀的状态
+    ubool_t ubValveClamp;                     //夹紧阀的状态，可改成ubInOk，电磁阀状态
+    ubool_t ubValveRelease;                   //松开阀的状态，电磁阀状态
     ubool_t ubClampTreat;                     //夹紧指令 需要处理串口
     ubool_t ubReleaseTreat;                   //松开指令 需要处理串口
     ubool_t(*ChkInOk)(void);                 //检测气缸缩回是否达到

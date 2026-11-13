@@ -111,8 +111,8 @@ static ubool_t Diversion(void)
             if(Timer6.usCyl_Rotate_Timer > TIMER_5s) //超时
             {
                 CylRotate.ucErr = 2;                        //气缸伸出故障
-                //                Log_printf(TMPry.ubLogFun,"罐盖转开未到达\r\n");
-                                //return FALSE;
+                Log_printf(TMPry.ubLogFun, "罐盖转开未到达\r\n");
+                //return FALSE;
                 break;
             }
             osDelay(500);//把HAL_Delay(500)改成阻塞式延时osDelay(500)释放CPU
@@ -122,7 +122,7 @@ static ubool_t Diversion(void)
     }
     else                    //3-不具备指令执行条件
     {
-        //        Log_printf(TMPry.ubLogFun,"转开罐盖不具备执行条件\r\n");
+        Log_printf(TMPry.ubLogFun, "转开罐盖不具备执行条件\r\n");
         return FALSE;
     }
 }
@@ -156,8 +156,8 @@ static ubool_t Regress(void)
             if(Timer6.usCyl_Rotate_Timer > TIMER_5s) //超时
             {
                 CylRotate.ucErr = 1;                        //气缸缩回故障
-                //                Log_printf(TMPry.ubLogFun,"罐盖归中未到达\r\n");
-                                //return FALSE;
+                Log_printf(TMPry.ubLogFun, "罐盖归中未到达\r\n");
+                //return FALSE;
                 break;
             }
             osDelay(500);//把HAL_Delay(500)改成阻塞式延时osDelay(500)释放CPU
@@ -167,7 +167,7 @@ static ubool_t Regress(void)
     }
     else                    //3-不具备指令执行条件
     {
-        //        Log_printf(TMPry.ubLogFun,"归中罐盖不具备执行条件\r\n");
+        Log_printf(TMPry.ubLogFun, "归中罐盖不具备执行条件\r\n");
         return FALSE;
     }
 }

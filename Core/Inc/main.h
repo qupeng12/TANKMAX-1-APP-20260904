@@ -143,10 +143,8 @@ void Error_Handler(void);
 #define AirPress_Err_Pin GPIO_PIN_4
 #define AirPress_Err_GPIO_Port GPIOG
 #define AirPress_Err_EXTI_IRQn EXTI4_IRQn
-#define Preserve_Valve_Pin GPIO_PIN_5
-#define Preserve_Valve_GPIO_Port GPIOG
-#define Discharge_Valve_Pin GPIO_PIN_6
-#define Discharge_Valve_GPIO_Port GPIOG
+#define BUZZER_Pin GPIO_PIN_6
+#define BUZZER_GPIO_Port GPIOG
 #define LED0_Pin GPIO_PIN_7
 #define LED0_GPIO_Port GPIOG
 #define LED1_Pin GPIO_PIN_8
@@ -154,6 +152,8 @@ void Error_Handler(void);
 #define EM_Stop_Pin GPIO_PIN_5
 #define EM_Stop_GPIO_Port GPIOD
 #define EM_Stop_EXTI_IRQn EXTI9_5_IRQn
+#define KEY_Pin GPIO_PIN_6
+#define KEY_GPIO_Port GPIOD
 #define PrechgOpen_Cyl_Pos_Pin GPIO_PIN_12
 #define PrechgOpen_Cyl_Pos_GPIO_Port GPIOG
 #define ISensor_Err_Pin GPIO_PIN_13

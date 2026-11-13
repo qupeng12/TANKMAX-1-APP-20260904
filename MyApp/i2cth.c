@@ -192,12 +192,13 @@ static uint8_t Read_Byte(ACK_enum_t ACK_Value)
 */
 static void I2C_Delay_us(uint8_t ucUs)         //延时微秒
 {
-    uint8_t ucI = 0;
-    //通过示波器测量进行校准
-    while(ucUs--)
-    {
-        for(ucI = 0;ucI < 8;ucI++);
-    }
+    // uint8_t ucI = 0;
+    // //通过示波器测量进行校准
+    // while(ucUs--)
+    // {
+    //     for(ucI = 0;ucI < 8;ucI++);
+    // }
+    DWT_Delay_us(ucUs);
 }
 /********************************************************
   End Of File

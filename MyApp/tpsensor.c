@@ -27,23 +27,24 @@ static float GetTempMag(uint16_t);          //获取磁控管温度
 static ubool_t PressSensorZero(void);       //压力传感器调零功能
 /* Public variables-----------------------------------------------------------*/
 
-//磁控管温度传感器电压数值
+//磁控管温度传感器电压数值//下标为温度值，数组内容为对应温度的ADC值
+//例如温度传感器NTC10K，25度时为10K，相应电压为5/(10000+430)*430=0.205V，STM32检测到的值为0.205/3.3*4096=254，对应下标65-40=25℃
 const uint16_t usTom[181] = {
                         7   ,8   ,9   ,10  ,11  ,12  ,13  ,14  ,15  ,16  ,
                         17  ,18  ,19  ,20  ,21  ,23  ,24  ,25  ,27  ,28  ,
                         30  ,32  ,34  ,35  ,37  ,40  ,41  ,44  ,46  ,48  ,
                         51  ,53  ,56  ,59  ,62  ,65  ,68  ,71  ,75  ,79  ,
-                        83  ,87  ,91  ,95  ,100 ,105 ,110 ,115 ,120 ,126 ,//50
+                        83  ,87  ,91  ,95  ,100 ,105 ,110 ,115 ,120 ,126 ,//50-1
                         133 ,138 ,144 ,151 ,158 ,166 ,173 ,180 ,188 ,197 ,
                         207 ,215 ,224 ,234 ,244 ,256 ,266 ,276 ,288 ,300 ,
                         314 ,326 ,338 ,352 ,367 ,383 ,397 ,412 ,428 ,445 ,
                         464 ,480 ,497 ,515 ,535 ,557 ,575 ,595 ,616 ,639 ,
-                        664 ,685 ,707 ,731 ,757 ,784 ,808 ,833 ,860 ,889 ,//100
+                        664 ,685 ,707 ,731 ,757 ,784 ,808 ,833 ,860 ,889 ,//100-1
                         920 ,946 ,974 ,1004,1036,1069,1098,1129,1162,1196,
                         1232,1264,1297,1332,1369,1408,1442,1478,1515,1554,
                         1596,1631,1669,1708,1749,1792,1829,1868,1908,1950,
                         1994,2033,2073,2114,2157,2203,2242,2283,2326,2370,
-                        2416,2456,2496,2539,2582,2627,2668,2710,2753,2798,//150
+                        2416,2456,2496,2539,2582,2627,2668,2710,2753,2798,//150-1
                         2844,2885,2928,2972,3017,3063,3104,3146,3190,3235,
                         3280,3321,3362,3404,3448,3492,3531,3570,3611,3652,
                         3694,3731,3769,3808,3847,3887,3922,3958,3994,4031,
@@ -52,7 +53,7 @@ const uint16_t usTom[181] = {
 
 TPSensor_t  TPSensor =
 {
-    {0x00},             //uint16_t usRec_Buff[tpsADC_NCH*tpsADC_NM];          //接收DMA数据的缓冲区
+    { 0x00 },             //uint16_t usRec_Buff[tpsADC_NCH*tpsADC_NM];          //接收DMA数据的缓冲区
     0.0f,               //float fTempLiq;                                     //载荷液温度
     0.0f,               //float fTempVolLiq;                                  //测量到的载荷液温度电压
     0.0f,               //float fTempMcu;                                     //MCU温度
@@ -151,6 +152,7 @@ static void Measure(void)
 
         case 1://罐内压力传感器 PC1
             TPSensor.fPressVol = (float)(ulTmp * (tpsV103 / tpsADCBIT));                           //测量到的电压
+            //0MPa时4mA对应TPSensor.fPress=0；20MPa时20mA对应TPSensor.fPress=20；
             TPSensor.fPress = (float)(((TPSensor.fPressVol + tpsVPC) - tpsRTM * tpsCMIN) * tpsPMAX / (tpsRTM * tpsCMAX - tpsRTM * tpsCMIN) + tpsPC);    //通过数字量*分辨率3.3/4096即可以计算测量到的电压，进而计算压力
             //相对压力=实测绝对压力-相对压力零点（绝对压力最小值+压力传感器零点参数即TPSensor.fPressSensorMin+TPSensor.fPressSensorZeroPara)
             TPSensor.fPress2 = (float)(TPSensor.fPress - TPSensor.fPress2SensorZero);
@@ -193,11 +195,11 @@ static void Measure(void)
     /************************************************1-温度传感器异常(超范围)************************************************/
     if(TPSensor.fTempLiq > tpsT_TS_MAX || TPSensor.fTempLiq < tpsT_TS_MIN)                           //不在测量范围 
     {
-        //Log_printf(TMPry.ubLogFun,"温度传感器驱动侧异常:%d\r\n",TPSensor.ucNumTempSensorErr);
+        Log_printf(TMPry.ubLogFun, "温度传感器驱动侧异常:%d\r\n", TPSensor.ucNumTempSensorErr);
         TPSensor.ucNumTempSensorErr++;
         if(TPSensor.ucNumTempSensorErr > tpsNUM)                                                         //连续异常超过tpsNUM次
         {
-            //Log_printf(TMPry.ubLogFun,"温度传感器异常00\r\n");
+            Log_printf(TMPry.ubLogFun, "温度传感器异常00\r\n");
             TPSensor.ubTempSensorErr = TRUE;
             TPSensor.ucNumTempSensorErr = 0;
         }
@@ -210,7 +212,7 @@ static void Measure(void)
     /************************************************2-压力传感器异常(超范围)************************************************/
     if(TPSensor.fPress > tpsP_PS_MAX || TPSensor.fPress < tpsP_PS_MIN)                                //不在测量范围  
     {
-        //        Log_printf(TMPry.ubLogFun,"驱动压力测量值不在范围次数:%d \r\n",TPSensor.ucNumPressSensorErr);
+        Log_printf(TMPry.ubLogFun, "驱动压力测量值不在范围次数:%d \r\n", TPSensor.ucNumPressSensorErr);
         TPSensor.ucNumPressSensorErr++;
         if(TPSensor.ucNumPressSensorErr > tpsNUM)                                                         //连续异常超过tpsNUM次
         {
@@ -321,8 +323,7 @@ static ubool_t PressSensorZero(void)
     Timer6.usPSZero_Timer = 0;
     //把当前采集到的压力值赋值给压力传感器最小值
     TPSensor.fPressSensorMin = TPSensor.fPress;
-    //
-    // Log_printf(TMPry.ubLogFun, "PressSensorZero ing....1\r\n");
+    Log_printf(TMPry.ubLogFun, "PressSensorZero ing....1\r\n");
     do
     {
         //如果采集值小于压力传感器最小值，把采集到的小值赋值给压力传感器最小值

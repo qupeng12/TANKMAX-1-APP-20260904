@@ -91,6 +91,8 @@ virtualFolder:
         - path: MyApp/flash.c
         - path: MyApp/myiwdg.c
         - path: MyApp/fancooling.c
+        - path: MyApp/bsp_buz.c
+        - path: MyApp/key.c
       folders: []
     - name: Middlewares
       files: []
@@ -251,7 +253,7 @@ targets:
       OpenOCD:
         baseAddr: "0x08000000"
         bin: ""
-        interface: jlink
+        interface: stlink
         target: stm32f1x
       STLink:
         address: "0x8010000"

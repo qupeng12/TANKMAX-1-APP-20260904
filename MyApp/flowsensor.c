@@ -82,7 +82,7 @@ static void FlowChk(void)
     //对流量进行检测
     if(FlowSensor.ucFlowRate < FlowSensor.ucCoolingLL)                                          //流量不足 floFSLL
     {
-        //        Log_printf(TMPry.ubLogFun,"驱动侧水流量不足次数%d\r\n",FlowSensor.ucNumLow);
+        Log_printf(TMPry.ubLogFun, "驱动侧水流量不足次数%d\r\n", FlowSensor.ucNumLow);
         FlowSensor.ucNumLow++;
         if(FlowSensor.ucNumLow > floNUM)                                                //持续超过floNUM次
         {
@@ -98,7 +98,7 @@ static void FlowChk(void)
     }
     else if(FlowSensor.ucFlowRate > FlowSensor.ucCoolingHL)                                      //流量过大 floFSHL
     {
-        //        Log_printf(TMPry.ubLogFun,"水流量过大次数%d\r\n",FlowSensor.ucNumOver);
+        Log_printf(TMPry.ubLogFun, "水流量过大次数%d\r\n", FlowSensor.ucNumOver);
         FlowSensor.ucNumOver++;
         if(FlowSensor.ucNumOver > floNUM)                                                 //持续超过floNUM次
         {

@@ -111,7 +111,7 @@ static ubool_t Clamp(void)
             if(Timer6.usCyl_Clamp_Timer > TIMER_5s) //超时
             {
                 CylClamp.ucErr = 2;                     //气缸伸出故障
-                //                Log_printf(TMPry.ubLogFun,"卡箍夹紧未到达\r\n");
+                Log_printf(TMPry.ubLogFun, "卡箍夹紧未到达\r\n");
                 break;
             }
             osDelay(1000);//把HAL_Delay(1000)改成阻塞式延时osDelay(1000)释放CPU
@@ -122,7 +122,7 @@ static ubool_t Clamp(void)
     else
     {
         //不具备指令执行条件
-    //        Log_printf(TMPry.ubLogFun,"卡箍夹紧不具备执行条件\r\n");
+        Log_printf(TMPry.ubLogFun, "卡箍夹紧不具备执行条件\r\n");
         return FALSE;
     }
 }
@@ -156,7 +156,7 @@ static ubool_t Release(void)
             if(Timer6.usCyl_Clamp_Timer > TIMER_5s) //超时
             {
                 CylClamp.ucErr = 1;                        //气缸缩回故障
-                //                Log_printf(TMPry.ubLogFun,"卡箍松开未到达\r\n");
+                Log_printf(TMPry.ubLogFun, "卡箍松开未到达\r\n");
                 break;
             }
             osDelay(1000);//把HAL_Delay(1000)改成阻塞式延时osDelay(1000)释放CPU
@@ -167,7 +167,7 @@ static ubool_t Release(void)
     else                    //3-不具备指令执行条件
     {
         //不具备执行条件
-    //        Log_printf(TMPry.ubLogFun,"卡箍松开不具备执行条件\r\n");
+        Log_printf(TMPry.ubLogFun, "卡箍松开不具备执行条件\r\n");
         return FALSE;
     }
 }

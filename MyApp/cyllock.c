@@ -114,17 +114,17 @@ static ubool_t Lock(void)
             if(Timer6.usCyl_Lock_Timer > TIMER_5s) //超时
             {
                 CylLock.ucErr = 1;                        //气缸缩回故障
-                //                Log_printf(TMPry.ubLogFun,"上锁未到达\r\n");
-                                //return FALSE;
+                Log_printf(TMPry.ubLogFun, "上锁未到达\r\n");
+                //return FALSE;
                 break;
             }
             osDelay(100);//把HAL_Delay(100)改成阻塞式延时osDelay(100)释放CPU
         } while(!CylLock.ubInOk);
         return TRUE;
     }
-    else                //3- 不具备指令执行条件
+    else                    //3- 不具备指令执行条件
     {
-        //        Log_printf(TMPry.ubLogFun,"上锁不具备执行条件\r\n");
+        Log_printf(TMPry.ubLogFun, "上锁不具备执行条件\r\n");
         return FALSE;
     }
 }
@@ -158,8 +158,8 @@ static ubool_t Unlock(void)
             if(Timer6.usCyl_Lock_Timer > TIMER_5s) //超时
             {
                 CylLock.ucErr = 2;                        //气缸伸出故障
-                //                Log_printf(TMPry.ubLogFun,"解锁未到达\r\n");
-                                //return FALSE;
+                Log_printf(TMPry.ubLogFun, "解锁未到达\r\n");
+                //return FALSE;
                 break;
             }
             osDelay(100);//把HAL_Delay(100)改成阻塞式延时osDelay(100)释放CPU
@@ -168,7 +168,7 @@ static ubool_t Unlock(void)
     }
     else                    //3-不具备指令执行条件
     {
-        //        Log_printf(TMPry.ubLogFun,"解锁不具备执行条件\r\n");
+        Log_printf(TMPry.ubLogFun, "解锁不具备执行条件\r\n");
         return FALSE;
     }
 }

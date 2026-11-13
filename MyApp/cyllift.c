@@ -115,8 +115,8 @@ static ubool_t Up(void)
             if(Timer6.usCyl_Lift_Timer > TIMER_10s) //超时
             {
                 CylLift.ucErr = 2;                        //气缸伸出故障
-                //                Log_printf(TMPry.ubLogFun,"罐盖提升未到达\r\n");
-                                //return FALSE;
+                Log_printf(TMPry.ubLogFun, "罐盖提升未到达\r\n");
+                //return FALSE;
                 break;
             }
             osDelay(1000);//把HAL_Delay(1000)改成阻塞式延时osDelay(1000)释放CPU
@@ -127,7 +127,7 @@ static ubool_t Up(void)
     else                    //3-不具备运行条件
     {
         //不具备指令执行条件
-    //        Log_printf(TMPry.ubLogFun,"提升罐盖不具备执行条件\r\n");
+        Log_printf(TMPry.ubLogFun, "提升罐盖不具备执行条件\r\n");
         return FALSE;
     }
 }
@@ -162,8 +162,8 @@ static ubool_t Down(void)
             if(Timer6.usCyl_Lift_Timer > TIMER_10s) //超时
             {
                 CylLift.ucErr = 1;                        //气缸缩回故障
-                //            Log_printf(TMPry.ubLogFun,"罐盖下降未到达\r\n");
-                            //return FALSE;
+                Log_printf(TMPry.ubLogFun, "罐盖下降未到达\r\n");
+                //return FALSE;
                 break;
             }
             osDelay(1000);//把HAL_Delay(1000)改成阻塞式延时osDelay(1000)释放CPU
@@ -172,7 +172,7 @@ static ubool_t Down(void)
     }
     else                  //3-不具备指令执行条件
     {
-        //        Log_printf(TMPry.ubLogFun,"下降罐盖不具备执行条件\r\n");
+        Log_printf(TMPry.ubLogFun, "下降罐盖不具备执行条件\r\n");
         return FALSE;
     }
 }

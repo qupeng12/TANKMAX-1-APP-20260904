@@ -230,7 +230,7 @@ static void UpdatePower(uint16_t usVol)
     Magnetron.ucTarTemp_H = (uint8_t)(Magnetron.usTarTemp >> 8);
     Magnetron.ucTarTemp_L = (uint8_t)(Magnetron.usTarTemp & 0x00FF);
 
-    //        Log_printf(TMPry.ubLogFun,"%4.1f\r\n",Magnetron.fMagPower);
+    Log_printf(TMPry.ubLogFun, "%4.1f\r\n", Magnetron.fMagPower);
 }
 /*
     * @name   UpdateKa
@@ -502,12 +502,12 @@ static void HeatOn(void)
             //温升检查-且距离目标温度5度之前  进行检查
             if((uint16_t)(Magnetron.usTarTemp - (uint16_t)Magnetron.fCurTemp) > magHUTTT)
             {
-                // Log_printf(TMPry.ubLogFun, "Temperature increase rate check:Last---%2.2f---Now---%2.2f\r\n", Magnetron.fLastTempPrs, Magnetron.fCurTemp);
+                Log_printf(TMPry.ubLogFun, "Temperature increase rate check:Last---%2.2f---Now---%2.2f\r\n", Magnetron.fLastTempPrs, Magnetron.fCurTemp);
                 TempUpChk(Magnetron.fLastTempPrs, Magnetron.fCurTemp);  //每120次进入升温情况判定
             }
             Magnetron.fLastTempPrs = Magnetron.fCurTemp;         //把本次测量温度赋值并做记录
             //压力检查
-            // Log_printf(TMPry.ubLogFun, "Pressure checking temp-up:Last---%2.2f---Now---%2.2f\r\n", Magnetron.fPreChgLastPressPrs, TPSensor.fPress2);
+            Log_printf(TMPry.ubLogFun, "Pressure checking temp-up:Last---%2.2f---Now---%2.2f\r\n", Magnetron.fPreChgLastPressPrs, TPSensor.fPress2);
             PressureChk(Magnetron.fPreChgLastPressPrs, TPSensor.fPress2, TRUE);//升温阶段压力检查
         }
         /***************************************升温阶段的温度及压力检查******************************/
@@ -519,7 +519,7 @@ static void HeatOn(void)
     {
         if((Magnetron.usHTime % magHKT) == 0)   //保温阶段只做压力检查（每magHKT=60次检查一次，大约每1分钟）
         {
-            // Log_printf(TMPry.ubLogFun, "Pressure checking temp-keep:Last---%2.2f---Now---%2.2f\r\n", Magnetron.fHeatingLastPressPrs, TPSensor.fPress2);
+            Log_printf(TMPry.ubLogFun, "Pressure checking temp-keep:Last---%2.2f---Now---%2.2f\r\n", Magnetron.fHeatingLastPressPrs, TPSensor.fPress2);
             PressureChk(Magnetron.fHeatingLastPressPrs, TPSensor.fPress2, FALSE); //保温阶段压力检查,比较值是进入保温之前最后一次压力值
         }
     }
@@ -582,7 +582,7 @@ static void HeatOff(void)
     }
     else if(Magnetron.usCTime > magCDDT && (Magnetron.usCTime % magCDT) == 0) //大于magCDDT=120大约2分钟后的每magCDT =60次 约1分钟进行冷却速率的检查
     {
-        // Log_printf(TMPry.ubLogFun, "TempDownChk is on :%d---Last---%2.2f---Now---%2.2f---\r\n", Magnetron.usCTime, Magnetron.fLastTempPrs, Magnetron.fCurTemp);
+        Log_printf(TMPry.ubLogFun, "TempDownChk is on :%d---Last---%2.2f---Now---%2.2f---\r\n", Magnetron.usCTime, Magnetron.fLastTempPrs, Magnetron.fCurTemp);
         TempDownChk(Magnetron.fLastTempPrs, Magnetron.fCurTemp);  //每60次进入冷却情况判定
         Magnetron.fLastTempPrs = Magnetron.fCurTemp;               //把本次测量温度赋值并做记录
     }

@@ -261,20 +261,20 @@ static void Update(void)
         if(CylDrain.ucPressCnt >= draPRESSVALVECNT)//相对压力小于或等于0 后，连续达到次数统计达到异常泄压的安全阀值且异常开罐开始计时标志未使能
         {
             //只要满足一次条件（相对压力<=0后，连续达到3次），就使能异常开罐计时器开始计时标志，后续再发现相对压力>0,不影响异常开罐计时器开始计时的使能标志
-            //Log_printf(TMPry.ubLogFun,"Discharge abnormal counting:%d | Setting:%d\r\n",CylDrain.ucPressCnt,CylDrain.usTimeDelay);
+            Log_printf(TMPry.ubLogFun, "Discharge abnormal counting:%d | Setting:%d\r\n", CylDrain.ucPressCnt, CylDrain.usTimeDelay);
             //使能异常开罐计时器开始计时标志
             CylDrain.ubEnAlarmPrs = TRUE;
         }
         if(CylDrain.ucPressCnt >= CylDrain.usTimeDelay || CylDrain.ubAlarmPrs) //相对压力小于或等于0后，连续达到次数满足设定值 TMPry.usDrainPrsDelayPara//20240703之前使用宏定义draPRESSCNT
         {
-            //Log_printf(TMPry.ubLogFun,"Discharge process done:%d | Setting:%d\r\n",CylDrain.ucPressCnt,CylDrain.usTimeDelay);
+            Log_printf(TMPry.ubLogFun, "Discharge process done:%d | Setting:%d\r\n", CylDrain.ucPressCnt, CylDrain.usTimeDelay);
             CylDrain.ucPressCnt = 0;
             CylDrain.ubDone = TRUE;
         }
     }
     else  if(TPSensor.fPress2 > 0.0f || TPSensor.fPress2 <= -2.0f)//只要相对压力大于零或断线即相对压力小于或等于-2  且不属于异常开罐警告 
     {
-        //Log_printf(TMPry.ubLogFun,"连续相对压力小于零计数器及泄压流程完成标志被清零\r\n");
+        Log_printf(TMPry.ubLogFun, "连续相对压力小于零计数器及泄压流程完成标志被清零\r\n");
         CylDrain.ucPressCnt = 0;
         if(!(CylDrain.ubErrPrs == FALSE && CylDrain.ubAlarmPrs == TRUE)) //如果不属于异常开罐警告
             CylDrain.ubDone = FALSE;
@@ -283,7 +283,7 @@ static void Update(void)
     else
     {
         //只用于调试
-        //Log_printf(TMPry.ubLogFun,"EmStop.ubErr:%d--AirPress.ubErr:%d--TPSensor.fPress2:%3.3f---TPSensor.fPress2SensorZero:%3.3f\r\n",EmStop.ubErr,AirPress.ubErr,TPSensor.fPress2,TPSensor.fPress2SensorZero);
+        Log_printf(TMPry.ubLogFun, "EmStop.ubErr:%d--AirPress.ubErr:%d--TPSensor.fPress2:%3.3f---TPSensor.fPress2SensorZero:%3.3f\r\n", EmStop.ubErr, AirPress.ubErr, TPSensor.fPress2, TPSensor.fPress2SensorZero);
     }
 
     /*******************************O-是否满足吹罐条件*******************************/
@@ -335,12 +335,12 @@ static ubool_t EnergyPlatChk(void)
         && (!TPSensor.ubPressSensorZeroErr)
         )
     {
-        //        Log_printf(TMPry.ubLogFun,"能源平台OK\r\n");
+        Log_printf(TMPry.ubLogFun, "能源平台OK\r\n");
         return TRUE;
     }
     else
     {
-        //        Log_printf(TMPry.ubLogFun,"能源平台异常!(急停-气源传感器-冷却水-气源电磁阀)\r\n");
+        Log_printf(TMPry.ubLogFun, "能源平台异常!(急停-气源传感器-冷却水-气源电磁阀)\r\n");
         return FALSE;
     }
 }
@@ -367,12 +367,12 @@ static ubool_t OriginPosChk(void)
         && (CylDoor.ucErr == 0 && CylDoor.ubOutOk)
         )
     {
-        //       Log_printf(TMPry.ubLogFun,"在初始位置OK\r\n");
+        Log_printf(TMPry.ubLogFun, "在初始位置OK\r\n");
         return TRUE;
     }
     else
     {
-        //       Log_printf(TMPry.ubLogFun,"未在初始位置!(转开-提升-松开-解锁-保压-开舱-)\r\n");
+        Log_printf(TMPry.ubLogFun, "未在初始位置!(转开-提升-松开-解锁-保压-开舱-)\r\n");
         return FALSE;
     }
 }
@@ -399,12 +399,12 @@ static ubool_t ClosePosChk(void)
         && (CylDoor.ucErr == 0)                           //&&CylDoor.ubInOk
         )
     {
-        //       Log_printf(TMPry.ubLogFun,"在闭合位置OK\r\n");
+        Log_printf(TMPry.ubLogFun, "在闭合位置OK\r\n");
         return TRUE;
     }
     else
     {
-        //       Log_printf(TMPry.ubLogFun,"未在闭合位置!(气源-归中-下降-夹紧-上锁-保压)\r\n");
+        Log_printf(TMPry.ubLogFun, "未在闭合位置!(气源-归中-下降-夹紧-上锁-保压)\r\n");
         return FALSE;
     }
 }
@@ -432,7 +432,7 @@ static ubool_t ChgPosChk(void)
         && (CylDoor.ucErr == 0)                       //&&CylDoor.ubInOk
         )
     {
-        //       Log_printf(TMPry.ubLogFun,"可以加压OK\r\n");
+        Log_printf(TMPry.ubLogFun, "可以加压OK\r\n");
         return TRUE;
     }
     else
@@ -453,12 +453,12 @@ static ubool_t EnHeating(void)
     //3、是否已经预加压：预加压完成标志
     if(TMPry.EnergyPlatChk() && TMPry.ClosePosChk() && CylPreChg.ubDone)
     {
-        //        Log_printf(TMPry.ubLogFun,"加热条件OK\r\n");
+        Log_printf(TMPry.ubLogFun, "加热条件OK\r\n");
         return TRUE;
     }
     else
     {
-        //        Log_printf(TMPry.ubLogFun,"不具备加热条件！(能源-闭合-预加压)\r\n");
+        Log_printf(TMPry.ubLogFun, "不具备加热条件！(能源-闭合-预加压)\r\n");
         return FALSE;
     }
 }

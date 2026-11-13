@@ -40,6 +40,7 @@
 .\build\V3.0-HAL-FRAME-PWM-Heating\.obj\Middlewares\Third_Party\FreeRTOS\Source\timers.o
 .\build\V3.0-HAL-FRAME-PWM-Heating\.obj\MyApp\airpress.o
 .\build\V3.0-HAL-FRAME-PWM-Heating\.obj\MyApp\at24.o
+.\build\V3.0-HAL-FRAME-PWM-Heating\.obj\MyApp\bsp_buz.o
 .\build\V3.0-HAL-FRAME-PWM-Heating\.obj\MyApp\callback.o
 .\build\V3.0-HAL-FRAME-PWM-Heating\.obj\MyApp\cylclamp.o
 .\build\V3.0-HAL-FRAME-PWM-Heating\.obj\MyApp\cyldoor.o
@@ -57,6 +58,7 @@
 .\build\V3.0-HAL-FRAME-PWM-Heating\.obj\MyApp\i2cat.o
 .\build\V3.0-HAL-FRAME-PWM-Heating\.obj\MyApp\i2cth.o
 .\build\V3.0-HAL-FRAME-PWM-Heating\.obj\MyApp\isensor.o
+.\build\V3.0-HAL-FRAME-PWM-Heating\.obj\MyApp\key.o
 .\build\V3.0-HAL-FRAME-PWM-Heating\.obj\MyApp\led.o
 .\build\V3.0-HAL-FRAME-PWM-Heating\.obj\MyApp\lightled.o
 .\build\V3.0-HAL-FRAME-PWM-Heating\.obj\MyApp\magnetron.o
