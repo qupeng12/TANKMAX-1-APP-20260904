@@ -3,7 +3,7 @@
 
 #include <stdint.h>
 
-#define KEY_MAX_CNT     6   // 最大6个按键
+#define KEY_MAX_CNT     2   // 最大6个按键
 
 typedef enum
 {

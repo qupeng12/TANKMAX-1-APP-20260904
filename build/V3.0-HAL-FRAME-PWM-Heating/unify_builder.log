@@ -1,508 +1,753 @@
-[2026-11-13 15:06:54]	[info] incremental build: 2 source files changed
+[2026-11-20 17:10:12]	[info] incremental build: 71 source files changed
 These source files will be recompiled
 ---
-'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261110\Core\Src\stm32f1xx_it.c': source file has been changed.
-'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261110\MyApp\lightled.c': source file has been changed.
+'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261110\Core\Src\adc.c': compiler options has been changed.
+'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261110\Core\Src\dma.c': compiler options has been changed.
+'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261110\Core\Src\freertos.c': compiler options has been changed.
+'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261110\Core\Src\gpio.c': compiler options has been changed.
+'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261110\Core\Src\iwdg.c': compiler options has been changed.
+'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261110\Core\Src\main.c': compiler options has been changed.
+'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261110\Core\Src\stm32f1xx_hal_msp.c': compiler options has been changed.
+'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261110\Core\Src\stm32f1xx_hal_timebase_tim.c': compiler options has been changed.
+'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261110\Core\Src\stm32f1xx_it.c': compiler options has been changed.
+'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261110\Core\Src\system_stm32f1xx.c': compiler options has been changed.
+'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261110\Core\Src\tim.c': compiler options has been changed.
+'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261110\Core\Src\usart.c': compiler options has been changed.
+'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261110\Drivers\STM32F1xx_HAL_Driver\Src\stm32f1xx_hal.c': compiler options has been changed.
+'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261110\Drivers\STM32F1xx_HAL_Driver\Src\stm32f1xx_hal_adc.c': compiler options has been changed.
+'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261110\Drivers\STM32F1xx_HAL_Driver\Src\stm32f1xx_hal_adc_ex.c': compiler options has been changed.
+'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261110\Drivers\STM32F1xx_HAL_Driver\Src\stm32f1xx_hal_cortex.c': compiler options has been changed.
+'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261110\Drivers\STM32F1xx_HAL_Driver\Src\stm32f1xx_hal_dma.c': compiler options has been changed.
+'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261110\Drivers\STM32F1xx_HAL_Driver\Src\stm32f1xx_hal_exti.c': compiler options has been changed.
+'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261110\Drivers\STM32F1xx_HAL_Driver\Src\stm32f1xx_hal_flash.c': compiler options has been changed.
+'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261110\Drivers\STM32F1xx_HAL_Driver\Src\stm32f1xx_hal_flash_ex.c': compiler options has been changed.
+'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261110\Drivers\STM32F1xx_HAL_Driver\Src\stm32f1xx_hal_gpio.c': compiler options has been changed.
+'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261110\Drivers\STM32F1xx_HAL_Driver\Src\stm32f1xx_hal_gpio_ex.c': compiler options has been changed.
+'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261110\Drivers\STM32F1xx_HAL_Driver\Src\stm32f1xx_hal_iwdg.c': compiler options has been changed.
+'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261110\Drivers\STM32F1xx_HAL_Driver\Src\stm32f1xx_hal_pwr.c': compiler options has been changed.
+'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261110\Drivers\STM32F1xx_HAL_Driver\Src\stm32f1xx_hal_rcc.c': compiler options has been changed.
+'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261110\Drivers\STM32F1xx_HAL_Driver\Src\stm32f1xx_hal_rcc_ex.c': compiler options has been changed.
+'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261110\Drivers\STM32F1xx_HAL_Driver\Src\stm32f1xx_hal_tim.c': compiler options has been changed.
+'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261110\Drivers\STM32F1xx_HAL_Driver\Src\stm32f1xx_hal_tim_ex.c': compiler options has been changed.
+'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261110\Drivers\STM32F1xx_HAL_Driver\Src\stm32f1xx_hal_uart.c': compiler options has been changed.
+'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261110\Middlewares\Third_Party\FreeRTOS\Source\CMSIS_RTOS\cmsis_os.c': compiler options has been changed.
+'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261110\Middlewares\Third_Party\FreeRTOS\Source\croutine.c': compiler options has been changed.
+'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261110\Middlewares\Third_Party\FreeRTOS\Source\event_groups.c': compiler options has been changed.
+'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261110\Middlewares\Third_Party\FreeRTOS\Source\list.c': compiler options has been changed.
+'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261110\Middlewares\Third_Party\FreeRTOS\Source\portable\MemMang\heap_4.c': compiler options has been changed.
+'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261110\Middlewares\Third_Party\FreeRTOS\Source\portable\RVDS\ARM_CM3\port.c': compiler options has been changed.
+'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261110\Middlewares\Third_Party\FreeRTOS\Source\queue.c': compiler options has been changed.
+'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261110\Middlewares\Third_Party\FreeRTOS\Source\stream_buffer.c': compiler options has been changed.
+'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261110\Middlewares\Third_Party\FreeRTOS\Source\tasks.c': compiler options has been changed.
+'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261110\Middlewares\Third_Party\FreeRTOS\Source\timers.c': compiler options has been changed.
+'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261110\MyApp\airpress.c': compiler options has been changed.
+'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261110\MyApp\at24.c': compiler options has been changed.
+'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261110\MyApp\bsp_buz.c': compiler options has been changed.
+'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261110\MyApp\callback.c': compiler options has been changed.
+'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261110\MyApp\cylclamp.c': compiler options has been changed.
+'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261110\MyApp\cyldoor.c': compiler options has been changed.
+'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261110\MyApp\cyldrain.c': compiler options has been changed.
+'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261110\MyApp\cyllift.c': compiler options has been changed.
+'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261110\MyApp\cyllock.c': compiler options has been changed.
+'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261110\MyApp\cylprechg.c': compiler options has been changed.
+'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261110\MyApp\cylrotate.c': compiler options has been changed.
+'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261110\MyApp\emstop.c': compiler options has been changed.
+'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261110\MyApp\fancooling.c': compiler options has been changed.
+'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261110\MyApp\fanexhaust.c': compiler options has been changed.
+'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261110\MyApp\flash.c': compiler options has been changed.
+'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261110\MyApp\flowsensor.c': compiler options has been changed.
+'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261110\MyApp\hmi.c': compiler options has been changed.
+'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261110\MyApp\i2cat.c': compiler options has been changed.
+'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261110\MyApp\i2cth.c': compiler options has been changed.
+'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261110\MyApp\isensor.c': compiler options has been changed.
+'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261110\MyApp\key.c': compiler options has been changed.
+'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261110\MyApp\led.c': compiler options has been changed.
+'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261110\MyApp\lightled.c': compiler options has been changed.
+'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261110\MyApp\magnetron.c': compiler options has been changed.
+'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261110\MyApp\myinit.c': compiler options has been changed.
+'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261110\MyApp\myiwdg.c': compiler options has been changed.
+'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261110\MyApp\public.c': compiler options has been changed.
+'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261110\MyApp\sldrelay.c': compiler options has been changed.
+'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261110\MyApp\thsensor.c': compiler options has been changed.
+'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261110\MyApp\timer6.c': compiler options has been changed.
+'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261110\MyApp\tnkblow.c': compiler options has been changed.
+'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261110\MyApp\tpsensor.c': compiler options has been changed.
 
-[2026-11-13 15:06:56]	[done]
+[2026-11-20 17:10:21]	[done]
 	build successfully !
 
-[2026-11-13 15:11:45]	[info] incremental build: 3 source files changed
+[2026-11-20 17:11:43]	[info] incremental build: 43 source files changed
 These source files will be recompiled
 ---
-'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261110\MyApp\magnetron.c': source file has been changed.
-'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261110\MyApp\public.c': source file has been changed.
-'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261110\MyApp\tpsensor.c': source file has been changed.
+'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261110\Core\Src\freertos.c': dependence 'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261110\Core\Inc\FreeRTOSConfig.h' has been changed.
+'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261110\Core\Src\main.c': dependence 'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261110\Core\Inc\FreeRTOSConfig.h' has been changed.
+'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261110\Core\Src\stm32f1xx_it.c': dependence 'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261110\Core\Inc\FreeRTOSConfig.h' has been changed.
+'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261110\Middlewares\Third_Party\FreeRTOS\Source\CMSIS_RTOS\cmsis_os.c': dependence 'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261110\Core\Inc\FreeRTOSConfig.h' has been changed.
+'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261110\Middlewares\Third_Party\FreeRTOS\Source\croutine.c': dependence 'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261110\Core\Inc\FreeRTOSConfig.h' has been changed.
+'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261110\Middlewares\Third_Party\FreeRTOS\Source\event_groups.c': dependence 'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261110\Core\Inc\FreeRTOSConfig.h' has been changed.
+'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261110\Middlewares\Third_Party\FreeRTOS\Source\list.c': dependence 'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261110\Core\Inc\FreeRTOSConfig.h' has been changed.
+'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261110\Middlewares\Third_Party\FreeRTOS\Source\portable\MemMang\heap_4.c': dependence 'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261110\Core\Inc\FreeRTOSConfig.h' has been changed.
+'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261110\Middlewares\Third_Party\FreeRTOS\Source\portable\RVDS\ARM_CM3\port.c': dependence 'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261110\Core\Inc\FreeRTOSConfig.h' has been changed.
+'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261110\Middlewares\Third_Party\FreeRTOS\Source\queue.c': dependence 'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261110\Core\Inc\FreeRTOSConfig.h' has been changed.
+'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261110\Middlewares\Third_Party\FreeRTOS\Source\stream_buffer.c': dependence 'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261110\Core\Inc\FreeRTOSConfig.h' has been changed.
+'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261110\Middlewares\Third_Party\FreeRTOS\Source\tasks.c': dependence 'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261110\Core\Inc\FreeRTOSConfig.h' has been changed.
+'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261110\Middlewares\Third_Party\FreeRTOS\Source\timers.c': dependence 'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261110\Core\Inc\FreeRTOSConfig.h' has been changed.
+'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261110\MyApp\airpress.c': dependence 'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261110\Core\Inc\FreeRTOSConfig.h' has been changed.
+'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261110\MyApp\at24.c': dependence 'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261110\Core\Inc\FreeRTOSConfig.h' has been changed.
+'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261110\MyApp\callback.c': dependence 'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261110\Core\Inc\FreeRTOSConfig.h' has been changed.
+'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261110\MyApp\cylclamp.c': dependence 'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261110\Core\Inc\FreeRTOSConfig.h' has been changed.
+'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261110\MyApp\cyldoor.c': dependence 'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261110\Core\Inc\FreeRTOSConfig.h' has been changed.
+'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261110\MyApp\cyldrain.c': dependence 'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261110\Core\Inc\FreeRTOSConfig.h' has been changed.
+'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261110\MyApp\cyllift.c': dependence 'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261110\Core\Inc\FreeRTOSConfig.h' has been changed.
+'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261110\MyApp\cyllock.c': dependence 'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261110\Core\Inc\FreeRTOSConfig.h' has been changed.
+'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261110\MyApp\cylprechg.c': dependence 'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261110\Core\Inc\FreeRTOSConfig.h' has been changed.
+'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261110\MyApp\cylrotate.c': dependence 'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261110\Core\Inc\FreeRTOSConfig.h' has been changed.
+'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261110\MyApp\emstop.c': dependence 'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261110\Core\Inc\FreeRTOSConfig.h' has been changed.
+'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261110\MyApp\fancooling.c': dependence 'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261110\Core\Inc\FreeRTOSConfig.h' has been changed.
+'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261110\MyApp\fanexhaust.c': dependence 'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261110\Core\Inc\FreeRTOSConfig.h' has been changed.
+'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261110\MyApp\flash.c': dependence 'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261110\Core\Inc\FreeRTOSConfig.h' has been changed.
+'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261110\MyApp\flowsensor.c': dependence 'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261110\Core\Inc\FreeRTOSConfig.h' has been changed.
+'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261110\MyApp\hmi.c': dependence 'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261110\Core\Inc\FreeRTOSConfig.h' has been changed.
+'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261110\MyApp\i2cat.c': dependence 'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261110\Core\Inc\FreeRTOSConfig.h' has been changed.
+'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261110\MyApp\i2cth.c': dependence 'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261110\Core\Inc\FreeRTOSConfig.h' has been changed.
+'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261110\MyApp\isensor.c': dependence 'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261110\Core\Inc\FreeRTOSConfig.h' has been changed.
+'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261110\MyApp\led.c': dependence 'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261110\Core\Inc\FreeRTOSConfig.h' has been changed.
+'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261110\MyApp\lightled.c': dependence 'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261110\Core\Inc\FreeRTOSConfig.h' has been changed.
+'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261110\MyApp\magnetron.c': dependence 'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261110\Core\Inc\FreeRTOSConfig.h' has been changed.
+'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261110\MyApp\myinit.c': dependence 'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261110\Core\Inc\FreeRTOSConfig.h' has been changed.
+'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261110\MyApp\myiwdg.c': dependence 'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261110\Core\Inc\FreeRTOSConfig.h' has been changed.
+'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261110\MyApp\public.c': dependence 'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261110\Core\Inc\FreeRTOSConfig.h' has been changed.
+'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261110\MyApp\sldrelay.c': dependence 'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261110\Core\Inc\FreeRTOSConfig.h' has been changed.
+'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261110\MyApp\thsensor.c': dependence 'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261110\Core\Inc\FreeRTOSConfig.h' has been changed.
+'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261110\MyApp\timer6.c': dependence 'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261110\Core\Inc\FreeRTOSConfig.h' has been changed.
+'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261110\MyApp\tnkblow.c': dependence 'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261110\Core\Inc\FreeRTOSConfig.h' has been changed.
+'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261110\MyApp\tpsensor.c': dependence 'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261110\Core\Inc\FreeRTOSConfig.h' has been changed.
 
-[2026-11-13 15:11:47]	[done]
+[2026-11-20 17:11:49]	[done]
 	build successfully !
 
-[2026-11-13 15:23:53]	[info] incremental build: 3 source files changed
-These source files will be recompiled
----
-'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261110\Core\Src\stm32f1xx_it.c': source file has been changed.
-'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261110\MyApp\hmi.c': source file has been changed.
-'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261110\MyApp\lightled.c': source file has been changed.
-
-[2026-11-13 15:23:55]	link failed !, exit code: 1
-   at unify_builder.Program.Main(String[] args_)
----
-Error: L6200E: Symbol HAL_TIM_PWM_PulseFinishedCallback multiply defined (by lightled.o and callback.o).
-Not enough information to list image symbols.
-Not enough information to list the image map.
-Finished: 2 information, 0 warning and 1 error messages.
-
-
-[2026-11-13 15:24:42]	[info] incremental build: 1 source files changed
-These source files will be recompiled
----
-'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261110\MyApp\callback.c': source file has been changed.
-
-[2026-11-13 15:24:43]	[done]
+[2026-11-20 17:14:36]	[done]
 	build successfully !
 
-[2026-11-13 15:34:50]	[info] incremental build: 1 source files changed
+[2026-11-23 09:04:34]	[info] incremental build: 72 source files changed
 These source files will be recompiled
 ---
-'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261110\Core\Src\main.c': source file has been changed.
+'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261126\Core\Src\adc.c': compiler options has been changed.
+'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261126\Core\Src\dma.c': compiler options has been changed.
+'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261126\Core\Src\freertos.c': source file has been changed.
+'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261126\Core\Src\gpio.c': compiler options has been changed.
+'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261126\Core\Src\iwdg.c': compiler options has been changed.
+'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261126\Core\Src\main.c': compiler options has been changed.
+'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261126\Core\Src\stm32f1xx_hal_msp.c': compiler options has been changed.
+'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261126\Core\Src\stm32f1xx_hal_timebase_tim.c': compiler options has been changed.
+'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261126\Core\Src\stm32f1xx_it.c': compiler options has been changed.
+'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261126\Core\Src\system_stm32f1xx.c': compiler options has been changed.
+'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261126\Core\Src\tim.c': compiler options has been changed.
+'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261126\Core\Src\usart.c': compiler options has been changed.
+'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261126\Drivers\STM32F1xx_HAL_Driver\Src\stm32f1xx_hal.c': compiler options has been changed.
+'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261126\Drivers\STM32F1xx_HAL_Driver\Src\stm32f1xx_hal_adc.c': compiler options has been changed.
+'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261126\Drivers\STM32F1xx_HAL_Driver\Src\stm32f1xx_hal_adc_ex.c': compiler options has been changed.
+'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261126\Drivers\STM32F1xx_HAL_Driver\Src\stm32f1xx_hal_cortex.c': compiler options has been changed.
+'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261126\Drivers\STM32F1xx_HAL_Driver\Src\stm32f1xx_hal_dma.c': compiler options has been changed.
+'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261126\Drivers\STM32F1xx_HAL_Driver\Src\stm32f1xx_hal_exti.c': compiler options has been changed.
+'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261126\Drivers\STM32F1xx_HAL_Driver\Src\stm32f1xx_hal_flash.c': compiler options has been changed.
+'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261126\Drivers\STM32F1xx_HAL_Driver\Src\stm32f1xx_hal_flash_ex.c': compiler options has been changed.
+'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261126\Drivers\STM32F1xx_HAL_Driver\Src\stm32f1xx_hal_gpio.c': compiler options has been changed.
+'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261126\Drivers\STM32F1xx_HAL_Driver\Src\stm32f1xx_hal_gpio_ex.c': compiler options has been changed.
+'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261126\Drivers\STM32F1xx_HAL_Driver\Src\stm32f1xx_hal_iwdg.c': compiler options has been changed.
+'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261126\Drivers\STM32F1xx_HAL_Driver\Src\stm32f1xx_hal_pwr.c': compiler options has been changed.
+'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261126\Drivers\STM32F1xx_HAL_Driver\Src\stm32f1xx_hal_rcc.c': compiler options has been changed.
+'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261126\Drivers\STM32F1xx_HAL_Driver\Src\stm32f1xx_hal_rcc_ex.c': compiler options has been changed.
+'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261126\Drivers\STM32F1xx_HAL_Driver\Src\stm32f1xx_hal_tim.c': compiler options has been changed.
+'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261126\Drivers\STM32F1xx_HAL_Driver\Src\stm32f1xx_hal_tim_ex.c': compiler options has been changed.
+'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261126\Drivers\STM32F1xx_HAL_Driver\Src\stm32f1xx_hal_uart.c': compiler options has been changed.
+'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261126\MDK-ARM\startup_stm32f103xe.s': compiler options has been changed.
+'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261126\Middlewares\Third_Party\FreeRTOS\Source\CMSIS_RTOS\cmsis_os.c': compiler options has been changed.
+'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261126\Middlewares\Third_Party\FreeRTOS\Source\croutine.c': compiler options has been changed.
+'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261126\Middlewares\Third_Party\FreeRTOS\Source\event_groups.c': compiler options has been changed.
+'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261126\Middlewares\Third_Party\FreeRTOS\Source\list.c': compiler options has been changed.
+'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261126\Middlewares\Third_Party\FreeRTOS\Source\portable\MemMang\heap_4.c': compiler options has been changed.
+'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261126\Middlewares\Third_Party\FreeRTOS\Source\portable\RVDS\ARM_CM3\port.c': compiler options has been changed.
+'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261126\Middlewares\Third_Party\FreeRTOS\Source\queue.c': compiler options has been changed.
+'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261126\Middlewares\Third_Party\FreeRTOS\Source\stream_buffer.c': compiler options has been changed.
+'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261126\Middlewares\Third_Party\FreeRTOS\Source\tasks.c': compiler options has been changed.
+'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261126\Middlewares\Third_Party\FreeRTOS\Source\timers.c': compiler options has been changed.
+'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261126\MyApp\airpress.c': compiler options has been changed.
+'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261126\MyApp\at24.c': source file has been changed.
+'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261126\MyApp\bsp_buz.c': compiler options has been changed.
+'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261126\MyApp\callback.c': compiler options has been changed.
+'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261126\MyApp\cylclamp.c': source file has been changed.
+'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261126\MyApp\cyldoor.c': source file has been changed.
+'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261126\MyApp\cyldrain.c': source file has been changed.
+'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261126\MyApp\cyllift.c': source file has been changed.
+'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261126\MyApp\cyllock.c': source file has been changed.
+'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261126\MyApp\cylprechg.c': source file has been changed.
+'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261126\MyApp\cylrotate.c': source file has been changed.
+'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261126\MyApp\emstop.c': compiler options has been changed.
+'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261126\MyApp\fancooling.c': compiler options has been changed.
+'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261126\MyApp\fanexhaust.c': source file has been changed.
+'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261126\MyApp\flash.c': source file has been changed.
+'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261126\MyApp\flowsensor.c': source file has been changed.
+'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261126\MyApp\hmi.c': source file has been changed.
+'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261126\MyApp\i2cat.c': compiler options has been changed.
+'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261126\MyApp\i2cth.c': compiler options has been changed.
+'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261126\MyApp\isensor.c': compiler options has been changed.
+'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261126\MyApp\key.c': compiler options has been changed.
+'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261126\MyApp\led.c': compiler options has been changed.
+'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261126\MyApp\lightled.c': compiler options has been changed.
+'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261126\MyApp\magnetron.c': source file has been changed.
+'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261126\MyApp\myinit.c': compiler options has been changed.
+'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261126\MyApp\myiwdg.c': compiler options has been changed.
+'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261126\MyApp\public.c': source file has been changed.
+'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261126\MyApp\sldrelay.c': compiler options has been changed.
+'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261126\MyApp\thsensor.c': compiler options has been changed.
+'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261126\MyApp\timer6.c': compiler options has been changed.
+'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261126\MyApp\tnkblow.c': compiler options has been changed.
+'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261126\MyApp\tpsensor.c': source file has been changed.
 
-[2026-11-13 15:34:52]	[done]
+[2026-11-23 09:04:49]	[done]
 	build successfully !
 
-[2026-11-13 15:38:32]	[info] incremental build: 1 source files changed
+[2026-11-23 09:41:03]	[info] incremental build: 33 source files changed
 These source files will be recompiled
 ---
-'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261110\Core\Src\main.c': source file has been changed.
+'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261126\Core\Src\freertos.c': source file has been changed.
+'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261126\Core\Src\main.c': dependence 'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261126\MyApp\hmi.h' has been changed.
+'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261126\Core\Src\stm32f1xx_it.c': dependence 'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261126\MyApp\hmi.h' has been changed.
+'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261126\MyApp\airpress.c': dependence 'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261126\MyApp\hmi.h' has been changed.
+'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261126\MyApp\at24.c': dependence 'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261126\MyApp\hmi.h' has been changed.
+'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261126\MyApp\callback.c': dependence 'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261126\MyApp\hmi.h' has been changed.
+'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261126\MyApp\cylclamp.c': dependence 'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261126\MyApp\hmi.h' has been changed.
+'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261126\MyApp\cyldoor.c': dependence 'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261126\MyApp\hmi.h' has been changed.
+'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261126\MyApp\cyldrain.c': dependence 'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261126\MyApp\hmi.h' has been changed.
+'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261126\MyApp\cyllift.c': dependence 'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261126\MyApp\hmi.h' has been changed.
+'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261126\MyApp\cyllock.c': dependence 'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261126\MyApp\hmi.h' has been changed.
+'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261126\MyApp\cylprechg.c': dependence 'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261126\MyApp\hmi.h' has been changed.
+'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261126\MyApp\cylrotate.c': dependence 'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261126\MyApp\hmi.h' has been changed.
+'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261126\MyApp\emstop.c': dependence 'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261126\MyApp\hmi.h' has been changed.
+'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261126\MyApp\fancooling.c': dependence 'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261126\MyApp\hmi.h' has been changed.
+'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261126\MyApp\fanexhaust.c': dependence 'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261126\MyApp\hmi.h' has been changed.
+'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261126\MyApp\flash.c': dependence 'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261126\MyApp\hmi.h' has been changed.
+'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261126\MyApp\flowsensor.c': dependence 'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261126\MyApp\hmi.h' has been changed.
+'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261126\MyApp\hmi.c': dependence 'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261126\MyApp\hmi.h' has been changed.
+'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261126\MyApp\i2cat.c': dependence 'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261126\MyApp\hmi.h' has been changed.
+'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261126\MyApp\i2cth.c': dependence 'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261126\MyApp\hmi.h' has been changed.
+'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261126\MyApp\isensor.c': dependence 'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261126\MyApp\hmi.h' has been changed.
+'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261126\MyApp\led.c': dependence 'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261126\MyApp\hmi.h' has been changed.
+'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261126\MyApp\lightled.c': dependence 'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261126\MyApp\hmi.h' has been changed.
+'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261126\MyApp\magnetron.c': dependence 'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261126\MyApp\hmi.h' has been changed.
+'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261126\MyApp\myinit.c': dependence 'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261126\MyApp\hmi.h' has been changed.
+'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261126\MyApp\myiwdg.c': dependence 'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261126\MyApp\hmi.h' has been changed.
+'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261126\MyApp\public.c': dependence 'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261126\MyApp\hmi.h' has been changed.
+'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261126\MyApp\sldrelay.c': dependence 'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261126\MyApp\hmi.h' has been changed.
+'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261126\MyApp\thsensor.c': dependence 'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261126\MyApp\hmi.h' has been changed.
+'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261126\MyApp\timer6.c': dependence 'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261126\MyApp\hmi.h' has been changed.
+'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261126\MyApp\tnkblow.c': dependence 'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261126\MyApp\hmi.h' has been changed.
+'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261126\MyApp\tpsensor.c': dependence 'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261126\MyApp\hmi.h' has been changed.
 
-[2026-11-13 15:38:32]	compilation failed at : "c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261110\Core\Src\main.c", exit code: 1
+[2026-11-23 09:41:07]	[done]
+	build successfully !
+
+[2026-11-23 10:06:15]	[done]
+	build successfully !
+
+[2026-11-23 10:06:32]	[info] incremental build: 72 source files changed
+These source files will be recompiled
+---
+'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261126\Core\Src\adc.c': compiler options has been changed.
+'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261126\Core\Src\dma.c': compiler options has been changed.
+'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261126\Core\Src\freertos.c': compiler options has been changed.
+'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261126\Core\Src\gpio.c': compiler options has been changed.
+'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261126\Core\Src\iwdg.c': compiler options has been changed.
+'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261126\Core\Src\main.c': compiler options has been changed.
+'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261126\Core\Src\stm32f1xx_hal_msp.c': compiler options has been changed.
+'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261126\Core\Src\stm32f1xx_hal_timebase_tim.c': compiler options has been changed.
+'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261126\Core\Src\stm32f1xx_it.c': compiler options has been changed.
+'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261126\Core\Src\system_stm32f1xx.c': compiler options has been changed.
+'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261126\Core\Src\tim.c': compiler options has been changed.
+'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261126\Core\Src\usart.c': compiler options has been changed.
+'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261126\Drivers\STM32F1xx_HAL_Driver\Src\stm32f1xx_hal.c': compiler options has been changed.
+'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261126\Drivers\STM32F1xx_HAL_Driver\Src\stm32f1xx_hal_adc.c': compiler options has been changed.
+'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261126\Drivers\STM32F1xx_HAL_Driver\Src\stm32f1xx_hal_adc_ex.c': compiler options has been changed.
+'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261126\Drivers\STM32F1xx_HAL_Driver\Src\stm32f1xx_hal_cortex.c': compiler options has been changed.
+'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261126\Drivers\STM32F1xx_HAL_Driver\Src\stm32f1xx_hal_dma.c': compiler options has been changed.
+'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261126\Drivers\STM32F1xx_HAL_Driver\Src\stm32f1xx_hal_exti.c': compiler options has been changed.
+'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261126\Drivers\STM32F1xx_HAL_Driver\Src\stm32f1xx_hal_flash.c': compiler options has been changed.
+'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261126\Drivers\STM32F1xx_HAL_Driver\Src\stm32f1xx_hal_flash_ex.c': compiler options has been changed.
+'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261126\Drivers\STM32F1xx_HAL_Driver\Src\stm32f1xx_hal_gpio.c': compiler options has been changed.
+'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261126\Drivers\STM32F1xx_HAL_Driver\Src\stm32f1xx_hal_gpio_ex.c': compiler options has been changed.
+'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261126\Drivers\STM32F1xx_HAL_Driver\Src\stm32f1xx_hal_iwdg.c': compiler options has been changed.
+'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261126\Drivers\STM32F1xx_HAL_Driver\Src\stm32f1xx_hal_pwr.c': compiler options has been changed.
+'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261126\Drivers\STM32F1xx_HAL_Driver\Src\stm32f1xx_hal_rcc.c': compiler options has been changed.
+'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261126\Drivers\STM32F1xx_HAL_Driver\Src\stm32f1xx_hal_rcc_ex.c': compiler options has been changed.
+'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261126\Drivers\STM32F1xx_HAL_Driver\Src\stm32f1xx_hal_tim.c': compiler options has been changed.
+'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261126\Drivers\STM32F1xx_HAL_Driver\Src\stm32f1xx_hal_tim_ex.c': compiler options has been changed.
+'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261126\Drivers\STM32F1xx_HAL_Driver\Src\stm32f1xx_hal_uart.c': compiler options has been changed.
+'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261126\MDK-ARM\startup_stm32f103xe.s': compiler options has been changed.
+'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261126\Middlewares\Third_Party\FreeRTOS\Source\CMSIS_RTOS\cmsis_os.c': compiler options has been changed.
+'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261126\Middlewares\Third_Party\FreeRTOS\Source\croutine.c': compiler options has been changed.
+'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261126\Middlewares\Third_Party\FreeRTOS\Source\event_groups.c': compiler options has been changed.
+'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261126\Middlewares\Third_Party\FreeRTOS\Source\list.c': compiler options has been changed.
+'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261126\Middlewares\Third_Party\FreeRTOS\Source\portable\MemMang\heap_4.c': compiler options has been changed.
+'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261126\Middlewares\Third_Party\FreeRTOS\Source\portable\RVDS\ARM_CM3\port.c': compiler options has been changed.
+'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261126\Middlewares\Third_Party\FreeRTOS\Source\queue.c': compiler options has been changed.
+'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261126\Middlewares\Third_Party\FreeRTOS\Source\stream_buffer.c': compiler options has been changed.
+'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261126\Middlewares\Third_Party\FreeRTOS\Source\tasks.c': compiler options has been changed.
+'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261126\Middlewares\Third_Party\FreeRTOS\Source\timers.c': compiler options has been changed.
+'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261126\MyApp\airpress.c': compiler options has been changed.
+'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261126\MyApp\at24.c': compiler options has been changed.
+'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261126\MyApp\bsp_buz.c': compiler options has been changed.
+'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261126\MyApp\callback.c': compiler options has been changed.
+'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261126\MyApp\cylclamp.c': compiler options has been changed.
+'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261126\MyApp\cyldoor.c': compiler options has been changed.
+'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261126\MyApp\cyldrain.c': compiler options has been changed.
+'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261126\MyApp\cyllift.c': compiler options has been changed.
+'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261126\MyApp\cyllock.c': compiler options has been changed.
+'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261126\MyApp\cylprechg.c': compiler options has been changed.
+'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261126\MyApp\cylrotate.c': compiler options has been changed.
+'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261126\MyApp\emstop.c': compiler options has been changed.
+'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261126\MyApp\fancooling.c': compiler options has been changed.
+'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261126\MyApp\fanexhaust.c': compiler options has been changed.
+'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261126\MyApp\flash.c': compiler options has been changed.
+'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261126\MyApp\flowsensor.c': compiler options has been changed.
+'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261126\MyApp\hmi.c': compiler options has been changed.
+'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261126\MyApp\i2cat.c': compiler options has been changed.
+'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261126\MyApp\i2cth.c': compiler options has been changed.
+'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261126\MyApp\isensor.c': compiler options has been changed.
+'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261126\MyApp\key.c': compiler options has been changed.
+'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261126\MyApp\led.c': compiler options has been changed.
+'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261126\MyApp\lightled.c': compiler options has been changed.
+'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261126\MyApp\magnetron.c': compiler options has been changed.
+'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261126\MyApp\myinit.c': compiler options has been changed.
+'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261126\MyApp\myiwdg.c': compiler options has been changed.
+'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261126\MyApp\public.c': compiler options has been changed.
+'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261126\MyApp\sldrelay.c': compiler options has been changed.
+'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261126\MyApp\thsensor.c': compiler options has been changed.
+'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261126\MyApp\timer6.c': compiler options has been changed.
+'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261126\MyApp\tnkblow.c': compiler options has been changed.
+'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261126\MyApp\tpsensor.c': compiler options has been changed.
+
+[2026-11-23 10:06:41]	[done]
+	build successfully !
+
+[2026-11-23 10:26:45]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261126\MyApp\myinit.c': source file has been changed.
+
+[2026-11-23 10:26:46]	[done]
+	build successfully !
+
+[2026-11-23 10:37:30]	[info] incremental build: 2 source files changed
+These source files will be recompiled
+---
+'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261126\Core\Src\freertos.c': source file has been changed.
+'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261126\MyApp\at24.c': source file has been changed.
+
+[2026-11-23 10:37:32]	[done]
+	build successfully !
+
+[2026-11-23 13:04:10]	[info] incremental build: 2 source files changed
+These source files will be recompiled
+---
+'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261126\Core\Src\freertos.c': source file has been changed.
+'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261126\MyApp\at24.c': source file has been changed.
+
+[2026-11-23 13:04:11]	compilation failed at : "c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261126\Core\Src\freertos.c", exit code: 1
 command: 
-  "C:\Keil_v5\ARM\ARMCCv506u7\bin\armcc.exe" -c --apcs=interwork -I. -ICore/Inc -IDrivers/STM32F1xx_HAL_Driver/Inc -IDrivers/STM32F1xx_HAL_Driver/Inc/Legacy -IDrivers/CMSIS/Device/ST/STM32F1xx/Include -IDrivers/CMSIS/Include -IMyApp -IMiddlewares/Third_Party/FreeRTOS/Source/include -IMiddlewares/Third_Party/FreeRTOS/Source/portable/RVDS/ARM_CM3 -IMiddlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS -I.cmsis/include -IMDK-ARM/RTE/_V3.0-HAL-FRAME-PWM-Heating -D"USE_HAL_DRIVER" -D"STM32F103xE" -D"STM32F10X_HD" --cpu Cortex-M3 --li --c99 -O0 --split_sections --diag_suppress=1 --diag_suppress=1295 -g -o .\build\V3.0-HAL-FRAME-PWM-Heating\.obj\Core\Src\main.o --no_depend_system_headers --depend .\build\V3.0-HAL-FRAME-PWM-Heating\.obj\Core\Src\main.d .\Core\Src\main.c
+  "C:\Keil_v5\ARM\ARMCCv506u7\bin\armcc.exe" -c --apcs=interwork -I. -ICore/Inc -IDrivers/STM32F1xx_HAL_Driver/Inc -IDrivers/STM32F1xx_HAL_Driver/Inc/Legacy -IDrivers/CMSIS/Device/ST/STM32F1xx/Include -IDrivers/CMSIS/Include -IMyApp -IMiddlewares/Third_Party/FreeRTOS/Source/include -IMiddlewares/Third_Party/FreeRTOS/Source/portable/RVDS/ARM_CM3 -IMiddlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS -I.cmsis/include -IMDK-ARM/RTE/_V3.0-HAL-FRAME-PWM-Heating -D"USE_HAL_DRIVER" -D"STM32F103xE" -D"STM32F10X_HD" --cpu Cortex-M3 --li --c99 -D__MICROLIB -O0 --split_sections --diag_suppress=1 --diag_suppress=1295 -g -o .\build\V3.0-HAL-FRAME-PWM-Heating\.obj\Core\Src\freertos.o --no_depend_system_headers --depend .\build\V3.0-HAL-FRAME-PWM-Heating\.obj\Core\Src\freertos.d .\Core\Src\freertos.c
    at unify_builder.Program.Main(String[] args_)
 ---
-".\Core\Src\main.c", line 54: Error:  #20: identifier "buzzerBinarySemHandle" is undefined
-          xSemaphoreTake(buzzerBinarySemHandle, 0);
+".\Core\Src\freertos.c", line 688: Error:  #8: missing closing quote
+              Log_printf(TMPry.ubLogFun, "PreCharge TimeOut Value:%d ,DisCharge TimeOut Value:%d ,Max Limit Temperature Value:%d ,//预加压超时时间设定参数,泄压超时时间设定参数,温度上限设定参数
+              ^
+".\Core\Src\freertos.c", line 688: Error:  #7: unrecognized token
+              Log_printf(TMPry.ubLogFun, "PreCharge TimeOut Value:%d ,DisCharge TimeOut Value:%d ,Max Limit Temperature Value:%d ,//预加压超时时间设定参数,泄压超时时间设定参数,温度上限设定参数
+              ^
+".\Core\Src\freertos.c", line 688: Error:  #18: expected a ")"
+              Log_printf(TMPry.ubLogFun, "PreCharge TimeOut Value:%d ,DisCharge TimeOut Value:%d ,Max Limit Temperature Value:%d ,//预加压超时时间设定参数,泄压超时时间设定参数,温度上限设定参数
+              ^
+".\Core\Src\freertos.c", line 688: Error:  #7: unrecognized token
+              Log_printf(TMPry.ubLogFun, "PreCharge TimeOut Value:%d ,DisCharge TimeOut Value:%d ,Max Limit Temperature Value:%d ,//预加压超时时间设定参数,泄压超时时间设定参数,温度上限设定参数
+              ^
+".\Core\Src\freertos.c", line 688: Error:  #8: missing closing quote
+              Log_printf(TMPry.ubLogFun, "PreCharge TimeOut Value:%d ,DisCharge TimeOut Value:%d ,Max Limit Temperature Value:%d ,//预加压超时时间设定参数,泄压超时时间设定参数,温度上限设定参数
+              ^
+.\Core\Src\freertos.c: 0 warnings, 5 errors
+
+[2026-11-23 13:06:24]	[info] incremental build: 2 source files changed
+These source files will be recompiled
+---
+'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261126\Core\Src\freertos.c': source file has been changed.
+'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261126\MyApp\at24.c': source file has been changed.
+
+[2026-11-23 13:06:24]	compilation failed at : "c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261126\Core\Src\freertos.c", exit code: 1
+command: 
+  "C:\Keil_v5\ARM\ARMCCv506u7\bin\armcc.exe" -c --apcs=interwork -I. -ICore/Inc -IDrivers/STM32F1xx_HAL_Driver/Inc -IDrivers/STM32F1xx_HAL_Driver/Inc/Legacy -IDrivers/CMSIS/Device/ST/STM32F1xx/Include -IDrivers/CMSIS/Include -IMyApp -IMiddlewares/Third_Party/FreeRTOS/Source/include -IMiddlewares/Third_Party/FreeRTOS/Source/portable/RVDS/ARM_CM3 -IMiddlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS -I.cmsis/include -IMDK-ARM/RTE/_V3.0-HAL-FRAME-PWM-Heating -D"USE_HAL_DRIVER" -D"STM32F103xE" -D"STM32F10X_HD" --cpu Cortex-M3 --li --c99 -D__MICROLIB -O0 --split_sections --diag_suppress=1 --diag_suppress=1295 -g -o .\build\V3.0-HAL-FRAME-PWM-Heating\.obj\Core\Src\freertos.o --no_depend_system_headers --depend .\build\V3.0-HAL-FRAME-PWM-Heating\.obj\Core\Src\freertos.d .\Core\Src\freertos.c
+   at unify_builder.Program.Main(String[] args_)
+---
+".\Core\Src\freertos.c", line 688: Error:  #8: missing closing quote
+              Log_printf(TMPry.ubLogFun, "PreCharge TimeOut Value:%d ,DisCharge TimeOut Value:%d ,Max Limit Temperature Value:%d ,/*预加压超时时间设定参数,泄压超时时间设定参数,温度上限设定参数*/
+              ^
+".\Core\Src\freertos.c", line 688: Error:  #7: unrecognized token
+              Log_printf(TMPry.ubLogFun, "PreCharge TimeOut Value:%d ,DisCharge TimeOut Value:%d ,Max Limit Temperature Value:%d ,/*预加压超时时间设定参数,泄压超时时间设定参数,温度上限设定参数*/
+              ^
+".\Core\Src\freertos.c", line 688: Error:  #18: expected a ")"
+              Log_printf(TMPry.ubLogFun, "PreCharge TimeOut Value:%d ,DisCharge TimeOut Value:%d ,Max Limit Temperature Value:%d ,/*预加压超时时间设定参数,泄压超时时间设定参数,温度上限设定参数*/
+              ^
+".\Core\Src\freertos.c", line 688: Error:  #7: unrecognized token
+              Log_printf(TMPry.ubLogFun, "PreCharge TimeOut Value:%d ,DisCharge TimeOut Value:%d ,Max Limit Temperature Value:%d ,/*预加压超时时间设定参数,泄压超时时间设定参数,温度上限设定参数*/
+              ^
+".\Core\Src\freertos.c", line 688: Error:  #8: missing closing quote
+              Log_printf(TMPry.ubLogFun, "PreCharge TimeOut Value:%d ,DisCharge TimeOut Value:%d ,Max Limit Temperature Value:%d ,/*预加压超时时间设定参数,泄压超时时间设定参数,温度上限设定参数*/
+              ^
+.\Core\Src\freertos.c: 0 warnings, 5 errors
+
+[2026-11-23 13:06:52]	[info] incremental build: 2 source files changed
+These source files will be recompiled
+---
+'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261126\Core\Src\freertos.c': source file has been changed.
+'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261126\MyApp\at24.c': source file has been changed.
+
+[2026-11-23 13:06:52]	compilation failed at : "c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261126\Core\Src\freertos.c", exit code: 1
+command: 
+  "C:\Keil_v5\ARM\ARMCCv506u7\bin\armcc.exe" -c --apcs=interwork -I. -ICore/Inc -IDrivers/STM32F1xx_HAL_Driver/Inc -IDrivers/STM32F1xx_HAL_Driver/Inc/Legacy -IDrivers/CMSIS/Device/ST/STM32F1xx/Include -IDrivers/CMSIS/Include -IMyApp -IMiddlewares/Third_Party/FreeRTOS/Source/include -IMiddlewares/Third_Party/FreeRTOS/Source/portable/RVDS/ARM_CM3 -IMiddlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS -I.cmsis/include -IMDK-ARM/RTE/_V3.0-HAL-FRAME-PWM-Heating -D"USE_HAL_DRIVER" -D"STM32F103xE" -D"STM32F10X_HD" --cpu Cortex-M3 --li --c99 -D__MICROLIB -O0 --split_sections --diag_suppress=1 --diag_suppress=1295 -g -o .\build\V3.0-HAL-FRAME-PWM-Heating\.obj\Core\Src\freertos.o --no_depend_system_headers --depend .\build\V3.0-HAL-FRAME-PWM-Heating\.obj\Core\Src\freertos.d .\Core\Src\freertos.c
+   at unify_builder.Program.Main(String[] args_)
+---
+".\Core\Src\freertos.c", line 688: Error:  #8: missing closing quote
+              Log_printf(TMPry.ubLogFun, "PreCharge TimeOut Value:%d ,DisCharge TimeOut Value:%d ,Max Limit Temperature Value:%d ,
+              ^
+".\Core\Src\freertos.c", line 688: Error:  #7: unrecognized token
+              Log_printf(TMPry.ubLogFun, "PreCharge TimeOut Value:%d ,DisCharge TimeOut Value:%d ,Max Limit Temperature Value:%d ,
+              ^
+".\Core\Src\freertos.c", line 688: Error:  #18: expected a ")"
+              Log_printf(TMPry.ubLogFun, "PreCharge TimeOut Value:%d ,DisCharge TimeOut Value:%d ,Max Limit Temperature Value:%d ,
+              ^
+".\Core\Src\freertos.c", line 688: Error:  #7: unrecognized token
+              Log_printf(TMPry.ubLogFun, "PreCharge TimeOut Value:%d ,DisCharge TimeOut Value:%d ,Max Limit Temperature Value:%d ,
+              ^
+".\Core\Src\freertos.c", line 688: Error:  #8: missing closing quote
+              Log_printf(TMPry.ubLogFun, "PreCharge TimeOut Value:%d ,DisCharge TimeOut Value:%d ,Max Limit Temperature Value:%d ,
+              ^
+.\Core\Src\freertos.c: 0 warnings, 5 errors
+
+[2026-11-23 13:08:47]	[info] incremental build: 2 source files changed
+These source files will be recompiled
+---
+'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261126\Core\Src\freertos.c': source file has been changed.
+'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261126\MyApp\at24.c': source file has been changed.
+
+[2026-11-23 13:08:52]	compilation failed at : "c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261126\MyApp\at24.c", exit code: 1
+command: 
+  "C:\Keil_v5\ARM\ARMCCv506u7\bin\armcc.exe" -c --apcs=interwork -I. -ICore/Inc -IDrivers/STM32F1xx_HAL_Driver/Inc -IDrivers/STM32F1xx_HAL_Driver/Inc/Legacy -IDrivers/CMSIS/Device/ST/STM32F1xx/Include -IDrivers/CMSIS/Include -IMyApp -IMiddlewares/Third_Party/FreeRTOS/Source/include -IMiddlewares/Third_Party/FreeRTOS/Source/portable/RVDS/ARM_CM3 -IMiddlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS -I.cmsis/include -IMDK-ARM/RTE/_V3.0-HAL-FRAME-PWM-Heating -D"USE_HAL_DRIVER" -D"STM32F103xE" -D"STM32F10X_HD" --cpu Cortex-M3 --li --c99 -D__MICROLIB -O0 --split_sections --diag_suppress=1 --diag_suppress=1295 -g -o .\build\V3.0-HAL-FRAME-PWM-Heating\.obj\MyApp\at24.o --no_depend_system_headers --depend .\build\V3.0-HAL-FRAME-PWM-Heating\.obj\MyApp\at24.d .\MyApp\at24.c
+   at unify_builder.Program.Main(String[] args_)
+---
+".\MyApp\at24.c", line 208: Error:  #20: identifier "PreChg" is undefined
+          Log_printf(TMPry.ubLogFun, "TPSensor.fPress2SensorZero:%2.2f,PreChg.usTimeOut:%d---CylDrain.usTimeOut:%d---TMPry.usTempMaxLimitPara:%d \
           ^
-.\Core\Src\main.c: 0 warnings, 1 error
+".\MyApp\at24.c", line 208: Error:  #136: struct "<unnamed>"  has no field "usTempMaxLimitPara"
+          Log_printf(TMPry.ubLogFun, "TPSensor.fPress2SensorZero:%2.2f,PreChg.usTimeOut:%d---CylDrain.usTimeOut:%d---TMPry.usTempMaxLimitPara:%d \
+          ^
+.\MyApp\at24.c: 0 warnings, 2 errors
 
-[2026-11-13 15:44:26]	[info] incremental build: 41 source files changed
+[2026-11-23 13:10:47]	[info] incremental build: 2 source files changed
 These source files will be recompiled
 ---
-'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261110\Core\Src\adc.c': dependence 'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261110\Core\Inc\main.h' has been changed.
-'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261110\Core\Src\dma.c': dependence 'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261110\Core\Inc\main.h' has been changed.
-'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261110\Core\Src\freertos.c': dependence 'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261110\Core\Inc\main.h' has been changed.
-'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261110\Core\Src\gpio.c': dependence 'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261110\Core\Inc\main.h' has been changed.
-'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261110\Core\Src\iwdg.c': dependence 'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261110\Core\Inc\main.h' has been changed.
-'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261110\Core\Src\main.c': source file has been changed.
-'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261110\Core\Src\stm32f1xx_hal_msp.c': dependence 'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261110\Core\Inc\main.h' has been changed.
-'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261110\Core\Src\stm32f1xx_it.c': dependence 'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261110\Core\Inc\main.h' has been changed.
-'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261110\Core\Src\tim.c': dependence 'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261110\Core\Inc\main.h' has been changed.
-'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261110\Core\Src\usart.c': dependence 'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261110\Core\Inc\main.h' has been changed.
-'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261110\MyApp\airpress.c': dependence 'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261110\Core\Inc\main.h' has been changed.
-'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261110\MyApp\at24.c': dependence 'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261110\Core\Inc\main.h' has been changed.
-'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261110\MyApp\bsp_buz.c': dependence 'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261110\Core\Inc\main.h' has been changed.
-'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261110\MyApp\callback.c': dependence 'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261110\Core\Inc\main.h' has been changed.
-'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261110\MyApp\cylclamp.c': dependence 'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261110\Core\Inc\main.h' has been changed.
-'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261110\MyApp\cyldoor.c': dependence 'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261110\Core\Inc\main.h' has been changed.
-'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261110\MyApp\cyldrain.c': dependence 'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261110\Core\Inc\main.h' has been changed.
-'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261110\MyApp\cyllift.c': dependence 'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261110\Core\Inc\main.h' has been changed.
-'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261110\MyApp\cyllock.c': dependence 'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261110\Core\Inc\main.h' has been changed.
-'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261110\MyApp\cylprechg.c': dependence 'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261110\Core\Inc\main.h' has been changed.
-'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261110\MyApp\cylrotate.c': dependence 'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261110\Core\Inc\main.h' has been changed.
-'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261110\MyApp\emstop.c': dependence 'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261110\Core\Inc\main.h' has been changed.
-'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261110\MyApp\fancooling.c': dependence 'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261110\Core\Inc\main.h' has been changed.
-'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261110\MyApp\fanexhaust.c': dependence 'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261110\Core\Inc\main.h' has been changed.
-'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261110\MyApp\flash.c': dependence 'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261110\Core\Inc\main.h' has been changed.
-'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261110\MyApp\flowsensor.c': dependence 'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261110\Core\Inc\main.h' has been changed.
-'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261110\MyApp\hmi.c': dependence 'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261110\Core\Inc\main.h' has been changed.
-'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261110\MyApp\i2cat.c': dependence 'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261110\Core\Inc\main.h' has been changed.
-'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261110\MyApp\i2cth.c': dependence 'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261110\Core\Inc\main.h' has been changed.
-'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261110\MyApp\isensor.c': dependence 'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261110\Core\Inc\main.h' has been changed.
-'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261110\MyApp\led.c': dependence 'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261110\Core\Inc\main.h' has been changed.
-'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261110\MyApp\lightled.c': dependence 'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261110\Core\Inc\main.h' has been changed.
-'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261110\MyApp\magnetron.c': dependence 'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261110\Core\Inc\main.h' has been changed.
-'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261110\MyApp\myinit.c': dependence 'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261110\Core\Inc\main.h' has been changed.
-'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261110\MyApp\myiwdg.c': dependence 'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261110\Core\Inc\main.h' has been changed.
-'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261110\MyApp\public.c': dependence 'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261110\Core\Inc\main.h' has been changed.
-'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261110\MyApp\sldrelay.c': dependence 'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261110\Core\Inc\main.h' has been changed.
-'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261110\MyApp\thsensor.c': dependence 'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261110\Core\Inc\main.h' has been changed.
-'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261110\MyApp\timer6.c': dependence 'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261110\Core\Inc\main.h' has been changed.
-'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261110\MyApp\tnkblow.c': dependence 'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261110\Core\Inc\main.h' has been changed.
-'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261110\MyApp\tpsensor.c': dependence 'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261110\Core\Inc\main.h' has been changed.
+'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261126\Core\Src\freertos.c': source file has been changed.
+'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261126\MyApp\at24.c': source file has been changed.
 
-[2026-11-13 15:44:27]	compilation failed at : "c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261110\MyApp\at24.c", exit code: 1
+[2026-11-23 13:10:51]	[done]
+	build successfully !
+
+[2026-11-23 13:11:06]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261126\Core\Src\freertos.c': source file has been changed.
+
+[2026-11-23 13:11:07]	compilation failed at : "c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261126\Core\Src\freertos.c", exit code: 1
 command: 
-  "C:\Keil_v5\ARM\ARMCCv506u7\bin\armcc.exe" -c --apcs=interwork -I. -ICore/Inc -IDrivers/STM32F1xx_HAL_Driver/Inc -IDrivers/STM32F1xx_HAL_Driver/Inc/Legacy -IDrivers/CMSIS/Device/ST/STM32F1xx/Include -IDrivers/CMSIS/Include -IMyApp -IMiddlewares/Third_Party/FreeRTOS/Source/include -IMiddlewares/Third_Party/FreeRTOS/Source/portable/RVDS/ARM_CM3 -IMiddlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS -I.cmsis/include -IMDK-ARM/RTE/_V3.0-HAL-FRAME-PWM-Heating -D"USE_HAL_DRIVER" -D"STM32F103xE" -D"STM32F10X_HD" --cpu Cortex-M3 --li --c99 -O0 --split_sections --diag_suppress=1 --diag_suppress=1295 -g -o .\build\V3.0-HAL-FRAME-PWM-Heating\.obj\MyApp\at24.o --no_depend_system_headers --depend .\build\V3.0-HAL-FRAME-PWM-Heating\.obj\MyApp\at24.d .\MyApp\at24.c
-   at unify_builder.Program.compileByMulThread(Int32 thrNum, CmdInfo[] cmds_, List`1 errLogs)
+  "C:\Keil_v5\ARM\ARMCCv506u7\bin\armcc.exe" -c --apcs=interwork -I. -ICore/Inc -IDrivers/STM32F1xx_HAL_Driver/Inc -IDrivers/STM32F1xx_HAL_Driver/Inc/Legacy -IDrivers/CMSIS/Device/ST/STM32F1xx/Include -IDrivers/CMSIS/Include -IMyApp -IMiddlewares/Third_Party/FreeRTOS/Source/include -IMiddlewares/Third_Party/FreeRTOS/Source/portable/RVDS/ARM_CM3 -IMiddlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS -I.cmsis/include -IMDK-ARM/RTE/_V3.0-HAL-FRAME-PWM-Heating -D"USE_HAL_DRIVER" -D"STM32F103xE" -D"STM32F10X_HD" --cpu Cortex-M3 --li --c99 -D__MICROLIB -O0 --split_sections --diag_suppress=1 --diag_suppress=1295 -g -o .\build\V3.0-HAL-FRAME-PWM-Heating\.obj\Core\Src\freertos.o --no_depend_system_headers --depend .\build\V3.0-HAL-FRAME-PWM-Heating\.obj\Core\Src\freertos.d .\Core\Src\freertos.c
    at unify_builder.Program.Main(String[] args_)
 ---
-"Core/Inc/main.h", line 56: Error:  #20: identifier "osSemaphoreId" is undefined
-      extern osSemaphoreId buzzerBinarySemHandle;
-             ^
-.\Core\Src\iwdg.c: 0 warnings, 1 error
-"Core/Inc/main.h", line 56: Error:  #20: identifier "osSemaphoreId" is undefined
-      extern osSemaphoreId buzzerBinarySemHandle;
-             ^
-.\Core\Src\adc.c: 0 warnings, 1 error
-"Core/Inc/main.h", line 56: Error:  #20: identifier "osSemaphoreId" is undefined
-      extern osSemaphoreId buzzerBinarySemHandle;
-             ^
+".\Core\Src\freertos.c", line 688: Error:  #8: missing closing quote
+              Log_printf(TMPry.ubLogFun, "PreCharge TimeOut Value:%d ,DisCharge TimeOut Value:%d ,Max Limit Temperature Value:%d ,
+              ^
+".\Core\Src\freertos.c", line 688: Error:  #7: unrecognized token
+              Log_printf(TMPry.ubLogFun, "PreCharge TimeOut Value:%d ,DisCharge TimeOut Value:%d ,Max Limit Temperature Value:%d ,
+              ^
+".\Core\Src\freertos.c", line 688: Error:  #18: expected a ")"
+              Log_printf(TMPry.ubLogFun, "PreCharge TimeOut Value:%d ,DisCharge TimeOut Value:%d ,Max Limit Temperature Value:%d ,
+              ^
+".\Core\Src\freertos.c", line 688: Error:  #7: unrecognized token
+              Log_printf(TMPry.ubLogFun, "PreCharge TimeOut Value:%d ,DisCharge TimeOut Value:%d ,Max Limit Temperature Value:%d ,
+              ^
+".\Core\Src\freertos.c", line 688: Error:  #8: missing closing quote
+              Log_printf(TMPry.ubLogFun, "PreCharge TimeOut Value:%d ,DisCharge TimeOut Value:%d ,Max Limit Temperature Value:%d ,
+              ^
+.\Core\Src\freertos.c: 0 warnings, 5 errors
+
+[2026-11-23 13:11:39]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261126\Core\Src\freertos.c': source file has been changed.
+
+[2026-11-23 13:11:39]	compilation failed at : "c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261126\Core\Src\freertos.c", exit code: 1
+command: 
+  "C:\Keil_v5\ARM\ARMCCv506u7\bin\armcc.exe" -c --apcs=interwork -I. -ICore/Inc -IDrivers/STM32F1xx_HAL_Driver/Inc -IDrivers/STM32F1xx_HAL_Driver/Inc/Legacy -IDrivers/CMSIS/Device/ST/STM32F1xx/Include -IDrivers/CMSIS/Include -IMyApp -IMiddlewares/Third_Party/FreeRTOS/Source/include -IMiddlewares/Third_Party/FreeRTOS/Source/portable/RVDS/ARM_CM3 -IMiddlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS -I.cmsis/include -IMDK-ARM/RTE/_V3.0-HAL-FRAME-PWM-Heating -D"USE_HAL_DRIVER" -D"STM32F103xE" -D"STM32F10X_HD" --cpu Cortex-M3 --li --c99 -D__MICROLIB -O0 --split_sections --diag_suppress=1 --diag_suppress=1295 -g -o .\build\V3.0-HAL-FRAME-PWM-Heating\.obj\Core\Src\freertos.o --no_depend_system_headers --depend .\build\V3.0-HAL-FRAME-PWM-Heating\.obj\Core\Src\freertos.d .\Core\Src\freertos.c
+   at unify_builder.Program.Main(String[] args_)
+---
+".\Core\Src\freertos.c", line 688: Error:  #8: missing closing quote
+              Log_printf(TMPry.ubLogFun, "PreCharge TimeOut Value:%d ,DisCharge TimeOut Value:%d ,Max Limit Temperature Value:%d ,/
+              ^
+".\Core\Src\freertos.c", line 688: Error:  #29: expected an expression
+              Log_printf(TMPry.ubLogFun, "PreCharge TimeOut Value:%d ,DisCharge TimeOut Value:%d ,Max Limit Temperature Value:%d ,/
+              ^
+".\Core\Src\freertos.c", line 688: Error:  #7: unrecognized token
+              Log_printf(TMPry.ubLogFun, "PreCharge TimeOut Value:%d ,DisCharge TimeOut Value:%d ,Max Limit Temperature Value:%d ,/
+              ^
+".\Core\Src\freertos.c", line 688: Error:  #7: unrecognized token
+              Log_printf(TMPry.ubLogFun, "PreCharge TimeOut Value:%d ,DisCharge TimeOut Value:%d ,Max Limit Temperature Value:%d ,/
+              ^
+".\Core\Src\freertos.c", line 688: Error:  #8: missing closing quote
+              Log_printf(TMPry.ubLogFun, "PreCharge TimeOut Value:%d ,DisCharge TimeOut Value:%d ,Max Limit Temperature Value:%d ,/
+              ^
+.\Core\Src\freertos.c: 0 warnings, 5 errors
+
+[2026-11-23 13:11:50]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261126\Core\Src\freertos.c': source file has been changed.
+
+[2026-11-23 13:11:52]	[done]
+	build successfully !
+
+[2026-11-23 13:13:19]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261126\Core\Src\freertos.c': source file has been changed.
+
+[2026-11-23 13:13:19]	compilation failed at : "c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261126\Core\Src\freertos.c", exit code: 1
+command: 
+  "C:\Keil_v5\ARM\ARMCCv506u7\bin\armcc.exe" -c --apcs=interwork -I. -ICore/Inc -IDrivers/STM32F1xx_HAL_Driver/Inc -IDrivers/STM32F1xx_HAL_Driver/Inc/Legacy -IDrivers/CMSIS/Device/ST/STM32F1xx/Include -IDrivers/CMSIS/Include -IMyApp -IMiddlewares/Third_Party/FreeRTOS/Source/include -IMiddlewares/Third_Party/FreeRTOS/Source/portable/RVDS/ARM_CM3 -IMiddlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS -I.cmsis/include -IMDK-ARM/RTE/_V3.0-HAL-FRAME-PWM-Heating -D"USE_HAL_DRIVER" -D"STM32F103xE" -D"STM32F10X_HD" --cpu Cortex-M3 --li --c99 -D__MICROLIB -O0 --split_sections --diag_suppress=1 --diag_suppress=1295 -g -o .\build\V3.0-HAL-FRAME-PWM-Heating\.obj\Core\Src\freertos.o --no_depend_system_headers --depend .\build\V3.0-HAL-FRAME-PWM-Heating\.obj\Core\Src\freertos.d .\Core\Src\freertos.c
+   at unify_builder.Program.Main(String[] args_)
+---
+".\Core\Src\freertos.c", line 687: Error:  #29: expected an expression
+              Log_printf(TMPry.ubLogFun, "PreCharge TimeOut Value:%d ,DisCharge TimeOut Value:%d ,Max Limit Temperature Value:%d ,\
+              ^
 .\Core\Src\freertos.c: 0 warnings, 1 error
-"Core/Inc/main.h", line 56: Error:  #20: identifier "osSemaphoreId" is undefined
-      extern osSemaphoreId buzzerBinarySemHandle;
-             ^
-.\Core\Src\dma.c: 0 warnings, 1 error
-"Core/Inc/main.h", line 56: Error:  #20: identifier "osSemaphoreId" is undefined
-      extern osSemaphoreId buzzerBinarySemHandle;
-             ^
-.\Core\Src\gpio.c: 0 warnings, 1 error
-"Core/Inc/main.h", line 56: Error:  #20: identifier "osSemaphoreId" is undefined
-      extern osSemaphoreId buzzerBinarySemHandle;
-             ^
-.\Core\Src\stm32f1xx_hal_msp.c: 0 warnings, 1 error
-"Core/Inc/main.h", line 56: Error:  #20: identifier "osSemaphoreId" is undefined
-      extern osSemaphoreId buzzerBinarySemHandle;
-             ^
-.\Core\Src\main.c: 0 warnings, 1 error
-"Core/Inc/main.h", line 56: Error:  #20: identifier "osSemaphoreId" is undefined
-      extern osSemaphoreId buzzerBinarySemHandle;
-             ^
-.\Core\Src\stm32f1xx_it.c: 0 warnings, 1 error
-"Core/Inc/main.h", line 56: Error:  #20: identifier "osSemaphoreId" is undefined
-      extern osSemaphoreId buzzerBinarySemHandle;
-             ^
-.\Core\Src\usart.c: 0 warnings, 1 error
-"Core/Inc/main.h", line 56: Error:  #20: identifier "osSemaphoreId" is undefined
-      extern osSemaphoreId buzzerBinarySemHandle;
-             ^
-.\Core\Src\tim.c: 0 warnings, 1 error
-"Core/Inc/main.h", line 56: Error:  #20: identifier "osSemaphoreId" is undefined
-      extern osSemaphoreId buzzerBinarySemHandle;
-             ^
-.\MyApp\airpress.c: 0 warnings, 1 error
-"Core/Inc/main.h", line 56: Error:  #20: identifier "osSemaphoreId" is undefined
-      extern osSemaphoreId buzzerBinarySemHandle;
-             ^
-.\MyApp\at24.c: 0 warnings, 1 error
 
-[2026-11-13 15:48:01]	[info] incremental build: 42 source files changed
+[2026-11-23 13:13:33]	[info] incremental build: 1 source files changed
 These source files will be recompiled
 ---
-'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261110\Core\Src\adc.c': dependence 'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261110\Core\Inc\main.h' has been changed.
-'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261110\Core\Src\dma.c': dependence 'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261110\Core\Inc\main.h' has been changed.
-'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261110\Core\Src\freertos.c': dependence 'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261110\Core\Inc\main.h' has been changed.
-'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261110\Core\Src\gpio.c': dependence 'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261110\Core\Inc\main.h' has been changed.
-'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261110\Core\Src\iwdg.c': dependence 'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261110\Core\Inc\main.h' has been changed.
-'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261110\Core\Src\main.c': source file has been changed.
-'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261110\Core\Src\stm32f1xx_hal_msp.c': dependence 'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261110\Core\Inc\main.h' has been changed.
-'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261110\Core\Src\stm32f1xx_it.c': dependence 'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261110\Core\Inc\main.h' has been changed.
-'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261110\Core\Src\tim.c': dependence 'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261110\Core\Inc\main.h' has been changed.
-'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261110\Core\Src\usart.c': dependence 'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261110\Core\Inc\main.h' has been changed.
-'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261110\MyApp\airpress.c': dependence 'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261110\Core\Inc\main.h' has been changed.
-'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261110\MyApp\at24.c': dependence 'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261110\Core\Inc\main.h' has been changed.
-'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261110\MyApp\bsp_buz.c': dependence 'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261110\Core\Inc\main.h' has been changed.
-'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261110\MyApp\callback.c': dependence 'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261110\Core\Inc\main.h' has been changed.
-'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261110\MyApp\cylclamp.c': dependence 'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261110\Core\Inc\main.h' has been changed.
-'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261110\MyApp\cyldoor.c': dependence 'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261110\Core\Inc\main.h' has been changed.
-'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261110\MyApp\cyldrain.c': dependence 'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261110\Core\Inc\main.h' has been changed.
-'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261110\MyApp\cyllift.c': dependence 'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261110\Core\Inc\main.h' has been changed.
-'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261110\MyApp\cyllock.c': dependence 'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261110\Core\Inc\main.h' has been changed.
-'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261110\MyApp\cylprechg.c': dependence 'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261110\Core\Inc\main.h' has been changed.
-'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261110\MyApp\cylrotate.c': dependence 'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261110\Core\Inc\main.h' has been changed.
-'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261110\MyApp\emstop.c': dependence 'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261110\Core\Inc\main.h' has been changed.
-'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261110\MyApp\fancooling.c': dependence 'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261110\Core\Inc\main.h' has been changed.
-'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261110\MyApp\fanexhaust.c': dependence 'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261110\Core\Inc\main.h' has been changed.
-'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261110\MyApp\flash.c': dependence 'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261110\Core\Inc\main.h' has been changed.
-'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261110\MyApp\flowsensor.c': dependence 'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261110\Core\Inc\main.h' has been changed.
-'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261110\MyApp\hmi.c': dependence 'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261110\Core\Inc\main.h' has been changed.
-'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261110\MyApp\i2cat.c': dependence 'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261110\Core\Inc\main.h' has been changed.
-'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261110\MyApp\i2cth.c': dependence 'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261110\Core\Inc\main.h' has been changed.
-'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261110\MyApp\isensor.c': dependence 'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261110\Core\Inc\main.h' has been changed.
-'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261110\MyApp\key.c': dependence 'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261110\MyApp\key.h' has been changed.
-'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261110\MyApp\led.c': dependence 'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261110\Core\Inc\main.h' has been changed.
-'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261110\MyApp\lightled.c': dependence 'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261110\Core\Inc\main.h' has been changed.
-'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261110\MyApp\magnetron.c': dependence 'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261110\Core\Inc\main.h' has been changed.
-'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261110\MyApp\myinit.c': dependence 'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261110\Core\Inc\main.h' has been changed.
-'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261110\MyApp\myiwdg.c': dependence 'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261110\Core\Inc\main.h' has been changed.
-'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261110\MyApp\public.c': dependence 'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261110\Core\Inc\main.h' has been changed.
-'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261110\MyApp\sldrelay.c': dependence 'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261110\Core\Inc\main.h' has been changed.
-'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261110\MyApp\thsensor.c': dependence 'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261110\Core\Inc\main.h' has been changed.
-'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261110\MyApp\timer6.c': dependence 'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261110\Core\Inc\main.h' has been changed.
-'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261110\MyApp\tnkblow.c': dependence 'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261110\Core\Inc\main.h' has been changed.
-'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261110\MyApp\tpsensor.c': dependence 'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261110\Core\Inc\main.h' has been changed.
+'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261126\Core\Src\freertos.c': source file has been changed.
 
-[2026-11-13 15:48:08]	[done]
-	build successfully !
-
-[2026-11-13 15:53:10]	[info] incremental build: 1 source files changed
-These source files will be recompiled
----
-'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261110\Core\Src\main.c': source file has been changed.
-
-[2026-11-13 15:53:12]	[done]
-	build successfully !
-
-[2026-11-13 15:53:18]	[done]
-	build successfully !
-
-[2026-11-13 15:55:48]	[info] incremental build: 1 source files changed
-These source files will be recompiled
----
-'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261110\Core\Src\main.c': source file has been changed.
-
-[2026-11-13 15:55:49]	[done]
-	build successfully !
-
-[2026-11-13 15:57:47]	[info] incremental build: 42 source files changed
-These source files will be recompiled
----
-'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261110\Core\Src\adc.c': dependence 'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261110\Core\Inc\main.h' has been changed.
-'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261110\Core\Src\dma.c': dependence 'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261110\Core\Inc\main.h' has been changed.
-'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261110\Core\Src\freertos.c': source file has been changed.
-'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261110\Core\Src\gpio.c': dependence 'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261110\Core\Inc\main.h' has been changed.
-'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261110\Core\Src\iwdg.c': dependence 'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261110\Core\Inc\main.h' has been changed.
-'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261110\Core\Src\main.c': source file has been changed.
-'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261110\Core\Src\stm32f1xx_hal_msp.c': dependence 'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261110\Core\Inc\main.h' has been changed.
-'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261110\Core\Src\stm32f1xx_it.c': source file has been changed.
-'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261110\Core\Src\tim.c': dependence 'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261110\Core\Inc\main.h' has been changed.
-'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261110\Core\Src\usart.c': dependence 'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261110\Core\Inc\main.h' has been changed.
-'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261110\MDK-ARM\startup_stm32f103xe.s': source file has been changed.
-'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261110\MyApp\airpress.c': dependence 'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261110\Core\Inc\main.h' has been changed.
-'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261110\MyApp\at24.c': dependence 'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261110\Core\Inc\main.h' has been changed.
-'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261110\MyApp\bsp_buz.c': dependence 'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261110\Core\Inc\main.h' has been changed.
-'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261110\MyApp\callback.c': dependence 'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261110\Core\Inc\main.h' has been changed.
-'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261110\MyApp\cylclamp.c': dependence 'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261110\Core\Inc\main.h' has been changed.
-'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261110\MyApp\cyldoor.c': dependence 'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261110\Core\Inc\main.h' has been changed.
-'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261110\MyApp\cyldrain.c': dependence 'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261110\Core\Inc\main.h' has been changed.
-'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261110\MyApp\cyllift.c': dependence 'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261110\Core\Inc\main.h' has been changed.
-'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261110\MyApp\cyllock.c': dependence 'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261110\Core\Inc\main.h' has been changed.
-'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261110\MyApp\cylprechg.c': dependence 'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261110\Core\Inc\main.h' has been changed.
-'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261110\MyApp\cylrotate.c': dependence 'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261110\Core\Inc\main.h' has been changed.
-'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261110\MyApp\emstop.c': dependence 'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261110\Core\Inc\main.h' has been changed.
-'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261110\MyApp\fancooling.c': dependence 'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261110\Core\Inc\main.h' has been changed.
-'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261110\MyApp\fanexhaust.c': dependence 'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261110\Core\Inc\main.h' has been changed.
-'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261110\MyApp\flash.c': dependence 'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261110\Core\Inc\main.h' has been changed.
-'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261110\MyApp\flowsensor.c': dependence 'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261110\Core\Inc\main.h' has been changed.
-'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261110\MyApp\hmi.c': dependence 'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261110\Core\Inc\main.h' has been changed.
-'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261110\MyApp\i2cat.c': dependence 'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261110\Core\Inc\main.h' has been changed.
-'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261110\MyApp\i2cth.c': dependence 'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261110\Core\Inc\main.h' has been changed.
-'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261110\MyApp\isensor.c': dependence 'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261110\Core\Inc\main.h' has been changed.
-'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261110\MyApp\led.c': dependence 'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261110\Core\Inc\main.h' has been changed.
-'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261110\MyApp\lightled.c': dependence 'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261110\Core\Inc\main.h' has been changed.
-'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261110\MyApp\magnetron.c': dependence 'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261110\Core\Inc\main.h' has been changed.
-'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261110\MyApp\myinit.c': dependence 'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261110\Core\Inc\main.h' has been changed.
-'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261110\MyApp\myiwdg.c': dependence 'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261110\Core\Inc\main.h' has been changed.
-'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261110\MyApp\public.c': dependence 'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261110\Core\Inc\main.h' has been changed.
-'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261110\MyApp\sldrelay.c': dependence 'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261110\Core\Inc\main.h' has been changed.
-'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261110\MyApp\thsensor.c': dependence 'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261110\Core\Inc\main.h' has been changed.
-'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261110\MyApp\timer6.c': dependence 'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261110\Core\Inc\main.h' has been changed.
-'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261110\MyApp\tnkblow.c': dependence 'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261110\Core\Inc\main.h' has been changed.
-'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261110\MyApp\tpsensor.c': dependence 'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261110\Core\Inc\main.h' has been changed.
-
-[2026-11-13 15:57:53]	[done]
-	build successfully !
-
-[2026-11-13 15:58:15]	[info] incremental build: 1 source files changed
-These source files will be recompiled
----
-'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261110\Core\Src\main.c': source file has been changed.
-
-[2026-11-13 15:58:16]	[done]
-	build successfully !
-
-[2026-11-13 16:05:53]	[info] incremental build: 1 source files changed
-These source files will be recompiled
----
-'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261110\Core\Src\freertos.c': source file has been changed.
-
-[2026-11-13 16:05:55]	[done]
-	build successfully !
-
-[2026-11-13 16:06:20]	[info] incremental build: 3 source files changed
-These source files will be recompiled
----
-'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261110\Core\Src\freertos.c': source file has been changed.
-'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261110\Core\Src\main.c': source file has been changed.
-'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261110\MDK-ARM\startup_stm32f103xe.s': source file has been changed.
-
-[2026-11-13 16:06:20]	compilation failed at : "c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261110\Core\Src\freertos.c", exit code: 1
+[2026-11-23 13:13:33]	compilation failed at : "c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261126\Core\Src\freertos.c", exit code: 1
 command: 
-  "C:\Keil_v5\ARM\ARMCCv506u7\bin\armcc.exe" -c --apcs=interwork -I. -ICore/Inc -IDrivers/STM32F1xx_HAL_Driver/Inc -IDrivers/STM32F1xx_HAL_Driver/Inc/Legacy -IDrivers/CMSIS/Device/ST/STM32F1xx/Include -IDrivers/CMSIS/Include -IMyApp -IMiddlewares/Third_Party/FreeRTOS/Source/include -IMiddlewares/Third_Party/FreeRTOS/Source/portable/RVDS/ARM_CM3 -IMiddlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS -I.cmsis/include -IMDK-ARM/RTE/_V3.0-HAL-FRAME-PWM-Heating -D"USE_HAL_DRIVER" -D"STM32F103xE" -D"STM32F10X_HD" --cpu Cortex-M3 --li --c99 -O0 --split_sections --diag_suppress=1 --diag_suppress=1295 -g -o .\build\V3.0-HAL-FRAME-PWM-Heating\.obj\Core\Src\freertos.o --no_depend_system_headers --depend .\build\V3.0-HAL-FRAME-PWM-Heating\.obj\Core\Src\freertos.d .\Core\Src\freertos.c
+  "C:\Keil_v5\ARM\ARMCCv506u7\bin\armcc.exe" -c --apcs=interwork -I. -ICore/Inc -IDrivers/STM32F1xx_HAL_Driver/Inc -IDrivers/STM32F1xx_HAL_Driver/Inc/Legacy -IDrivers/CMSIS/Device/ST/STM32F1xx/Include -IDrivers/CMSIS/Include -IMyApp -IMiddlewares/Third_Party/FreeRTOS/Source/include -IMiddlewares/Third_Party/FreeRTOS/Source/portable/RVDS/ARM_CM3 -IMiddlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS -I.cmsis/include -IMDK-ARM/RTE/_V3.0-HAL-FRAME-PWM-Heating -D"USE_HAL_DRIVER" -D"STM32F103xE" -D"STM32F10X_HD" --cpu Cortex-M3 --li --c99 -D__MICROLIB -O0 --split_sections --diag_suppress=1 --diag_suppress=1295 -g -o .\build\V3.0-HAL-FRAME-PWM-Heating\.obj\Core\Src\freertos.o --no_depend_system_headers --depend .\build\V3.0-HAL-FRAME-PWM-Heating\.obj\Core\Src\freertos.d .\Core\Src\freertos.c
    at unify_builder.Program.Main(String[] args_)
 ---
-".\Core\Src\freertos.c", line 181: Error:  #20: identifier "buzzerBinarySemHandle" is undefined
-      xSemaphoreTake(buzzerBinarySemHandle, 0);
-      ^
-".\Core\Src\freertos.c", line 2114: Error:  #20: identifier "buzzerBinarySemHandle" is undefined
-          xResult = xSemaphoreTake(buzzerBinarySemHandle, portMAX_DELAY);
-                    ^
-.\Core\Src\freertos.c: 0 warnings, 2 errors
+".\Core\Src\freertos.c", line 687: Error:  #29: expected an expression
+              Log_printf(TMPry.ubLogFun, "PreCharge TimeOut Value:%d ,DisCharge TimeOut Value:%d ,Max Limit Temperature Value:%d ,\
+              ^
+".\Core\Src\freertos.c", line 687: Warning:  #225-D: the format string ends before this argument
+              Log_printf(TMPry.ubLogFun, "PreCharge TimeOut Value:%d ,DisCharge TimeOut Value:%d ,Max Limit Temperature Value:%d ,\
+              ^
+.\Core\Src\freertos.c: 1 warning, 1 error
 
-[2026-11-13 16:11:01]	[info] incremental build: 3 source files changed
+[2026-11-23 13:13:39]	[info] incremental build: 1 source files changed
 These source files will be recompiled
 ---
-'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261110\Core\Src\freertos.c': source file has been changed.
-'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261110\Core\Src\main.c': source file has been changed.
-'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261110\MDK-ARM\startup_stm32f103xe.s': source file has been changed.
+'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261126\Core\Src\freertos.c': source file has been changed.
 
-[2026-11-13 16:11:02]	link failed !, exit code: 1
-   at unify_builder.Program.Main(String[] args_)
----
-Error: L6218E: Undefined symbol buzzerBinarySemHandle (referred from main.o).
-Not enough information to list image symbols.
-Finished: 1 information, 0 warning and 1 error messages.
-
-
-[2026-11-13 16:11:26]	[info] incremental build: 1 source files changed
-These source files will be recompiled
----
-'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261110\Core\Src\main.c': source file has been changed.
-
-[2026-11-13 16:11:27]	[done]
-	build successfully !
-
-[2026-11-13 16:11:36]	[info] incremental build: 1 source files changed
-These source files will be recompiled
----
-'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261110\Core\Src\main.c': source file has been changed.
-
-[2026-11-13 16:11:37]	[done]
-	build successfully !
-
-[2026-11-13 16:13:02]	[info] incremental build: 1 source files changed
-These source files will be recompiled
----
-'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261110\Core\Src\main.c': source file has been changed.
-
-[2026-11-13 16:13:02]	compilation failed at : "c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261110\Core\Src\main.c", exit code: 1
+[2026-11-23 13:13:39]	compilation failed at : "c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261126\Core\Src\freertos.c", exit code: 1
 command: 
-  "C:\Keil_v5\ARM\ARMCCv506u7\bin\armcc.exe" -c --apcs=interwork -I. -ICore/Inc -IDrivers/STM32F1xx_HAL_Driver/Inc -IDrivers/STM32F1xx_HAL_Driver/Inc/Legacy -IDrivers/CMSIS/Device/ST/STM32F1xx/Include -IDrivers/CMSIS/Include -IMyApp -IMiddlewares/Third_Party/FreeRTOS/Source/include -IMiddlewares/Third_Party/FreeRTOS/Source/portable/RVDS/ARM_CM3 -IMiddlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS -I.cmsis/include -IMDK-ARM/RTE/_V3.0-HAL-FRAME-PWM-Heating -D"USE_HAL_DRIVER" -D"STM32F103xE" -D"STM32F10X_HD" --cpu Cortex-M3 --li --c99 -O0 --split_sections --diag_suppress=1 --diag_suppress=1295 -g -o .\build\V3.0-HAL-FRAME-PWM-Heating\.obj\Core\Src\main.o --no_depend_system_headers --depend .\build\V3.0-HAL-FRAME-PWM-Heating\.obj\Core\Src\main.d .\Core\Src\main.c
+  "C:\Keil_v5\ARM\ARMCCv506u7\bin\armcc.exe" -c --apcs=interwork -I. -ICore/Inc -IDrivers/STM32F1xx_HAL_Driver/Inc -IDrivers/STM32F1xx_HAL_Driver/Inc/Legacy -IDrivers/CMSIS/Device/ST/STM32F1xx/Include -IDrivers/CMSIS/Include -IMyApp -IMiddlewares/Third_Party/FreeRTOS/Source/include -IMiddlewares/Third_Party/FreeRTOS/Source/portable/RVDS/ARM_CM3 -IMiddlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS -I.cmsis/include -IMDK-ARM/RTE/_V3.0-HAL-FRAME-PWM-Heating -D"USE_HAL_DRIVER" -D"STM32F103xE" -D"STM32F10X_HD" --cpu Cortex-M3 --li --c99 -D__MICROLIB -O0 --split_sections --diag_suppress=1 --diag_suppress=1295 -g -o .\build\V3.0-HAL-FRAME-PWM-Heating\.obj\Core\Src\freertos.o --no_depend_system_headers --depend .\build\V3.0-HAL-FRAME-PWM-Heating\.obj\Core\Src\freertos.d .\Core\Src\freertos.c
    at unify_builder.Program.Main(String[] args_)
 ---
-".\Core\Src\main.c", line 55: Error:  #20: identifier "MyEvent03Handle" is undefined
-          xEventGroupSetBits(MyEvent03Handle, BIT_TPH_EVENT);
-                             ^
-".\Core\Src\main.c", line 55: Error:  #20: identifier "BIT_TPH_EVENT" is undefined
-          xEventGroupSetBits(MyEvent03Handle, BIT_TPH_EVENT);
-                                              ^
-.\Core\Src\main.c: 0 warnings, 2 errors
+".\Core\Src\freertos.c", line 687: Error:  #29: expected an expression
+              Log_printf(TMPry.ubLogFun, "PreCharge TimeOut Value:%d ,DisCharge TimeOut Value:%d ,Max Limit Temperature Value:%d ,\
+              ^
+".\Core\Src\freertos.c", line 687: Warning:  #225-D: the format string ends before this argument
+              Log_printf(TMPry.ubLogFun, "PreCharge TimeOut Value:%d ,DisCharge TimeOut Value:%d ,Max Limit Temperature Value:%d ,\
+              ^
+.\Core\Src\freertos.c: 1 warning, 1 error
 
-[2026-11-13 16:13:26]	[info] incremental build: 1 source files changed
+[2026-11-23 13:14:00]	[info] incremental build: 1 source files changed
 These source files will be recompiled
 ---
-'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261110\Core\Src\main.c': source file has been changed.
+'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261126\Core\Src\freertos.c': source file has been changed.
 
-[2026-11-13 16:13:26]	compilation failed at : "c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261110\Core\Src\main.c", exit code: 1
-command: 
-  "C:\Keil_v5\ARM\ARMCCv506u7\bin\armcc.exe" -c --apcs=interwork -I. -ICore/Inc -IDrivers/STM32F1xx_HAL_Driver/Inc -IDrivers/STM32F1xx_HAL_Driver/Inc/Legacy -IDrivers/CMSIS/Device/ST/STM32F1xx/Include -IDrivers/CMSIS/Include -IMyApp -IMiddlewares/Third_Party/FreeRTOS/Source/include -IMiddlewares/Third_Party/FreeRTOS/Source/portable/RVDS/ARM_CM3 -IMiddlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS -I.cmsis/include -IMDK-ARM/RTE/_V3.0-HAL-FRAME-PWM-Heating -D"USE_HAL_DRIVER" -D"STM32F103xE" -D"STM32F10X_HD" --cpu Cortex-M3 --li --c99 -O0 --split_sections --diag_suppress=1 --diag_suppress=1295 -g -o .\build\V3.0-HAL-FRAME-PWM-Heating\.obj\Core\Src\main.o --no_depend_system_headers --depend .\build\V3.0-HAL-FRAME-PWM-Heating\.obj\Core\Src\main.d .\Core\Src\main.c
-   at unify_builder.Program.Main(String[] args_)
----
-".\Core\Src\main.c", line 55: Error:  #20: identifier "BIT_TPH_EVENT" is undefined
-          xEventGroupSetBits(MyEvent03Handle, BIT_TPH_EVENT);
-                                              ^
-.\Core\Src\main.c: 0 warnings, 1 error
-
-[2026-11-13 16:14:27]	[info] incremental build: 33 source files changed
-These source files will be recompiled
----
-'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261110\Core\Src\freertos.c': source file has been changed.
-'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261110\Core\Src\main.c': source file has been changed.
-'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261110\Core\Src\stm32f1xx_it.c': dependence 'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261110\MyApp\myapp.h' has been changed.
-'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261110\MyApp\airpress.c': dependence 'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261110\MyApp\myapp.h' has been changed.
-'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261110\MyApp\at24.c': dependence 'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261110\MyApp\myapp.h' has been changed.
-'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261110\MyApp\callback.c': dependence 'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261110\MyApp\myapp.h' has been changed.
-'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261110\MyApp\cylclamp.c': dependence 'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261110\MyApp\myapp.h' has been changed.
-'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261110\MyApp\cyldoor.c': dependence 'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261110\MyApp\myapp.h' has been changed.
-'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261110\MyApp\cyldrain.c': dependence 'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261110\MyApp\myapp.h' has been changed.
-'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261110\MyApp\cyllift.c': dependence 'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261110\MyApp\myapp.h' has been changed.
-'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261110\MyApp\cyllock.c': dependence 'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261110\MyApp\myapp.h' has been changed.
-'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261110\MyApp\cylprechg.c': dependence 'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261110\MyApp\myapp.h' has been changed.
-'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261110\MyApp\cylrotate.c': dependence 'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261110\MyApp\myapp.h' has been changed.
-'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261110\MyApp\emstop.c': dependence 'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261110\MyApp\myapp.h' has been changed.
-'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261110\MyApp\fancooling.c': dependence 'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261110\MyApp\myapp.h' has been changed.
-'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261110\MyApp\fanexhaust.c': dependence 'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261110\MyApp\myapp.h' has been changed.
-'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261110\MyApp\flash.c': dependence 'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261110\MyApp\myapp.h' has been changed.
-'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261110\MyApp\flowsensor.c': dependence 'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261110\MyApp\myapp.h' has been changed.
-'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261110\MyApp\hmi.c': dependence 'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261110\MyApp\myapp.h' has been changed.
-'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261110\MyApp\i2cat.c': dependence 'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261110\MyApp\myapp.h' has been changed.
-'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261110\MyApp\i2cth.c': dependence 'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261110\MyApp\myapp.h' has been changed.
-'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261110\MyApp\isensor.c': dependence 'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261110\MyApp\myapp.h' has been changed.
-'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261110\MyApp\led.c': dependence 'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261110\MyApp\myapp.h' has been changed.
-'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261110\MyApp\lightled.c': dependence 'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261110\MyApp\myapp.h' has been changed.
-'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261110\MyApp\magnetron.c': dependence 'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261110\MyApp\myapp.h' has been changed.
-'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261110\MyApp\myinit.c': dependence 'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261110\MyApp\myapp.h' has been changed.
-'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261110\MyApp\myiwdg.c': dependence 'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261110\MyApp\myapp.h' has been changed.
-'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261110\MyApp\public.c': dependence 'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261110\MyApp\myapp.h' has been changed.
-'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261110\MyApp\sldrelay.c': dependence 'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261110\MyApp\myapp.h' has been changed.
-'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261110\MyApp\thsensor.c': dependence 'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261110\MyApp\myapp.h' has been changed.
-'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261110\MyApp\timer6.c': dependence 'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261110\MyApp\myapp.h' has been changed.
-'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261110\MyApp\tnkblow.c': dependence 'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261110\MyApp\myapp.h' has been changed.
-'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261110\MyApp\tpsensor.c': dependence 'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261110\MyApp\myapp.h' has been changed.
-
-[2026-11-13 16:14:33]	[done]
+[2026-11-23 13:14:01]	[done]
 	build successfully !
 
-[2026-11-13 16:14:59]	[info] incremental build: 1 source files changed
+[2026-11-23 13:15:38]	[info] incremental build: 1 source files changed
 These source files will be recompiled
 ---
-'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261110\Core\Src\main.c': source file has been changed.
+'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261126\Core\Src\freertos.c': source file has been changed.
 
-[2026-11-13 16:15:00]	[done]
+[2026-11-23 13:15:40]	[done]
 	build successfully !
 
-[2026-11-13 16:19:21]	[info] incremental build: 2 source files changed
+[2026-11-23 14:29:27]	[info] incremental build: 1 source files changed
 These source files will be recompiled
 ---
-'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261110\Core\Src\freertos.c': source file has been changed.
-'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261110\Core\Src\main.c': source file has been changed.
+'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261126\Core\Src\freertos.c': source file has been changed.
 
-[2026-11-13 16:19:22]	compilation failed at : "c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261110\Core\Src\main.c", exit code: 1
-command: 
-  "C:\Keil_v5\ARM\ARMCCv506u7\bin\armcc.exe" -c --apcs=interwork -I. -ICore/Inc -IDrivers/STM32F1xx_HAL_Driver/Inc -IDrivers/STM32F1xx_HAL_Driver/Inc/Legacy -IDrivers/CMSIS/Device/ST/STM32F1xx/Include -IDrivers/CMSIS/Include -IMyApp -IMiddlewares/Third_Party/FreeRTOS/Source/include -IMiddlewares/Third_Party/FreeRTOS/Source/portable/RVDS/ARM_CM3 -IMiddlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS -I.cmsis/include -IMDK-ARM/RTE/_V3.0-HAL-FRAME-PWM-Heating -D"USE_HAL_DRIVER" -D"STM32F103xE" -D"STM32F10X_HD" --cpu Cortex-M3 --li --c99 -O0 --split_sections --diag_suppress=1 --diag_suppress=1295 -g -o .\build\V3.0-HAL-FRAME-PWM-Heating\.obj\Core\Src\main.o --no_depend_system_headers --depend .\build\V3.0-HAL-FRAME-PWM-Heating\.obj\Core\Src\main.d .\Core\Src\main.c
-   at unify_builder.Program.Main(String[] args_)
----
-".\Core\Src\main.c", line 55: Error:  #165: too few arguments in function call
-          xEventGroupSetBitsFromISR(MyEvent03Handle, BIT_BUT_CLK_EVENT);
-                                                                      ^
-".\Core\Src\main.c", line 59: Error:  #165: too few arguments in function call
-          xEventGroupSetBitsFromISR(MyEvent03Handle, BIT_BUT_DCLK_EVENT);
-                                                                       ^
-".\Core\Src\main.c", line 63: Error:  #165: too few arguments in function call
-          xEventGroupSetBitsFromISR(MyEvent03Handle, BIT_BUT_LCLK_EVENT);
-                                                                       ^
-.\Core\Src\main.c: 0 warnings, 3 errors
-
-[2026-11-13 16:19:53]	[info] incremental build: 1 source files changed
-These source files will be recompiled
----
-'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261110\Core\Src\main.c': source file has been changed.
-
-[2026-11-13 16:19:53]	compilation failed at : "c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261110\Core\Src\main.c", exit code: 1
-command: 
-  "C:\Keil_v5\ARM\ARMCCv506u7\bin\armcc.exe" -c --apcs=interwork -I. -ICore/Inc -IDrivers/STM32F1xx_HAL_Driver/Inc -IDrivers/STM32F1xx_HAL_Driver/Inc/Legacy -IDrivers/CMSIS/Device/ST/STM32F1xx/Include -IDrivers/CMSIS/Include -IMyApp -IMiddlewares/Third_Party/FreeRTOS/Source/include -IMiddlewares/Third_Party/FreeRTOS/Source/portable/RVDS/ARM_CM3 -IMiddlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS -I.cmsis/include -IMDK-ARM/RTE/_V3.0-HAL-FRAME-PWM-Heating -D"USE_HAL_DRIVER" -D"STM32F103xE" -D"STM32F10X_HD" --cpu Cortex-M3 --li --c99 -O0 --split_sections --diag_suppress=1 --diag_suppress=1295 -g -o .\build\V3.0-HAL-FRAME-PWM-Heating\.obj\Core\Src\main.o --no_depend_system_headers --depend .\build\V3.0-HAL-FRAME-PWM-Heating\.obj\Core\Src\main.d .\Core\Src\main.c
-   at unify_builder.Program.Main(String[] args_)
----
-".\Core\Src\main.c", line 55: Error:  #165: too few arguments in function call
-          xEventGroupSetBitsFromISR(MyEvent03Handle, BIT_BUT_CLK_EVENT);
-                                                                      ^
-".\Core\Src\main.c", line 59: Error:  #165: too few arguments in function call
-          xEventGroupSetBitsFromISR(MyEvent03Handle, BIT_BUT_DCLK_EVENT);
-                                                                       ^
-".\Core\Src\main.c", line 63: Error:  #165: too few arguments in function call
-          xEventGroupSetBitsFromISR(MyEvent03Handle, BIT_BUT_LCLK_EVENT);
-                                                                       ^
-.\Core\Src\main.c: 0 warnings, 3 errors
-
-[2026-11-13 16:21:37]	[info] incremental build: 1 source files changed
-These source files will be recompiled
----
-'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261110\Core\Src\main.c': source file has been changed.
-
-[2026-11-13 16:21:38]	[done]
+[2026-11-23 14:29:29]	[done]
 	build successfully !
 
-[2026-11-13 16:48:02]	[info] incremental build: 2 source files changed
+[2026-11-23 14:30:23]	[info] incremental build: 2 source files changed
 These source files will be recompiled
 ---
-'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261110\Core\Src\main.c': source file has been changed.
-'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261110\MyApp\myinit.c': source file has been changed.
+'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261126\Core\Src\freertos.c': source file has been changed.
+'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261126\MyApp\myinit.c': source file has been changed.
 
-[2026-11-13 16:48:03]	[done]
+[2026-11-23 14:30:25]	[done]
 	build successfully !
 
-[2026-11-13 16:48:22]	[info] incremental build: 1 source files changed
+[2026-11-23 14:30:37]	[info] incremental build: 1 source files changed
 These source files will be recompiled
 ---
-'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261110\MyApp\myinit.c': source file has been changed.
+'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261126\MyApp\myinit.c': source file has been changed.
 
-[2026-11-13 16:48:23]	[done]
+[2026-11-23 14:30:38]	[done]
 	build successfully !
 
-[2026-11-13 17:12:41]	[info] incremental build: 2 source files changed
+[2026-11-23 14:38:08]	[info] incremental build: 1 source files changed
 These source files will be recompiled
 ---
-'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261110\Core\Src\main.c': source file has been changed.
-'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261110\MyApp\myinit.c': source file has been changed.
+'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261126\Core\Src\freertos.c': source file has been changed.
 
-[2026-11-13 17:12:43]	[done]
+[2026-11-23 14:38:09]	[done]
+	build successfully !
+
+[2026-11-23 14:55:32]	[info] incremental build: 6 source files changed
+These source files will be recompiled
+---
+'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261126\Core\Src\freertos.c': source file has been changed.
+'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261126\MyApp\hmi.c': source file has been changed.
+'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261126\MyApp\lightled.c': source file has been changed.
+'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261126\MyApp\magnetron.c': source file has been changed.
+'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261126\MyApp\public.c': source file has been changed.
+'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261126\MyApp\tpsensor.c': source file has been changed.
+
+[2026-11-23 14:55:36]	[done]
+	build successfully !
+
+[2026-11-23 15:08:22]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261126\Core\Src\freertos.c': source file has been changed.
+
+[2026-11-23 15:08:23]	[done]
+	build successfully !
+
+[2026-11-23 15:26:07]	[info] incremental build: 2 source files changed
+These source files will be recompiled
+---
+'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261126\Core\Src\freertos.c': source file has been changed.
+'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261126\MyApp\public.c': source file has been changed.
+
+[2026-11-23 15:26:09]	[done]
+	build successfully !
+
+[2026-11-23 17:06:51]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261126\Core\Src\freertos.c': source file has been changed.
+
+[2026-11-23 17:06:52]	[done]
+	build successfully !
+
+[2026-11-23 17:18:19]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261126\Core\Src\freertos.c': source file has been changed.
+
+[2026-11-23 17:18:20]	[done]
+	build successfully !
+
+[2026-11-24 16:51:00]	[info] incremental build: 2 source files changed
+These source files will be recompiled
+---
+'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261126\Core\Src\freertos.c': source file has been changed.
+'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261126\MyApp\public.c': source file has been changed.
+
+[2026-11-24 16:51:02]	[done]
+	build successfully !
+
+[2026-11-24 16:51:20]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261126\Core\Src\freertos.c': source file has been changed.
+
+[2026-11-24 16:51:21]	[done]
+	build successfully !
+
+[2026-11-24 16:54:23]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261126\Core\Src\freertos.c': source file has been changed.
+
+[2026-11-24 16:54:24]	[done]
+	build successfully !
+
+[2026-11-24 17:04:14]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261126\Core\Src\freertos.c': source file has been changed.
+
+[2026-11-24 17:04:16]	[done]
+	build successfully !
+
+[2026-11-24 17:14:44]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261126\Core\Src\freertos.c': source file has been changed.
+
+[2026-11-24 17:14:46]	[done]
+	build successfully !
+
+[2026-11-24 17:15:11]	[done]
+	build successfully !
+
+[2026-11-24 17:27:11]	[info] incremental build: 33 source files changed
+These source files will be recompiled
+---
+'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261126\Core\Src\freertos.c': dependence 'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261126\MyApp\public.h' has been changed.
+'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261126\Core\Src\main.c': dependence 'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261126\MyApp\public.h' has been changed.
+'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261126\Core\Src\stm32f1xx_it.c': dependence 'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261126\MyApp\public.h' has been changed.
+'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261126\MyApp\airpress.c': source file has been changed.
+'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261126\MyApp\at24.c': source file has been changed.
+'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261126\MyApp\callback.c': source file has been changed.
+'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261126\MyApp\cylclamp.c': source file has been changed.
+'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261126\MyApp\cyldoor.c': source file has been changed.
+'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261126\MyApp\cyldrain.c': source file has been changed.
+'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261126\MyApp\cyllift.c': source file has been changed.
+'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261126\MyApp\cyllock.c': source file has been changed.
+'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261126\MyApp\cylprechg.c': source file has been changed.
+'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261126\MyApp\cylrotate.c': source file has been changed.
+'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261126\MyApp\emstop.c': source file has been changed.
+'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261126\MyApp\fancooling.c': source file has been changed.
+'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261126\MyApp\fanexhaust.c': source file has been changed.
+'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261126\MyApp\flash.c': source file has been changed.
+'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261126\MyApp\flowsensor.c': source file has been changed.
+'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261126\MyApp\hmi.c': source file has been changed.
+'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261126\MyApp\i2cat.c': source file has been changed.
+'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261126\MyApp\i2cth.c': source file has been changed.
+'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261126\MyApp\isensor.c': source file has been changed.
+'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261126\MyApp\led.c': source file has been changed.
+'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261126\MyApp\lightled.c': source file has been changed.
+'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261126\MyApp\magnetron.c': source file has been changed.
+'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261126\MyApp\myinit.c': source file has been changed.
+'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261126\MyApp\myiwdg.c': source file has been changed.
+'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261126\MyApp\public.c': source file has been changed.
+'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261126\MyApp\sldrelay.c': source file has been changed.
+'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261126\MyApp\thsensor.c': source file has been changed.
+'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261126\MyApp\timer6.c': source file has been changed.
+'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261126\MyApp\tnkblow.c': source file has been changed.
+'c:\Users\Administrator\Desktop\TANKMAX\Improved-Code\1-APP-20261126\MyApp\tpsensor.c': source file has been changed.
+
+[2026-11-24 17:27:16]	[done]
 	build successfully !
 

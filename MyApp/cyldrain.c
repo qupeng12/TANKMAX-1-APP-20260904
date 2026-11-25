@@ -1,23 +1,4 @@
-/* Header */
-/**
-  ******************************************************************************
-  * @file           : cyldrain.c
-  * @brief          : cyldrain
-  ******************************************************************************
-  * @info
-  * @Version        :1.0
-  * @Author         :George.Xie.
-  * @Date           :2023.06
-  * @note           :泄压（排放）气缸
-  ******************************************************************************
-  */
-  /* Header */
-
-  /* Includes ------------------------------------------------------------------*/
 #include "myapp.h"
-
-/* Private define-------------------------------------------------------------*/
-
 
 /* Private variables----------------------------------------------------------*/
 static ubool_t ChkOpenOk(void);                       //检测气缸是否打开达到
@@ -42,8 +23,6 @@ CylDrain_t  CylDrain =
     FALSE,          //ubool_t ubDisChargeOnTreat;                //打开泄压阀指令 需要处理
     FALSE,          //ubool_t ubDisChargeOffTreat;               //关闭泄压阀指令 需要处理
     FALSE,          //ubool_t ubDisChargePrsTreat;               //泄压流程指令 需要处理
-    FALSE,          //ubool_t ubDisChargePrsTimeOutTreat;        //泄压流程超时时间设定 需要处理
-    FALSE,          //ubool_t ubDisChargePrsDelayTreat;          //泄压流程延时时间设定指令 需要处理
     FALSE,          //ubool_t ubEnAlarmPrs;                      //使能倒计时（当相对压力小于或等于0）
     TRUE,           //ubool_t ubDone;                            //泄压流程完成标记
     0,              //uint8_t ucPressCnt;                        //泄压流程中用于记录压力小于某数值的次数
@@ -127,7 +106,7 @@ static ubool_t DisChargeOn(void)
             if(Timer6.usCyl_Drain_Timer > TIMER_10s) //超时
             {
                 CylDrain.ucErr = 1;                        //气缸打开故障
-                Log_printf(TMPry.ubLogFun, "打开泄压阀未到达\r\n");
+                // Log_printf(TMPry.ubLogFun, "打开泄压阀未到达\r\n");
                 //return FALSE;
                 break;
             }
@@ -137,7 +116,7 @@ static ubool_t DisChargeOn(void)
     }
     else                    //3-不具备指令执行条件
     {
-        Log_printf(TMPry.ubLogFun, "打开泄压阀不具备执行条件\r\n");
+        // Log_printf(TMPry.ubLogFun, "打开泄压阀不具备执行条件\r\n");
         return FALSE;
     }
 }
@@ -171,7 +150,7 @@ static ubool_t DisChargeOff(void)
             if(Timer6.usCyl_Drain_Timer > TIMER_10s) //超时
             {
                 CylDrain.ucErr = 2;                        //气缸关闭故障
-                Log_printf(TMPry.ubLogFun, "关闭泄压阀未到达\r\n");
+                // Log_printf(TMPry.ubLogFun, "关闭泄压阀未到达\r\n");
                 //return FALSE;
                 break;
             }
@@ -182,7 +161,7 @@ static ubool_t DisChargeOff(void)
     }
     else                    //3-不具备指令执行条件
     {
-        Log_printf(TMPry.ubLogFun, "关闭泄压阀不具备执行条件！\r\n");
+        // Log_printf(TMPry.ubLogFun, "关闭泄压阀不具备执行条件！\r\n");
         return FALSE;
     }
 }
@@ -206,7 +185,7 @@ static ubool_t DisChargePrs(void)
     CylDrain.ubEnAlarmPrs = FALSE;
     if(CylDrain.ubDone && CylDrain.ubOpenOk)//20250911 泄压流程完成条件增加泄压阀位置状态是否为打开   //1-如果泄压流程完成（之前是只判定泄压阀是否已经打开CylDrain.ubOpenOk，有BUG，现在改成是否泄压完成2023.12.26）
     {
-        Log_printf(TMPry.ubLogFun, "泄压流程已经结束\r\n");
+        // Log_printf(TMPry.ubLogFun, "泄压流程已经结束\r\n");
         return TRUE;
     }
     else if(CylDrain.ubComOpen)//2-如果满足泄压条件
@@ -216,7 +195,7 @@ static ubool_t DisChargePrs(void)
         //打开泄压阀开始泄压
         if(!CylDrain.DisChargeOn() || CylDrain.ucErr > 0) //如果 不具备泄压条件或泄压阀存在故障，结束流程
         {
-            Log_printf(TMPry.ubLogFun, "不具备泄压条件或打开泄压阀存在故障\r\n");
+            // Log_printf(TMPry.ubLogFun, "不具备泄压条件或打开泄压阀存在故障\r\n");
             //打开泄压阀存在故障
             CylDrain.ubErrPrs = TRUE;
             CylDrain.ubAlarmPrs = FALSE;
@@ -236,7 +215,7 @@ static ubool_t DisChargePrs(void)
                 }
                 if(Timer6.usPrs_DrainAfter_Timer > TIMER_3min) //如果当相对压力小于或等于0后，超过3分钟
                 {
-                    Log_printf(TMPry.ubLogFun, "相对压力小于0后，迟迟未泄压完成，时间超过3min\r\n");
+                    // Log_printf(TMPry.ubLogFun, "相对压力小于0后，迟迟未泄压完成，时间超过3min\r\n");
                     CylDrain.ubEnAlarmPrs = FALSE;
                     CylDrain.ubErrPrs = FALSE;//流程泄压故障标志清零
                     CylDrain.ubAlarmPrs = TRUE;//异常开罐警告标志激活
@@ -250,14 +229,14 @@ static ubool_t DisChargePrs(void)
             {
                 CylDrain.ubErrPrs = TRUE;                        //泄压流程超时故障
                 CylDrain.ubAlarmPrs = TRUE;
-                Log_printf(TMPry.ubLogFun, "泄压流程超时！\r\n");
+                // Log_printf(TMPry.ubLogFun, "泄压流程超时！\r\n");
                 break;
             }
-            Log_printf(TMPry.ubLogFun, "CylDrain.ucPressCnt:%d---CylDrain.ubDone:%d\r\n", CylDrain.ucPressCnt, CylDrain.ubDone);
+            // Log_printf(TMPry.ubLogFun, "CylDrain.ucPressCnt:%d---CylDrain.ubDone:%d\r\n", CylDrain.ucPressCnt, CylDrain.ubDone);
 
             osDelay(1000);//把HAL_Delay(1000)改成阻塞式延时osDelay(1000)释放CPU
 
-        } while(!CylDrain.ubDone);//&&CylDrain.ucFlag==3
+        } while(!CylDrain.ubDone);
         //维持泄压流程条件 1且2          [3.泄压流程超时直接退出]
         //1、泄压流程未完成
         //2、关闭泄压阀指令 没有下来时(取消通过关泄压指令来跳过流程泄压20240322)
@@ -265,7 +244,7 @@ static ubool_t DisChargePrs(void)
     }
     else
     {
-        Log_printf(TMPry.ubLogFun, "泄压流程：不具备执行条件！\r\n");
+        // Log_printf(TMPry.ubLogFun, "泄压流程：不具备执行条件！\r\n");
         return FALSE;
     }
 }
@@ -299,7 +278,7 @@ static ubool_t DisChargeFoe(void)
             if(Timer6.usCyl_Drain_Timer > TIMER_10s) //超时
             {
                 CylDrain.ucErr = 1;                        //气缸打开故障
-                Log_printf(TMPry.ubLogFun, "打开泄压阀未到达\r\n");
+                // Log_printf(TMPry.ubLogFun, "打开泄压阀未到达\r\n");
                 break;
             }
             osDelay(1000);//把HAL_Delay(1000)改成阻塞式延时osDelay(1000)释放CPU

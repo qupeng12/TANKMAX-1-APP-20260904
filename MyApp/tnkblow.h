@@ -1,19 +1,3 @@
-/* Header */
-/**
-  ******************************************************************************
-  * @file           : tnkblow.h
-  * @brief          : tnkblow
-  ******************************************************************************
-  * @info
-  * @Version        :1.0
-  * @Author         :George.Xie.
-  * @Date           :2023.06
-  * @note           :控制充气来取大内罐
-  *                 针对V1电路板，CubeMX里面配置的相关引脚默认需要设置High(V2电路相反:引脚默认需要设置LOW)
-  *                 针对V1电路板，程序里面对GPIO设置为SET为不得电，RESET为得电（V2电路相反:SET为得电，RESET为不得电）
-  ******************************************************************************
-  */
-  /* Header */
 #ifndef __TNKBLOW_H__
 #define __TNKBLOW_H__
 
@@ -28,8 +12,6 @@ typedef struct
 {
     ubool_t ubEnBlow;           //FALSE-不满足；TRUE-满足
     ubool_t ubValve;            //FALSE-未激活；TRUE-激活
-    ubool_t ubBlowOnTreat;      //打开取罐指令 需要处理
-    ubool_t ubBlowOffTreat;     //关闭取罐指令 需要处理
     ubool_t(*BlowOn)(void);    //打开取罐
     void (*BlowOff)(void);      //关闭取罐
 

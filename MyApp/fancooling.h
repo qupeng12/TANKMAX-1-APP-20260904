@@ -1,17 +1,3 @@
-/* Header */
-/**
-  ******************************************************************************
-  * @file           : fancooling.h
-  * @brief          : fancooling
-  ******************************************************************************
-  * @info
-  * @Version        :1.0
-  * @Author         :George.Xie.
-  * @Date           :2025.05
-  * @note           :控制罐盖冷却电机
-  ******************************************************************************
-  */
-  /* Header */
 #ifndef __FANCOOLING_H__
 #define __FANCOOLING_H__
 
@@ -24,8 +10,6 @@
 //定义结构体类型
 typedef struct
 {
-    ubool_t ubCoolingOnTreat;           //打开罐盖冷却电机指令 需要处理
-    ubool_t ubCoolingOffTreat;          //关闭罐盖冷却电机指令 需要处理
     void (*CoolingOn)(void);            //打开罐盖冷却电机
     void (*CoolingOff)(void);           //关闭罐盖冷却电机
 

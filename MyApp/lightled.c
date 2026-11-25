@@ -1,24 +1,5 @@
-/* Header */
-/**
-  ******************************************************************************
-  * @file           : lightled.c
-  * @brief          : lightled
-  ******************************************************************************
-  * @info
-  * @Version        :1.0
-  * @Author         :George.Xie.
-  * @Date           :2023.06
-  * @note
-  *
-  ****************************************************************************
-  */
-  /* Header */
-
-
-  /* Includes ------------------------------------------------------------------*/
 #include "myapp.h"
 
-/* Private define-------------------------------------------------------------*/
 //uint16_t usLed_buffer[ligNUM];
 /* Private variables----------------------------------------------------------*/
 static void RGB(uint8_t, uint8_t, uint8_t);
@@ -113,7 +94,6 @@ static void Off(void)
     memset(LightLed.usLed_buffer, 0, ligNUM);
     //DMA模式启动并发送PWM数据(调用DMA将显存中的内容实时搬运至定时器的比较寄存器中)
     HAL_TIM_PWM_Start_DMA(&htim4, TIM_CHANNEL_3, LightLed.usLed_buffer, ligNUM);
-    //    Log_printf(TMPry.ubLogFun,"PWM Off\r\n");
 }
 /********************************************************
   End Of File

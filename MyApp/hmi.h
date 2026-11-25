@@ -1,31 +1,9 @@
-/* Header */
-/**
-  ******************************************************************************
-  * @file           : hmi.h
-  * @brief          : hmi
-  ******************************************************************************
-  * @info
-  * @Version        :1.0
-  * @Author         :George.Xie.
-  * @Date           :2023.06
-  * @note           ：串口空闲中断+DMA自定接收数据配置步骤流程（新版库函数）
-  *                 0、CubeMX中需要打开串口的全局中断(DMA中断不需要)，并且把串口DMA接收方式设置成Circle循环模式
-  *                 1、当串口接收到数据长度超过设定(uint16_t)hmiREC_BUFF_LEN或串口发生空闲帧时，会进入stm32f1xx_it.c->void USART2_IRQHandler(void)->HAL_UART_IRQHandler(&huart2);
-  *                 而该函数的回调函数名为void HAL_UARTEx_RxEventCallback(UART_HandleTypeDef *huart, uint16_t Size)，HAL库定义它为弱函数
-  *                 故，CallBack.c下重新编写该函数即可，执行完回调函数后，返回stm32f1xx_it.c->void USART2_IRQHandler(void)->HAL_UART_IRQHandler(&huart2);的下方重新打开串口空闲中断DMA接收HMI.Start();
-  *                 2、HMI.Init初始化：开启DMA空闲中断接收HAL_UARTEx_ReceiveToIdle_DMA(&hmiHUART_HMI,HMI.ucRec_Buff,(uint16_t)hmiREC_BUFF_LEN);
-  *                 3、CallBack.c文件进行空闲中断回调函数的具体实现void HAL_UARTEx_RxEventCallback(UART_HandleTypeDef *huart, uint16_t Size)
-  *                 做如下两件事:1-解析协议HMI.Protocal()->开始解析之前需要停止串口空闲中断DMA接收HMI.Stop();
-  *                              2-释放二值信号量给HMI_TASK去处理指令：HMI.Handler()；
-  ******************************************************************************
-  */
-  /* Header */
 #ifndef __HMI_H__
 #define __HMI_H__
 
 #include "myapp.h"
 //宏定义
-#define hmiHUART_HMI       (huart2)          //定义UART3与HMI进行通讯(RS232)
+#define hmiHUART_HMI       (huart2)          //定义UART2与HMI进行通讯(RS232)
 #define hmiREC_BUFF_SIZE   ((uint8_t)15)      //缓冲区接收指令最大条数
 #define hmiREC_BUFF_LEN    ((uint8_t)60)      //接收缓冲区长度，目前上位机给下位机发送指令的最大长度是16(考虑三条指令同时发)
 #define hmiSEND_BUFF_LEN   ((uint8_t)63)      //发送（反馈）缓冲区长度 ，固定10个字节+最长的52个字节+1(预留)
@@ -318,11 +296,12 @@ typedef struct
     void(*SendStr)(uint8_t*, uint16_t);                                     //发送字符串给HMI
     void(*Protocal)(void);                                                  //接口协议
     void(*Handler)(void);                                                   //数据处理
+    uint8_t ucRecFlag_save_data;                                            //接收标志,参数保存时通过此位停止发送报警信息
 } HMI_t;
 
 /* extern variables-----------------------------------------------------------*/
 extern HMI_t  HMI;
-
+void SendHmiMsg(uint16_t usBit, uint8_t ucCmd, uint16_t usData); //发送数据给HMI
 /* extern function prototypes-------------------------------------------------*/
 
 #endif

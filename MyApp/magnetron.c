@@ -1,23 +1,4 @@
-/* Header */
-/**
-  ******************************************************************************
-  * @file           : magnetron.c
-  * @brief          : magnetron
-  ******************************************************************************
-  * @info
-  * @Version        :1.0
-  * @Author         :George.Xie.
-  * @Date           :2023.06
-  * @note           :控制磁控管
-  ******************************************************************************
-  */
-  /* Header */
-
-  /* Includes ------------------------------------------------------------------*/
 #include "myapp.h"
-
-/* Private define-------------------------------------------------------------*/
-
 
 /* Private variables----------------------------------------------------------*/
 static void Init(void);                     //初始化
@@ -57,9 +38,6 @@ Magnetron_t  Magnetron =
     0,                      //uint8_t ucMagWorkTotalTime_LL;      //磁控管总工工作时间 最低位
     180,                    //uint16_t usHeatTimeLimitPara;       //单次加热时间限制（默认180分钟，单位min）
     300,                    //uint16_t usTempMaxLimitPara;        //最大加热温度极限
-    FALSE,                  //ubool_t ubMagWorkCurTimeTreat;      //本次磁控管加热时间指令 需要处理
-    FALSE,                  //ubool_t ubMagWorkTotalTimeTreat;    //总磁控管加热时间指令 需要处理
-    FALSE,                  //ubool_t ubHeatTimeLimitTreat;       //单次加热时间限制设定指令 需要处理
     FALSE,                  //ubool_t ubTempUpErr;                //unsigned char Temperature Up Err 温升异常
     0.0f,                   //float   fLastTempPrs;               //float Last Temperature Process 上次测量温度值
     FALSE,                  //ubool_t ubTempDownErr;              //unsigned char Temperature Down Err  冷却速率异常
@@ -69,7 +47,6 @@ Magnetron_t  Magnetron =
     FALSE,                  //ubool_t ubHeatOnTreat;              //开始加热指令需要处理
     FALSE,                  //ubool_t ubHeatOffTreat;             //停止加热指令需要处理
     FALSE,                  //ubool_t ubHeatPauseTreat;           //暂停加热指令需要处理
-    FALSE,                  //ubool_t ubTempMaxLimitTreat;        //最高加热温度限制设定指令 需要处理
     FALSE,                  //ubool_t ubTempMaxLimitErrTreat;     //最高温度超限故障  需要处理
     TRUE,                   //ubool_t ubHeatTempChkFun;           //升温检测功能
     1,                      //uint8_t ucHeatUpRate;               //升温速率值，实际值*100取整
@@ -78,9 +55,6 @@ Magnetron_t  Magnetron =
     50,                     //uint8_t ucPressChkHeatKeepPara;     //保温阶段压力参数，0.5MPa实际值*100取整后50
     TRUE,                   //ubool_t ubCoolTempChkFun;           //冷却检测功能
     10,                     //uint8_t ucCoolDownRate;             //冷却速率值，0.1C/min实际值*100取整后为10
-    FALSE,                  //ubool_t ubHeatTempChkFunTreat;      //升温检测功能设置及参数设定 需要处理
-    FALSE,                  //ubool_t ubPressChkFunTreat;         //压力检测功能设置及参数设定 需要处理
-    FALSE,                  //ubool_t ubCoolTempChkFunTreat;      //冷却检测功能设置及参数设定 需要处理
     Init,                   //void (*Init)(void);                 //初始化
     ChangeVol,              //void (*ChangeVol)(uint16_t);        //修改电压
     UpdatePower,            //void (*UpdatePower)(uint16_t);      //更新当前功率
@@ -230,7 +204,7 @@ static void UpdatePower(uint16_t usVol)
     Magnetron.ucTarTemp_H = (uint8_t)(Magnetron.usTarTemp >> 8);
     Magnetron.ucTarTemp_L = (uint8_t)(Magnetron.usTarTemp & 0x00FF);
 
-    Log_printf(TMPry.ubLogFun, "%4.1f\r\n", Magnetron.fMagPower);
+    // Log_printf(TMPry.ubLogFun, "%4.1f\r\n", Magnetron.fMagPower);
 }
 /*
     * @name   UpdateKa
@@ -502,12 +476,12 @@ static void HeatOn(void)
             //温升检查-且距离目标温度5度之前  进行检查
             if((uint16_t)(Magnetron.usTarTemp - (uint16_t)Magnetron.fCurTemp) > magHUTTT)
             {
-                Log_printf(TMPry.ubLogFun, "Temperature increase rate check:Last---%2.2f---Now---%2.2f\r\n", Magnetron.fLastTempPrs, Magnetron.fCurTemp);
+                // Log_printf(TMPry.ubLogFun, "Temperature increase rate check:Last---%2.2f---Now---%2.2f\r\n", Magnetron.fLastTempPrs, Magnetron.fCurTemp);
                 TempUpChk(Magnetron.fLastTempPrs, Magnetron.fCurTemp);  //每120次进入升温情况判定
             }
             Magnetron.fLastTempPrs = Magnetron.fCurTemp;         //把本次测量温度赋值并做记录
             //压力检查
-            Log_printf(TMPry.ubLogFun, "Pressure checking temp-up:Last---%2.2f---Now---%2.2f\r\n", Magnetron.fPreChgLastPressPrs, TPSensor.fPress2);
+            // Log_printf(TMPry.ubLogFun, "Pressure checking temp-up:Last---%2.2f---Now---%2.2f\r\n", Magnetron.fPreChgLastPressPrs, TPSensor.fPress2);
             PressureChk(Magnetron.fPreChgLastPressPrs, TPSensor.fPress2, TRUE);//升温阶段压力检查
         }
         /***************************************升温阶段的温度及压力检查******************************/
@@ -519,7 +493,7 @@ static void HeatOn(void)
     {
         if((Magnetron.usHTime % magHKT) == 0)   //保温阶段只做压力检查（每magHKT=60次检查一次，大约每1分钟）
         {
-            Log_printf(TMPry.ubLogFun, "Pressure checking temp-keep:Last---%2.2f---Now---%2.2f\r\n", Magnetron.fHeatingLastPressPrs, TPSensor.fPress2);
+            // Log_printf(TMPry.ubLogFun, "Pressure checking temp-keep:Last---%2.2f---Now---%2.2f\r\n", Magnetron.fHeatingLastPressPrs, TPSensor.fPress2);
             PressureChk(Magnetron.fHeatingLastPressPrs, TPSensor.fPress2, FALSE); //保温阶段压力检查,比较值是进入保温之前最后一次压力值
         }
     }
@@ -558,7 +532,6 @@ static void HeatPause(void)
 */
 static void HeatOff(void)
 {
-    //    Log_printf(TMPry.ubLogFun,"Magnetron.HeatOff is runing...\r\n");
     Magnetron.ucTimeOfSpeedUp = 0;                        //归零
     Magnetron.usTarTemp = Magnetron.fCurTemp;            //目标值等于当前值
     //当前压力与温度 实时被更新，故注释掉以下两行
@@ -582,7 +555,7 @@ static void HeatOff(void)
     }
     else if(Magnetron.usCTime > magCDDT && (Magnetron.usCTime % magCDT) == 0) //大于magCDDT=120大约2分钟后的每magCDT =60次 约1分钟进行冷却速率的检查
     {
-        Log_printf(TMPry.ubLogFun, "TempDownChk is on :%d---Last---%2.2f---Now---%2.2f---\r\n", Magnetron.usCTime, Magnetron.fLastTempPrs, Magnetron.fCurTemp);
+        // Log_printf(TMPry.ubLogFun, "TempDownChk is on :%d---Last---%2.2f---Now---%2.2f---\r\n", Magnetron.usCTime, Magnetron.fLastTempPrs, Magnetron.fCurTemp);
         TempDownChk(Magnetron.fLastTempPrs, Magnetron.fCurTemp);  //每60次进入冷却情况判定
         Magnetron.fLastTempPrs = Magnetron.fCurTemp;               //把本次测量温度赋值并做记录
     }

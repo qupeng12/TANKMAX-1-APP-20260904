@@ -174,19 +174,15 @@ void MX_FREERTOS_Init(void) {
     if(MyTimer_FTHHandle != NULL)
     {
         xTimerChangePeriod(MyTimer_FTHHandle, 3000, 0);
-        if(xTimerStart(MyTimer_FTHHandle, 0) == pdPASS)
-        {
-            Log_printf(TMPry.ubLogFun, "Timer of FTH start\r\n");
-        }
+        if(xTimerStart(MyTimer_FTHHandle, 0) == pdFAIL)
+            return;
     }
     //1-启动STA软件定时器，仪器状态刷新
     if(MyTimer_STAHandle != NULL)
     {
-        xTimerChangePeriod(MyTimer_STAHandle, 1000, 0);
-        if(xTimerStart(MyTimer_STAHandle, 0) == pdPASS)
-        {
-            Log_printf(TMPry.ubLogFun, "Timer of STA start\r\n");
-        }
+        xTimerChangePeriod(MyTimer_STAHandle, 600, 0);
+        if(xTimerStart(MyTimer_STAHandle, 0) == pdFAIL)
+            return;
     }
     /* USER CODE END RTOS_TIMERS */
 
@@ -262,17 +258,6 @@ void MX_FREERTOS_Init(void) {
 }
 
 /* USER CODE BEGIN Header_LED0_Task */
-/* 统一封装HMI发送函数，自动管理互斥量，修复Take失败非法Give的BUG */
-static void SendHmiMsg(uint16_t usBit, uint8_t ucCmd, uint16_t usData)
-{
-    BaseType_t xRet;
-    xRet = osMutexWait(MutexSendArrHandle, portMAX_DELAY);
-    if(xRet == osOK)
-    {
-        HMI.SendArr(usBit, ucCmd, usData);
-        osMutexRelease(MutexSendArrHandle);
-    }
-}
 /**
   * @brief  Function implementing the LED0 thread.
   * @param  argument: Not used
@@ -333,20 +318,20 @@ void CPUINFO_TASK(void const* argument)
 {
     /* USER CODE BEGIN CPUINFO_TASK */
         //6-CPU运行时间-需要修改FreeRTOSConfig.h文件，main.c文件
-    char CPU_RunInfo[1000];  //保存任务运行时间信息
+    //char CPU_RunInfo[1000];  //保存任务运行时间信息
     /* Infinite loop */
     for(;;)
     {
         // 6 - CPU运行时间 - 打印结果（如不需要注释以下代码）
-        vTaskList((char*)&CPU_RunInfo);
-        Log_printf(TMPry.ubLogFun, "TaskName               Status      Priority   RemainingStack       TaskId\r\n");
-        Log_printf(TMPry.ubLogFun, "%s", CPU_RunInfo);
-        Log_printf(TMPry.ubLogFun, "---------------------------------\r\n");
+        // vTaskList((char*)&CPU_RunInfo);
+        // Log_printf(TMPry.ubLogFun, "TaskName               Status      Priority   RemainingStack       TaskId\r\n");
+        // Log_printf(TMPry.ubLogFun, "%s", CPU_RunInfo);
+        // Log_printf(TMPry.ubLogFun, "---------------------------------\r\n");
 
-        vTaskGetRunTimeStats((char*)&CPU_RunInfo);
-        Log_printf(TMPry.ubLogFun, "TaskName                 RunningCounting        UtilizationRate\r\n");
-        Log_printf(TMPry.ubLogFun, "%s", CPU_RunInfo);
-        Log_printf(TMPry.ubLogFun, "---------------------------------\r\n");
+        // vTaskGetRunTimeStats((char*)&CPU_RunInfo);
+        // Log_printf(TMPry.ubLogFun, "TaskName                 RunningCounting        UtilizationRate\r\n");
+        // Log_printf(TMPry.ubLogFun, "%s", CPU_RunInfo);
+        // Log_printf(TMPry.ubLogFun, "---------------------------------\r\n");
         osDelay(1500);
     }
     /* USER CODE END CPUINFO_TASK */
@@ -647,40 +632,51 @@ void TPM_TASK(void const* argument)
         //====================调试日志输出====================
         if(TMPry.ubLogFun)
         {
-            Log_printf(TMPry.ubLogFun, "---------------------%d-------------------------%d\r\n", TMPry.ucAliveCnt, TMPry.ubAliveHeat);
-            Log_printf(TMPry.ubLogFun, "Temperature : %3.2f | %3.2f | (%1.3f)\r\n", TPSensor.fTempLiq, TPSensor.fTempLiq2, TPSensor.fTempVolLiq);
-            Log_printf(TMPry.ubLogFun, "Pressure : %2.2f | %2.2f(%1.3f) | %2.2f | %1.2f\r\n",
-                TPSensor.fPress, TPSensor.fPress2, TPSensor.fPressVol, TPSensor.fPress3, TPSensor.fPress2SensorZero);
-            Log_printf(TMPry.ubLogFun, "Cooling : %d(%1.2f)\r\n", FlowSensor.ucFlowRate, (float)(FlowSensor.ucFlowRateValue / floFRC));
-            Log_printf(TMPry.ubLogFun, "T-Mag : %3.2f | (%1.3f)\r\n", TPSensor.fTempMag, TPSensor.fTempVolMag);
-            Log_printf(TMPry.ubLogFun, "T-Ent : %3.2f \r\n", THSensor.fTempEnt);
-            Log_printf(TMPry.ubLogFun, "H-Ent : %3d \r\n", THSensor.ucHumEnt);
-            Log_printf(TMPry.ubLogFun, "Discharge process : Done---%d | CylDrain.ubErrPrs---%d | CylDrain.ubAlarmPrs---%d | CylDrain.ubEnAlarmPrs---%d\r\n",
-                CylDrain.ubDone, CylDrain.ubErrPrs, CylDrain.ubAlarmPrs, CylDrain.ubEnAlarmPrs);
-            Log_printf(TMPry.ubLogFun, "EnergyPlatform : !EmStop.ubErr---%d | !AirPress.ubErr---%d | AirPress.ubValve---%d | !FlowSensor.ubErr---%d \r\n",
-                !EmStop.ubErr, !AirPress.ubErr, AirPress.ubValve, !FlowSensor.ubErr);
-            Log_printf(TMPry.ubLogFun, "EnergyPlatform : !TPSensor.ubTempSensorErr---%d | !TPSensor.ubPressSensorErr---%d | !TPSensor.ubTempMagErr---%d | !TPSensor.ubTempMcuErr---%d \r\n",
-                !TPSensor.ubTempSensorErr, !TPSensor.ubPressSensorErr, !TPSensor.ubTempMagErr, !TPSensor.ubTempMcuErr);
-            Log_printf(TMPry.ubLogFun, "EnergyPlatform : !THSensor.ubTempEntErr---%d | !THSensor.ubHumEntErr---%d | !TPSensor.ubPressSensorZeroErr---%d\r\n",
+            Log_printf(TMPry.ubLogFun, "---------------------%d-------------------------%d\r\n", TMPry.ucAliveCnt, TMPry.ubAliveHeat);  //系统心跳（没用），加热标志
+            Log_printf(TMPry.ubLogFun, "Temperature : %3.2f | %3.2f\r\n", TPSensor.fTempLiq, TPSensor.fTempLiq2);   //罐内温度数值
+            Log_printf(TMPry.ubLogFun, "Pressure : %2.2f | %2.2f\r\n", TPSensor.fPress, TPSensor.fPress2);          //罐内压力数值
+            Log_printf(TMPry.ubLogFun, "Power : %4.1f\r\n", Magnetron.fMagPower);
+            Log_printf(TMPry.ubLogFun, "T-Mag : %3.2f\r\n", TPSensor.fTempMag);                                     //磁控管温度数值
+            Log_printf(TMPry.ubLogFun, "T-Ent : %3.2f ,H-Ent : %3d \r\n", THSensor.fTempEnt, THSensor.ucHumEnt);    //环境温湿度数值
+            Log_printf(TMPry.ubLogFun, "Cooling : %d\r\n", FlowSensor.ucFlowRate);                                  //流量传感器数值
+
+            //TT0:基本条件 正常1、1、1
+                //急停按钮未被按下、低压气源压力正常、低压气源电磁阀开
+            Log_printf(TMPry.ubLogFun, "TT0:/ !EmStop.ubErr:%d | !AirPress.ubErr:%d | AirPress.ubValve:%d \r\n",
+                !EmStop.ubErr, !AirPress.ubErr, AirPress.ubValve);
+            //TT1:能源平台检测 正常1、1、1、1、1、1、1、1
+                //冷却水流量、罐内温度、压力、
+                //磁控管温度、MCU温度超限参数、环境温度、
+                //湿度、压力传感器零点异常参数
+            Log_printf(TMPry.ubLogFun, "TT1:/!FlowSensor.ubErr:%d | !TPSensor.ubTempSensorErr:%d | !TPSensor.ubPressSensorErr:%d | \
+                !TPSensor.ubTempMagErr:%d | !TPSensor.ubTempMcuEr:%d | !THSensor.ubTempEntErr:%d |  \
+                !THSensor.ubHumEntErr:%d | !TPSensor.ubPressSensorZeroErr:%d\r\n",
+                !FlowSensor.ubErr, !TPSensor.ubTempSensorErr, !TPSensor.ubPressSensorErr, !TPSensor.ubTempMagErr, !TPSensor.ubTempMcuErr,
                 !THSensor.ubTempEntErr, !THSensor.ubHumEntErr, !TPSensor.ubPressSensorZeroErr);
-            Log_printf(TMPry.ubLogFun, "ClosePosition : CylRotate_NoErr_InOk---%d | CylLift_NoErr_InOk---%d | CylClamp_NoErr_OutOk---%d | CylLock_NoErr_InOk---%d\r\n",
-                (CylRotate.ucErr == 0 && CylRotate.ubInOk), (CylLift.ucErr == 0 && CylLift.ubInOk),
-                (CylClamp.ucErr == 0 && CylClamp.ubOutOk), (CylLock.ucErr == 0 && CylLock.ubInOk));
-            Log_printf(TMPry.ubLogFun, "ClosePosition : CylDrain_NoErr_CloseOk---%d | CylDoor_NoErr---%d\r\n",
-                (CylDrain.ucErr == 0 && CylDrain.ubCloseOk), CylDoor.ucErr == 0);
-            Log_printf(TMPry.ubLogFun, "PreCharge : Done---%d\r\n", CylPreChg.ubDone);
-            Log_printf(TMPry.ubLogFun, "OriginPosition : CylRotate_NoErr_OutOk---%d | CylLift_NoErr_OutOk---%d | CylClamp_NoErr_InOk---%d | CylLock_NoErr_OutOk---%d\r\n",
+            //TT2:初始位置检测 正常1、1、1、1、1、1
+                //转开、提升、松开、解锁、泄压阀打开、炉门打开
+            Log_printf(TMPry.ubLogFun, "TT2:/CylRotate_NoErr_OutOk:%d | CylLift_NoErr_OutOk:%d | CylClamp_NoErr_InOk:%d | CylLock_NoErr_OutOk:%d | CylDrain_NoErr_OpenOk:%d | CylDoor_NoErr_OutOk:%d\r\n",
                 (CylRotate.ucErr == 0 && CylRotate.ubOutOk), (CylLift.ucErr == 0 && CylLift.ubOutOk),
-                (CylClamp.ucErr == 0 && CylClamp.ubInOk), (CylLock.ucErr == 0 && CylLock.ubOutOk));
-            Log_printf(TMPry.ubLogFun, "OriginPosition : CylDrain_NoErr---%d | CylDoor_NoErr_OutOk---%d\r\n",
-                (CylDrain.ucErr == 0), (CylDoor.ucErr == 0 && CylDoor.ubOutOk));
-            Log_printf(TMPry.ubLogFun, "ChgPosition : %d | CylRotate_NoErr_InOk---%d | CylLift_NoErr_InOk---%d | CylClamp_NoErr_OutOk---%d | CylLock_NoErr_InOk---%d\r\n",
-                CylPreChg.ubEnChg, (CylRotate.ucErr == 0 && CylRotate.ubInOk), (CylLift.ucErr == 0 && CylLift.ubInOk),
-                (CylClamp.ucErr == 0 && CylClamp.ubOutOk), (CylLock.ucErr == 0 && CylLock.ubInOk));
-            Log_printf(TMPry.ubLogFun, "ChgPosition : %d | CylDrain_NoErr---%d | CylDoor_NoErr---%d\r\n",
-                CylPreChg.ubEnChg, (CylDrain.ucErr == 0), (CylDoor.ucErr == 0));
-            Log_printf(TMPry.ubLogFun, "InfraredSensor : !ISensor.ubErr---%d\r\n", !ISensor.ubErr);
-            Log_printf(TMPry.ubLogFun, "PreCharge Valve : CylPreChg.ubOpenOk---%d | CylPreChg.ubCloseOk---%d\r\n", CylPreChg.ubOpenOk, CylPreChg.ubCloseOk);
+                (CylClamp.ucErr == 0 && CylClamp.ubInOk), (CylLock.ucErr == 0 && CylLock.ubOutOk),
+                (CylDrain.ucErr == 0 && CylDrain.ubOpenOk), (CylDoor.ucErr == 0 && CylDoor.ubOutOk));
+            //TT3:闭合位置检测 正常1、1、1、1、1、1
+                //归中、下降、夹紧、上锁、泄压阀关闭、舱门气缸正常
+            Log_printf(TMPry.ubLogFun, "TT3:/CylRotate_NoErr_InOk:%d | CylLift_NoErr_InOk:%d | CylClamp_NoErr_OutOk:%d | CylLock_NoErr_InOk:%d | CylDrain_NoErr_CloseOk:%d | CylDoor_NoErr:%d\r\n",
+                (CylRotate.ucErr == 0 && CylRotate.ubInOk), (CylLift.ucErr == 0 && CylLift.ubInOk),
+                (CylClamp.ucErr == 0 && CylClamp.ubOutOk), (CylLock.ucErr == 0 && CylLock.ubInOk),
+                (CylDrain.ucErr == 0 && CylDrain.ubCloseOk), (CylDoor.ucErr == 0));
+            //TT4:加压位置检测 正常1、1、1、1、1、1
+                //归中、下降、夹紧、上锁、泄压气缸正常、舱门气缸正常
+            Log_printf(TMPry.ubLogFun, "TT4:/CylRotate_NoErr_InOk:%d | CylLift_NoErr_InOk:%d | CylClamp_NoErr_OutOk:%d | CylLock_NoErr_InOk:%d | CylDrain_NoErr:%d | CylDoor_NoErr:%d\r\n",
+                (CylRotate.ucErr == 0 && CylRotate.ubInOk), (CylLift.ucErr == 0 && CylLift.ubInOk),
+                (CylClamp.ucErr == 0 && CylClamp.ubOutOk), (CylLock.ucErr == 0 && CylLock.ubInOk),
+                (CylDrain.ucErr == 0), (CylDoor.ucErr == 0));
+            Log_printf(TMPry.ubLogFun, "TT5:/PreCharge.ubDone:%d\r\n", CylPreChg.ubDone); //预加压完成标志
+
+            Log_printf(TMPry.ubLogFun, "Discharge process/ CylDrain.Done:%d | CylDrain.ubErrPrs:%d | CylDrain.ubAlarmPrs:%d | CylDrain.ubEnAlarmPrs:%d\r\n",
+                CylDrain.ubDone, CylDrain.ubErrPrs, CylDrain.ubAlarmPrs, CylDrain.ubEnAlarmPrs);        //泄压流程相关参数
+            Log_printf(TMPry.ubLogFun, "PreCharge Valve/ ChgPosition:%d | CylPreChg.ubOpenOk:%d | CylPreChg.ubCloseOk:%d\r\n",
+                CylPreChg.ubEnChg, CylPreChg.ubOpenOk, CylPreChg.ubCloseOk); //满足打开预加压阀条件，预加压阀打开、关闭位置到达
         }
         osDelay(10);
         xEventGroupSetBits(MyEvent01Handle, BIT_TPMTASK02_EVENT);
@@ -765,7 +761,6 @@ void HEAT_TASK(void const* argument)
                     TMPry.ubAliveHeat = FALSE;
                 }
                 Magnetron.HeatOn(); //开始PID调节
-                Log_printf(TMPry.ubLogFun, "Timer of heating:%d s ---Setting:%d s ---Times:%d\r\n", (uint16_t)(Timer6.ulPrs_Heat_Timer / TIMER_1s), Magnetron.usHeatTimeLimitPara * 60, Magnetron.usHTime);
             }
             else
             {
@@ -1264,43 +1259,15 @@ void MOVE_TASK(void const* argument)
             CylDoor.ubCloseTreat = FALSE;
         }
 
-        //==================== 0x2A 打开取罐 ====================
-        if(TnkBlow.ubBlowOnTreat)
-        {
-            uint8_t ucFlag = 0;
-            TMPry.Update();
-            if(TnkBlow.BlowOn())
-                ucFlag = 1;
-            else
-                ucFlag = 2;
-            if(ucFlag == 1)
-                SendHmiMsg(hmiBLOWONBIT1, 0x0B, 0x0000);
-            else
-                SendHmiMsg(hmiPOSTALARMBIT1, 0x0C, (uint16_t)(hmiECBLOW << 8 | hmiECFAULT2));
-            TnkBlow.ubBlowOnTreat = FALSE;
-        }
-
-        //==================== 0x2B 关闭取罐 ====================
-        if(TnkBlow.ubBlowOffTreat)
-        {
-            TnkBlow.BlowOff();
-            SendHmiMsg(hmiBLOWOFFBIT1, 0x0B, 0x0000);
-            TnkBlow.ubBlowOffTreat = FALSE;
-        }
-
         //==================== 0x2C 打开泄压阀 ====================
         if(CylDrain.ubDisChargeOnTreat)
         {
-            // Log_printf(TMPry.ubLogFun, "a-In Openning DisCharge section.\r\n");
             uint8_t ucFlag = 0;
             TMPry.Update();
             if(CylDrain.DisChargeOn())
             {
                 if(CylDrain.ucErr == 0)
-                {
-                    // Log_printf(TMPry.ubLogFun, "b-Open DisCharge Successfully!\r\n");
                     ucFlag = 1;
-                }
                 else if(CylDrain.ucErr == 1)
                     ucFlag = 2;
             }
@@ -1320,16 +1287,12 @@ void MOVE_TASK(void const* argument)
         //==================== 0x2D 关闭泄压阀 ====================
         if(CylDrain.ubDisChargeOffTreat)
         {
-            // Log_printf(TMPry.ubLogFun, "04-In Closing DisCharge section.\r\n");
             uint8_t ucFlag = 0;
             TMPry.Update();
             if(CylDrain.DisChargeOff())
             {
                 if(CylDrain.ucErr == 0)
-                {
-                    // Log_printf(TMPry.ubLogFun, "05-Close DisCharge Successfully!\r\n");
                     ucFlag = 1;
-                }
                 else if(CylDrain.ucErr == 2)
                     ucFlag = 2;
             }
@@ -1346,90 +1309,8 @@ void MOVE_TASK(void const* argument)
             CylDrain.ubDisChargeOffTreat = FALSE;
         }
 
-        //==================== 参数设置类指令（统一简化） ====================
-        if(CylPreChg.ubPreChargePrsTimeOutTreat)//0x53 预加压超时时间设定
-        {
-            Log_printf(TMPry.ubLogFun, "PreCharge Timeout setting be changed:%d\r\n", CylPreChg.usTimeOut);
-            AT24.Write_Multi_Bytes(pubPRECHARGETIMEOUT_ADDR, (uint32_t)CylPreChg.usTimeOut, 4);
-            SendHmiMsg(hmiPRECHARGEPRSTIMEOUTBIT1, 0x0B, 0x0000);
-            CylPreChg.ubPreChargePrsTimeOutTreat = FALSE;
-        }
-
-        if(CylPreChg.ubPreChargePrsTimeClearTreat)//0x54 预加压流程清洗时间参数设定
-        {
-            Log_printf(TMPry.ubLogFun, "PreCharge Process for Clean of Times setting be changed:%d\r\n", CylPreChg.ucTimeClear);
-            AT24.Write_Multi_Bytes(pubPRECHARGEPRSTIMECLEAR_ADDR, (uint32_t)CylPreChg.ucTimeClear, 4);
-            SendHmiMsg(hmiPRECHARGEPRSTIMECLEARBIT1, 0x0B, 0x0000);
-            CylPreChg.ubPreChargePrsTimeClearTreat = FALSE;
-        }
-
-        if(FlowSensor.ubCoolingHLTreat)//0x55 冷却流量上限设定
-        {
-            Log_printf(TMPry.ubLogFun, "Cooling High Lever Limit be changed:%d\r\n", FlowSensor.ucCoolingHL);
-            AT24.Write_Multi_Bytes(pubCOOLINGHL_ADDR, (uint32_t)FlowSensor.ucCoolingHL, 4);
-            SendHmiMsg(hmiCOOLINGHLBIT1, 0x0B, 0x0000);
-            FlowSensor.ubCoolingHLTreat = FALSE;
-        }
-
-        if(FlowSensor.ubCoolingLLTreat)//0x56 冷却流量下限设定
-        {
-            Log_printf(TMPry.ubLogFun, "Cooling Low Lever Limit be changed:%d\r\n", FlowSensor.ucCoolingLL);
-            AT24.Write_Multi_Bytes(pubCOOLINGLL_ADDR, (uint32_t)FlowSensor.ucCoolingLL, 4);
-            SendHmiMsg(hmiCOOLINGLLBIT1, 0x0B, 0x0000);
-            FlowSensor.ubCoolingLLTreat = FALSE;
-        }
-
-        if(CylDrain.ubDisChargePrsTimeOutTreat)//0x57 泄压流程超时时间设定
-        {
-            Log_printf(TMPry.ubLogFun, "DisCharge Timeout setting be changed:%d\r\n", CylDrain.usTimeOut);
-            AT24.Write_Multi_Bytes(pubDISCHARGETIMEOUT_ADDR, (uint32_t)CylDrain.usTimeOut, 4);
-            SendHmiMsg(hmiDISCHARGEPRSTIMEOUTBIT1, 0x0B, 0x0000);
-            CylDrain.ubDisChargePrsTimeOutTreat = FALSE;
-        }
-
-        if(CylDrain.ubDisChargePrsDelayTreat)// 0x58 泄压流程延时时间设定
-        {
-            Log_printf(TMPry.ubLogFun, "DisCharge Process delay setting be changed:%d\r\n", CylDrain.usTimeDelay);
-            AT24.Write_Multi_Bytes(pubDISCHARGEPRSDELAY_ADDR, (uint32_t)CylDrain.usTimeDelay, 4);
-            SendHmiMsg(hmiDISCHARGEPRSDELAYBIT1, 0x0B, 0x0000);
-            CylDrain.ubDisChargePrsDelayTreat = FALSE;
-        }
-
-        if(TMPry.ubCrossChkOnTreat)//0x70 打开位置互锁指令
-        {
-            TMPry.ubCrossChkFun = TRUE;
-            SendHmiMsg(hmiCROSSCHKONBIT1, 0x0B, 0x0000);
-            TMPry.ubCrossChkOnTreat = FALSE;
-        }
-
-        if(TMPry.ubCrossChkOffTreat)//0x71 关闭位置互锁指令
-        {
-            TMPry.ubCrossChkFun = FALSE;
-            SendHmiMsg(hmiCROSSCHKOFFBIT1, 0x0B, 0x0000);
-            TMPry.ubCrossChkOffTreat = FALSE;
-        }
-
-        if(TMPry.ubDateSetTreat)//0x75 仪器日期时间设定
-        {
-            SendHmiMsg(hmiDATESETBIT1, 0x0B, 0x0000);
-            TMPry.ubDateSetTreat = FALSE;
-        }
-
         if(TMPry.ubPrintEEPRomTreat)//0x76 打印黑匣子日志
         {
-            if(TMPry.ubLogFun)
-            {
-                Log_printf(TMPry.ubLogFun, "/*****************TankMax property parameter***********************/\r\n");
-                Log_printf(TMPry.ubLogFun, "SN：\r\n");
-                Log_printf(TMPry.ubLogFun, "Pressure origin:0x%08x\r\n", AT24.Read_Multi_Bytes(pubPRESSZERO_ADDR, 4));
-                Log_printf(TMPry.ubLogFun, "PreCharge Timeout setting:0x%08x\r\n", AT24.Read_Multi_Bytes(pubPRECHARGETIMEOUT_ADDR, 4));
-                Log_printf(TMPry.ubLogFun, "DisCharge Timeout setting:0x%08x\r\n", AT24.Read_Multi_Bytes(pubDISCHARGETIMEOUT_ADDR, 4));
-                Log_printf(TMPry.ubLogFun, "Temperature Max Limit:0x%08x\r\n", AT24.Read_Multi_Bytes(pubTEMPMAXLIMIT_ADDR, 4));
-                Log_printf(TMPry.ubLogFun, "Pressure Max Limit:0x%08x\r\n", AT24.Read_Multi_Bytes(pubPRESSMAXLIMIT_ADDR, 4));
-                Log_printf(TMPry.ubLogFun, "Default Temperature of reset:0x%08x\r\n", AT24.Read_Multi_Bytes(pubDEFAULTTEMPOFRESET_ADDR, 4));
-                Log_printf(TMPry.ubLogFun, "Temperature origin:0x%08x\r\n", AT24.Read_Multi_Bytes(pubTEMPZERO_ADDR, 4));
-                Log_printf(TMPry.ubLogFun, "/*****************TankMax Black Box***********************/\r\n");
-            }
             TMPry.ulTotalNumOfFaultPara = AT24.Read_Multi_Bytes(pubTOTALNUMOFFAULT_ADDR, 4);
             if(TMPry.ubLogFun)
             {
@@ -1441,136 +1322,13 @@ void MOVE_TASK(void const* argument)
             TMPry.ubPrintEEPRomTreat = FALSE;
         }
 
-        if(Magnetron.ubMagWorkCurTimeTreat)// 0x77 磁控管本次工作时间
-        {
-            Magnetron.ulMagWorkTotalTime = (uint32_t)AT24.Read_Multi_Bytes(pubTOTALTIMEOFMAG_ADDR, 4);
-            Magnetron.ulMagWorkTotalTime = Magnetron.ulMagWorkTotalTime + Magnetron.ulMagWorkCurTime;
-            AT24.Write_Multi_Bytes(pubTOTALTIMEOFMAG_ADDR, Magnetron.ulMagWorkTotalTime, 4);
-            SendHmiMsg(hmiMAGWORKTIMEBIT1, 0x0B, 0x0000);
-            Magnetron.ubMagWorkCurTimeTreat = FALSE;
-        }
-
-        if(Magnetron.ubMagWorkTotalTimeTreat)// 0x78 磁控管总工作时间
-        {
-            Magnetron.ulMagWorkTotalTime = (uint32_t)AT24.Read_Multi_Bytes(pubTOTALTIMEOFMAG_ADDR, 4);
-            Magnetron.ucMagWorkTotalTime_HH = (uint8_t)((Magnetron.ulMagWorkTotalTime & 0xFF000000) >> 24);
-            Magnetron.ucMagWorkTotalTime_H = (uint8_t)((Magnetron.ulMagWorkTotalTime & 0x00FF0000) >> 16);
-            Magnetron.ucMagWorkTotalTime_L = (uint8_t)((Magnetron.ulMagWorkTotalTime & 0x0000FF00) >> 8);
-            Magnetron.ucMagWorkTotalTime_LL = (uint8_t)(Magnetron.ulMagWorkTotalTime & 0x000000FF);
-            SendHmiMsg(hmiMAGWORKTOTALTIMEBIT1, 0x0E, 0x0000);
-            Magnetron.ubMagWorkTotalTimeTreat = FALSE;
-        }
-
-        if(Magnetron.ubTempMaxLimitTreat)// 0x79 最高温度限制
-        {
-            Log_printf(TMPry.ubLogFun, "Temperature Max Limit be changed:%d\r\n", Magnetron.usTempMaxLimitPara);
-            if(Magnetron.usTempMaxLimitPara != 0)
-            {
-                AT24.Write_Multi_Bytes(pubTEMPMAXLIMIT_ADDR, (uint32_t)Magnetron.usTempMaxLimitPara, 4);
-                TPSensor.ubPSSuper = FALSE;
-            }
-            else
-            {
-                TPSensor.ubPSSuper = TRUE;
-            }
-            SendHmiMsg(hmiTEMPMAXLIMITBIT1, 0x0B, 0x0000);
-            Magnetron.ubTempMaxLimitTreat = FALSE;
-        }
-
-        if(TMPry.ubDefTempOfResetTreat)// 0x7A 默认复位开罐温度
-        {
-            Log_printf(TMPry.ubLogFun, "Default Temperature Of Reset be changed:%d\r\n", (uint8_t)TMPry.fDefTempOfResetPara);
-            AT24.Write_Multi_Bytes(pubDEFAULTTEMPOFRESET_ADDR, (uint32_t)TMPry.fDefTempOfResetPara, 4);
-            SendHmiMsg(hmiDEFTEMPOFRESETBIT1, 0x0B, 0x0000);
-            TMPry.ubDefTempOfResetTreat = FALSE;
-        }
-
-        if(Magnetron.ubHeatTimeLimitTreat)// 0x7B 单次加热时间限制设定
-        {
-            Log_printf(TMPry.ubLogFun, "Single Heatingtime Limit be changed:%d\r\n", Magnetron.usHeatTimeLimitPara);
-            AT24.Write_Multi_Bytes(pubHEATTIMELIMIT_ADDR, (uint32_t)Magnetron.usHeatTimeLimitPara, 4);
-            SendHmiMsg(hmiHEATTIMELIMITBIT1, 0x0B, 0x0000);
-            Magnetron.ubHeatTimeLimitTreat = FALSE;
-        }
-
-        if(TPSensor.ubPressSensorZeroParaTreat)//0x7C 压力传感器零点参数设定
-        {
-            Log_printf(TMPry.ubLogFun, "Pressure Sensor Zero Parameter be changed:%2.2f\r\n", TPSensor.fPressSensorZeroPara);
-            AT24.Write_Multi_Bytes(pubPRESSSENSORZEROPARA_ADDR, (uint32_t)(TPSensor.fPressSensorZeroPara * 100), 4);
-            SendHmiMsg(hmiPRESSSENSORZEROPARABIT1, 0x0B, 0x0000);
-            TPSensor.ubPressSensorZeroParaTreat = FALSE;
-        }
-
-        if(TMPry.ubLogFunTreat)//0x7F 打印日志功能设置
-        {
-            Log_printf(TMPry.ubLogFun, "Log Function Setting be changed:%d\r\n", TMPry.ubLogFun);
-            AT24.Write_Multi_Bytes(pubLOGFUN_ADDR, (uint32_t)(TMPry.ubLogFun), 4);
-            SendHmiMsg(hmiLOGFUNBIT1, 0x0B, 0x0000);
-            TMPry.ubLogFunTreat = FALSE;
-        }
-
-        if(Magnetron.ubHeatTempChkFunTreat)//0x15 升温检测功能设置及参数设定
-        {
-            Log_printf(TMPry.ubLogFun, "Heating Temp Check Function and Parameter be changed:%d---%d\r\n", Magnetron.ubHeatTempChkFun, Magnetron.ucHeatUpRate);
-            AT24.Write_Multi_Bytes(pubHEATUPCHKFUN_ADDR, (uint32_t)(Magnetron.ubHeatTempChkFun), 4);
-            AT24.Write_Multi_Bytes(pubHEATUPCHKPARA_ADDR, (uint32_t)(Magnetron.ucHeatUpRate), 4);
-            SendHmiMsg(hmiHUCHKFUNBIT1, 0x0B, 0x0000);
-            Magnetron.ubHeatTempChkFunTreat = FALSE;
-        }
-
-        if(Magnetron.ubPressChkFunTreat)//0x16 压力检测功能设置及参数设定
-        {
-            Log_printf(TMPry.ubLogFun, "Pressure Check Function and Parameter be changed:%d---%d---%d\r\n", Magnetron.ubPressChkFun, Magnetron.ucPressChkHeatUpPara, Magnetron.ucPressChkHeatKeepPara);
-            AT24.Write_Multi_Bytes(pubPRESSCHKFUN_ADDR, (uint32_t)(Magnetron.ubPressChkFun), 4);
-            AT24.Write_Multi_Bytes(pubPRESSCHKHEATUPPARA_ADDR, (uint32_t)(Magnetron.ucPressChkHeatUpPara), 4);
-            AT24.Write_Multi_Bytes(pubPRESSCHKHEATKEEPPARA_ADDR, (uint32_t)(Magnetron.ucPressChkHeatKeepPara), 4);
-            SendHmiMsg(hmiPCHKFUNBIT1, 0x0B, 0x0000);
-            Magnetron.ubPressChkFunTreat = FALSE;
-        }
-
-        if(Magnetron.ubCoolTempChkFunTreat)//0x17 冷却检测功能设置及参数设定
-        {
-            Log_printf(TMPry.ubLogFun, "Cooling Temp Check Function and Parameter be changed:%d---%d\r\n", Magnetron.ubCoolTempChkFun, Magnetron.ucCoolDownRate);
-            AT24.Write_Multi_Bytes(pubCOOLDOWNCHKFUN_ADDR, (uint32_t)(Magnetron.ubCoolTempChkFun), 4);
-            AT24.Write_Multi_Bytes(pubCOOLDOWNCHKPARA_ADDR, (uint32_t)(Magnetron.ucCoolDownRate), 4);
-            SendHmiMsg(hmiCDCHKFUNBIT1, 0x0B, 0x0000);
-            Magnetron.ubCoolTempChkFunTreat = FALSE;
-        }
-
-        //==================== 0x01 BL模式开启（带重启逻辑，特殊逻辑保留完整） ====================
-        if(STMFLASH.ubBLONTreat)
-        {
-            // STMFLASH.Data[0] = (uint16_t)flaSTARTUP_BL;
-            // STMFLASH.Data[1] = (uint16_t)flaSTARTUP_BL;
-            // if(TMPry.EnergyPlatChk() && TMPry.OriginPosChk())
-            // {
-            //     TMPry.ubPost = FALSE;//关闭主动上报
-            //     if(STMFLASH.Write(flaPARSEC_ADDR, STMFLASH.Data, 2))
-            //     {
-            //         SendHmiMsg(hmiBLONBIT1, 0x0B, 0x0000);
-            //         Log_printf(TMPry.ubLogFun, "******************BL MODE IS ON **********************\r\n");
-            //         HAL_Delay(20);
-            //         STMFLASH.Restart();
-            //     }
-            //     else
-            //     {
-            //         SendHmiMsg(hmiPOSTALARMBIT1, 0x0C, (uint16_t)(hmiECBLON << 8 | hmiECFAULT1));
-            //     }
-            // }
-            // else
-            // {
-            //     SendHmiMsg(hmiPOSTALARMBIT1, 0x0C, (uint16_t)(hmiECBLON << 8 | hmiECFAULT2));
-            // }
-            STMFLASH.ubBLONTreat = FALSE;
-        }
-
         //==================== 0x02 进入IAP升级模式 ====================
         if(STMFLASH.ubBLOFFTreat)
         {
             if(STMFLASH.IAP_set(0))
             {
                 SendHmiMsg(hmiBLOFFBIT1, 0x0B, 0x0000);
-                HAL_Delay(20);
+                osDelay(20);
                 STMFLASH.Restart();
             }
             else
@@ -1605,7 +1363,7 @@ void DEV_TASK(void const* argument)
         if(AirPress.ubAirPressOnTreat)
         {
             TPSensor.ubPSSuper = FALSE;
-            TMPry.Update();
+            // TMPry.Update();
             if(AirPress.AirPressOn())
             {
                 SendHmiMsg(hmiAIRPRESSONBIT1, 0x0B, 0x0000);
@@ -1620,7 +1378,7 @@ void DEV_TASK(void const* argument)
         //==================== 0x41 关闭低压气源 ====================
         if(AirPress.ubAirPressOffTreat)
         {
-            TMPry.Update();
+            // TMPry.Update();
             if(AirPress.AirPressOff())
             {
                 SendHmiMsg(hmiAIRPRESSOFFBIT1, 0x0B, 0x0000);
@@ -1630,22 +1388,6 @@ void DEV_TASK(void const* argument)
                 SendHmiMsg(hmiPOSTALARMBIT1, 0x0C, (uint16_t)(hmiECAIRPRESSOFF << 8 | hmiECFAULT2));
             }
             AirPress.ubAirPressOffTreat = FALSE;
-        }
-
-        //==================== 0x42 打开排气风扇 ====================
-        if(FanExhaust.ubExhaustOnTreat)
-        {
-            FanExhaust.ExhaustOn();
-            SendHmiMsg(hmiFANONBIT1, 0x0B, 0x0000);
-            FanExhaust.ubExhaustOnTreat = FALSE;
-        }
-
-        //==================== 0x43 关闭排气风扇 ====================
-        if(FanExhaust.ubExhaustOffTreat)
-        {
-            FanExhaust.ExhaustOff();
-            SendHmiMsg(hmiFANOFFBIT1, 0x0B, 0x0000);
-            FanExhaust.ubExhaustOffTreat = FALSE;
         }
 
         //==================== 0x44 打开预加压阀 ====================
@@ -1714,38 +1456,6 @@ void DEV_TASK(void const* argument)
             CylPreChg.ubPreChargeOffTreat = FALSE;
         }
 
-        //==================== 0x46 打开微波电源 ====================
-        if(SldRelay.ubWavePowerOnTreat)
-        {
-            SldRelay.WavePowerOn();
-            SendHmiMsg(hmiWAVEPOWERONBIT1, 0x0B, 0x0000);
-            SldRelay.ubWavePowerOnTreat = FALSE;
-        }
-
-        //==================== 0x47 关闭微波电源 ====================
-        if(SldRelay.ubWavePowerOffTreat)
-        {
-            SldRelay.WavePowerOff();
-            SendHmiMsg(hmiWAVEPOWEROFFBIT1, 0x0B, 0x0000);
-            SldRelay.ubWavePowerOffTreat = FALSE;
-        }
-
-        //==================== 0x48 打开罐盖冷却电机 ====================
-        if(FanCooling.ubCoolingOnTreat)
-        {
-            FanCooling.CoolingOn();
-            SendHmiMsg(hmiFANCOOLINGONBIT1, 0x0B, 0x0000);
-            FanCooling.ubCoolingOnTreat = FALSE;
-        }
-
-        //==================== 0x49 关闭罐盖冷却电机 ====================
-        if(FanCooling.ubCoolingOffTreat)
-        {
-            FanCooling.CoolingOff();
-            SendHmiMsg(hmiFANCOOLINGOFFBIT1, 0x0B, 0x0000);
-            FanCooling.ubCoolingOffTreat = FALSE;
-        }
-
         //==================== 预加压特殊清洗功能 ====================
         if(CylPreChg.ubSpFun)
         {
@@ -1760,17 +1470,13 @@ void DEV_TASK(void const* argument)
             if(CylPreChg.ubValvePreOn && CylPreChg.ChkOpenOk())
             {
                 ubOneOpen = FALSE;
-                Log_printf(TMPry.ubLogFun, "01-PreCharge Value have been openned!\r\n");
                 Timer6.usPrs_Clean_Timer = 0;
 
                 //【重要警告】此处阻塞延时会卡住整个DEV_TASK，建议后续改造非阻塞状态机
                 do
                 {
                     osDelay(1000);//1000不合适，可以改成100精度更好
-                    Log_printf(TMPry.ubLogFun, "02-PreCharge Value have been openned! times increasing...\r\n");
                 } while(Timer6.usPrs_Clean_Timer < CylPreChg.ucTimeClear * TIMER_1s);
-
-                Log_printf(TMPry.ubLogFun, "03-PreCharge Value have been openned! TimeClear arrived-%d...\r\n", CylPreChg.ucTimeClear);
                 CylDrain.ubDisChargeOffTreat = TRUE;//关闭泄压阀
                 CylPreChg.ubSpFun = FALSE;
             }
@@ -1801,12 +1507,6 @@ void CHK_TASK(void const* argument)
     /* USER CODE BEGIN CHK_TASK */
     for(;;)
     {
-        //==================== 0x00 握手指令 ====================
-        if(TMPry.ubHandShakeTreat)
-        {
-            SendHmiMsg(hmiHANDSHAKEBIT1, 0x0B, 0x0000);
-            TMPry.ubHandShakeTreat = FALSE;
-        }
 
         //==================== 0x11 暂停加热 ====================
         if(Magnetron.ubHeatPauseTreat)
@@ -1874,16 +1574,6 @@ void CHK_TASK(void const* argument)
             else
                 SendHmiMsg(hmiCLOSEPOSCHKBIT1, 0x0B, 0x0100);
             TMPry.ubClosePosChkTreat = FALSE;
-        }
-
-        //==================== 0x67 查询急停状态 ====================
-        if(TMPry.ubEmBtnChkTreat)
-        {
-            if(EmStop.ubErr)
-                SendHmiMsg(hmiEMBTNCHKBIT1, 0x0B, 0x0000);
-            else
-                SendHmiMsg(hmiEMBTNCHKBIT1, 0x0B, 0x0100);
-            TMPry.ubEmBtnChkTreat = FALSE;
         }
 
         osDelay(10);
@@ -1981,10 +1671,8 @@ void PRS_TASK(void const* argument)
         //==================== 0x72 压力传感器调零 ====================
         if(TPSensor.ubPressSensorZeroTreat)
         {
-            Log_printf(TMPry.ubLogFun, "PressSensorZero ing....0\r\n");
             if(TMPry.OriginPosChk() && TPSensor.PressSensorZero())
             {
-                Log_printf(TMPry.ubLogFun, "PressSensorZero ing....2\r\n");
                 //写入EEPROM 符号、整数、两位小数
                 if(TPSensor.fPress2SensorZero < 0.0f)
                 {
@@ -2058,7 +1746,6 @@ void MYIWDG_TASK(void const* argument)
         );
         if((xEvent & (BIT_TASKALL_EVENT)) == (BIT_TASKALL_EVENT))
         {
-            Log_printf(TMPry.ubLogFun, "IWDG-ALLTASK-RUNNING...\r\n");
             MyIWDG.FeedDog();
         }
         else
@@ -2107,17 +1794,20 @@ void BUZZER_TASK(void const* argument)
         }
         else if(xEvent & BIT_BUT_LCLK_EVENT)
         {
+            AT24.AT24_Reset(0xAA);
             Buz_Start();   // 响
-            osDelay(200);
+            osDelay(100);
             Buz_Stop();    // 停
-            osDelay(200);
+            osDelay(100);
             Buz_Start();   // 响
-            osDelay(200);
+            osDelay(100);
             Buz_Stop();    // 停
-            osDelay(200);
+            osDelay(100);
             Buz_Start();   // 响
-            osDelay(200);
+            osDelay(100);
             Buz_Stop();    // 停
+            osDelay(1000);
+            STMFLASH.Restart(); //重启
         }
     }
     /* USER CODE END BUZZER_TASK */

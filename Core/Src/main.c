@@ -53,13 +53,13 @@ void key_callback(uint8_t key_idx, key_evt_t evt)
     {
     case KEY_EVT_CLICK:
         // key_idx号按键单击
-        xEventGroupSetBitsFromISR(MyEvent03Handle, BIT_BUT_CLK_EVENT, &xHigherPriorityTaskWoken);
-        portYIELD_FROM_ISR(xHigherPriorityTaskWoken);
+        // xEventGroupSetBitsFromISR(MyEvent03Handle, BIT_BUT_CLK_EVENT, &xHigherPriorityTaskWoken);
+        // portYIELD_FROM_ISR(xHigherPriorityTaskWoken);
         break;
     case KEY_EVT_DOUBLE_CLICK:
         // key_idx号按键双击
-        xEventGroupSetBitsFromISR(MyEvent03Handle, BIT_BUT_DCLK_EVENT, &xHigherPriorityTaskWoken);
-        portYIELD_FROM_ISR(xHigherPriorityTaskWoken);
+        // xEventGroupSetBitsFromISR(MyEvent03Handle, BIT_BUT_DCLK_EVENT, &xHigherPriorityTaskWoken);
+        // portYIELD_FROM_ISR(xHigherPriorityTaskWoken);
         break;
     case KEY_EVT_LONG_PRESS_3S:
         // key_idx号按键长按3s
@@ -180,8 +180,6 @@ int main(void)
         /* USER CODE END WHILE */
 
         /* USER CODE BEGIN 3 */
-
-
     }
     /* USER CODE END 3 */
 }

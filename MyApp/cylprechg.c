@@ -1,22 +1,4 @@
-/* Header */
-/**
-  ******************************************************************************
-  * @file           : cylprechg.c
-  * @brief          : cylprechg
-  ******************************************************************************
-  * @info
-  * @Version        :1.0
-  * @Author         :George.Xie.
-  * @Date           :2024.08
-  * @note           :控制预加压气缸,电路板及程序均按双电控设计（实际电磁阀安装的是2位五通单电控电磁阀：断电默认关闭）
-  ******************************************************************************
-  */
-  /* Header */
-
-  /* Includes ------------------------------------------------------------------*/
 #include "myapp.h"
-
-/* Private define-------------------------------------------------------------*/
 
 /* Private variables----------------------------------------------------------*/
 static ubool_t ChkOpenOk(void);                       //检测气缸是否打开达到
@@ -45,8 +27,6 @@ CylPreChg_t  CylPreChg =
     FALSE,              //ubool_t ubPreChargeOnTreat;             //PreCharge On Treat  打开预加压阀指令 是否需要处理
     FALSE,              //ubool_t ubPreChargeOffTreat;            //PreCharge Off Treat  关预加压阀指令 是否需要处理
     FALSE,              //ubool_t ubPreChargePrsTreat;            //PreCharge Process Treat打开预加压流程指令 是否需要处理
-    FALSE,              //ubool_t ubPreChargePrsTimeOutTreat;     //PreCharge Process TimeOut Treat 预加压流程超时时间设定指令 是否需要处理
-    FALSE,              //ubool_t ubPreChargePrsTimeClearTreat;   //PreCharge Process Time Clear Treat 预加压流程清洗参数设定指令 是否需要处理
     ChkOpenOk,          //ubool_t (*ChkOpenOk)(void);             //检测气缸打开是否达到
     ChkCloseOk,         //ubool_t (*ChkCloseOk)(void);            //检测气缸关闭是否达到
     PreChargeOn,        //ubool_t (*PreChargeOn)(void);           //打开预加压阀
@@ -123,7 +103,7 @@ static ubool_t PreChargeOn(void)
             if(Timer6.usCyl_Prechg_Timer > TIMER_10s) //超时
             {
                 CylPreChg.ucErr = 1;                        //气缸打开故障
-                Log_printf(TMPry.ubLogFun, "打开预加压阀未到达\r\n");
+                // Log_printf(TMPry.ubLogFun, "打开预加压阀未到达\r\n");
                 break;
             }
             osDelay(1000);//把HAL_Delay(1000)改成阻塞式延时osDelay(1000)释放CPU
@@ -133,7 +113,7 @@ static ubool_t PreChargeOn(void)
     }
     else
     {
-        Log_printf(TMPry.ubLogFun, "打开预加压阀：不具备执行条件！\r\n");
+        // Log_printf(TMPry.ubLogFun, "打开预加压阀：不具备执行条件！\r\n");
         return FALSE;
     }
 }
@@ -167,7 +147,7 @@ static ubool_t PreChargeOff(void)
             if(Timer6.usCyl_Prechg_Timer > TIMER_10s) //超时
             {
                 CylPreChg.ucErr = 2;                        //气缸关闭故障
-                Log_printf(TMPry.ubLogFun, "关闭预加压阀未到达\r\n");
+                // Log_printf(TMPry.ubLogFun, "关闭预加压阀未到达\r\n");
                 break;
             }
             osDelay(1000);//把HAL_Delay(1000)改成阻塞式延时osDelay(1000)释放CPU
@@ -210,7 +190,7 @@ static ubool_t PreChargePrs(void)
             if(Timer6.usPrs_Prechg_Timer > CylPreChg.usTimeOut * TIMER_1s) //超时 预加压超时设定值*1秒
             {
                 CylPreChg.ubErrPrs = TRUE;                         //预加压超时，有故障
-                Log_printf(TMPry.ubLogFun, "预加压超时！\r\n");
+                // Log_printf(TMPry.ubLogFun, "预加压超时！\r\n");
                 break;
             }
             //Log_printf(TMPry.ubLogFun, "Pressure-Current：%d ;Pressure-Target:%d;Time：%d\r\n", (uint16_t)(CylPreChg.fCurPress * 10), CylPreChg.usTarPress + prePRESSCON, (uint16_t)(Timer6.usPrs_Prechg_Timer / TIMER_1s));
@@ -230,7 +210,7 @@ static ubool_t PreChargePrs(void)
     }
     else
     {
-        Log_printf(TMPry.ubLogFun, "打开预加压阀：不具备执行条件！\r\n");
+        // Log_printf(TMPry.ubLogFun, "打开预加压阀：不具备执行条件！\r\n");
         return FALSE;
     }
 }

@@ -1,19 +1,3 @@
-/* Header */
-/**
-  ******************************************************************************
-  * @file           : cylprechg.h
-  * @brief          : cylprechg
-  ******************************************************************************
-  * @info
-  * @Version        :1.0
-  * @Author         :George.Xie.
-  * @Date           :2024.08
-  * @note           :控制预加压气缸,电路板及程序均按双电控设计（实际电磁阀安装的是2位五通单电控电磁阀：断电默认关闭）
-  *
-  *
-  ******************************************************************************
-  */
-  /* Header */
 #ifndef __CYLPRECHG_H__
 #define __CYLPRECHG_H__
 
@@ -54,8 +38,6 @@ typedef struct
     ubool_t ubPreChargeOnTreat;             //PreCharge On Treat  打开预加压阀指令 是否需要处理
     ubool_t ubPreChargeOffTreat;            //PreCharge Off Treat  关预加压阀指令 是否需要处理
     ubool_t ubPreChargePrsTreat;            //PreCharge Process Treat打开预加压流程指令 是否需要处理
-    ubool_t ubPreChargePrsTimeOutTreat;     //PreCharge Process TimeOut Treat 预加压流程超时时间设定指令 是否需要处理
-    ubool_t ubPreChargePrsTimeClearTreat;   //PreCharge Process Time Clear Treat 预加压流程清洗参数设定指令 是否需要处理
     ubool_t(*ChkOpenOk)(void);             //检测气缸打开是否达到
     ubool_t(*ChkCloseOk)(void);            //检测气缸关闭是否达到
     ubool_t(*PreChargeOn)(void);           //打开预加压阀

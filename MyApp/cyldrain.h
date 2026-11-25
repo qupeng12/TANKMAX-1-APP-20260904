@@ -1,20 +1,3 @@
-/* Header */
-/**
-  ******************************************************************************
-  * @file           : cyldrain.h
-  * @brief          : cyldrain
-  ******************************************************************************
-  * @info
-  * @Version        :1.0
-  * @Author         :George.Xie.
-  * @Date           :2023.06
-  * @note           :泄压（排放）气缸
-  *                 针对V1电路板，CubeMX里面配置的相关引脚默认需要设置High(v2电路相反)
-  *                 针对V1电路板，程序里面对GPIO设置为SET为不得电，RESET为得电（V2电路相反）
-  ******************************************************************************
-  */
-  /* Header */
-
 #ifndef __CYLDRAIN_H__
 #define __CYLDRAIN_H__
 
@@ -49,8 +32,6 @@ typedef struct
     ubool_t ubDisChargeOnTreat;                //打开泄压阀指令 需要处理
     ubool_t ubDisChargeOffTreat;               //关闭泄压阀指令 需要处理
     ubool_t ubDisChargePrsTreat;               //泄压流程指令 需要处理
-    ubool_t ubDisChargePrsTimeOutTreat;        //泄压流程超时时间设定 需要处理
-    ubool_t ubDisChargePrsDelayTreat;          //泄压流程延时时间设定指令 需要处理
     ubool_t ubEnAlarmPrs;                      //异常开罐计时开始使能标志：当相对压力<=0后，连续计数达到3次（draPRESSVALVECNT），开始异常开罐计时
     ubool_t ubDone;                            //泄压流程完成标记
     uint8_t ucPressCnt;                        //泄压流程中用于记录相对压力小于或等于0后的次数

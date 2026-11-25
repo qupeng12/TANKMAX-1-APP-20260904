@@ -1,23 +1,4 @@
-/* Header */
-/**
-  ******************************************************************************
-  * @file           : cyldoor.c
-  * @brief          : cyldoor
-  ******************************************************************************
-  * @info
-  * @Version        :1.0
-  * @Author         :George.Xie.
-  * @Date           :2023.06
-  * @note           :门驱动气缸
-  ******************************************************************************
-  */
-  /* Header */
-
-  /* Includes ------------------------------------------------------------------*/
 #include "myapp.h"
-
-/* Private define-------------------------------------------------------------*/
-
 
 /* Private variables----------------------------------------------------------*/
 static ubool_t ChkInOk(void);                         //检测气缸是否缩回达到
@@ -117,7 +98,7 @@ static ubool_t Open(void)
             if(Timer6.usCyl_Door_Timer > TIMER_12s) //超时,12秒
             {
                 CylDoor.ucErr = 2;                        //气缸伸出故障
-                Log_printf(TMPry.ubLogFun, "开门未到达\r\n");
+                // Log_printf(TMPry.ubLogFun, "开门未到达\r\n");
                 //return FALSE;
                 break;
             }
@@ -132,7 +113,7 @@ static ubool_t Open(void)
     }
     else                //3-不具备指令执行条件
     {
-        Log_printf(TMPry.ubLogFun, "不具备开门条件\r\n");
+        // Log_printf(TMPry.ubLogFun, "不具备开门条件\r\n");
         return FALSE;
     }
     //    #endif
@@ -171,7 +152,7 @@ static ubool_t Close(void)
             if(Timer6.usCyl_Door_Timer > TIMER_12s) //超时,12秒
             {
                 CylDoor.ucErr = 1;                        //气缸缩回故障
-                Log_printf(TMPry.ubLogFun, "关门未到达\r\n");
+                // Log_printf(TMPry.ubLogFun, "关门未到达\r\n");
                 //return FALSE;
                 break;
             }
@@ -186,7 +167,7 @@ static ubool_t Close(void)
     else                //3- 不具备指令执行条件
     {
         //需要报故障,暂时使用打印功能替代
-        Log_printf(TMPry.ubLogFun, "不具备开门条件\r\n");
+        // Log_printf(TMPry.ubLogFun, "不具备开门条件\r\n");
         return FALSE;
     }
 }

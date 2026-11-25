@@ -1,52 +1,3 @@
-/* Header */
-/**
-  ******************************************************************************
-  * @file           : tpsensor.h
-  * @brief          : tpsensor
-  ******************************************************************************
-  * @info
-  * @Version        :1.0
-  * @Author         :George.Xie.
-  * @Date           :2023.06
-  * @note           ：温压测量
-  *STM32F1 ADC 属于逐次逼近型-结构简单、低功耗但转换速度比较慢，特点是分辨率和采样速度相互矛盾，分辨率越高，采样速度越低（非并联比较型-转换速度快但成本高、功耗高、分辨率低）
-  *分辨率：12位，即2^12=4096;ADC时钟频率14MHz(max);采样时间越长，转换结果相对越准确，但是转换速度就越慢；转换时间与ADC时钟频率、分辨率和采样时间相关；
-  *供电电压：Vssa:0v,Vdda:2.4v~3.6v(全速运行),TANK MAX实际接3.3V
-  *参考电压：Vreff-:0v,Vreff+一般为3.3v,TANK MAX实际接3.3V
-  *输入电压：Vreff-<=Vin<=Vreff+
-  *ADC总共需要四个通道：Rank1-Channel-13-55.5Cycle-温度；Rank2-Channel-11-55.5Cycle-压力;Rank3-Channel Temperature Sensor(Channel 16)-55.5Cycle-MCU温度;Rank4-Channel-12--55.5Cycle-NTC磁控管温度
-  *ADC1_IN11/PC1:压力
-  *ADC1_IN12/PC2:NTC磁控管温度
-  *ADC1_IN13/PC3:温度
-  *ADC1:Channel 16(Channel Temperature Sensor):MCU温度
-  *A/D转换使用规则组(最多可以转换16个)；（注释：注入组最多可以转换4个，可以打断规则组的转换）
-  *转换时钟：APB2总线上的时钟PCLK2,ADC Prescaler设置为6，12MHz(最大是14MHz)
-  *ADC转换时间：Tconv=采样时间+12.5个周期(12MHz固定值)
-  *ADC时钟频率已经设置为12MHz,如果采样时间设置为55.5个ADC时钟周期，那么采样时间Tconv=55.5+12.5=68Cycles=68/12000000s=5.67us
-  *如果每次测量设置采集100次，需要的时间T采100次=100*5.67us=567us=0.567ms
-  *规则通道转换结束的事件标志EOC，规则组每个通道转换结束后，除了可以产生中断外，还可以产生DMA请求（根据是否启动DMA来确定），可以利用DMA及时把转换好的数据传输到指定内存内，防止数据被覆盖
-  *CubeMX设置：
-  *1、ADC1配置，勾选IN11,IN12,IN13,Temperature Sensor Channel
-  *2、ADC1参数，ADCs_Common_Setting-Mode:Independent mode
-  *3、ADC1参数，ADC_Setting-Data Alignment:Right alignment(因为ADC12位的而独立模式时只用规则组数据寄存器32位里面的低16位，所以涉及到数据对齐，一般选右对齐)
-  *4、ADC1参数，ADC_Setting-Scan Conversion Mode:Enabled（多通道，启用扫描模式）
-  *5、ADC1参数，ADC_Setting-Continuous Coversion Mode:Enabled（只有规则组才能触发连续转换模式-自动触发下一次转换）
-  *6、ADC1参数，ADC_Setting-Discontinuous Conversion Mode:Disable（单次转换-只转换一次，这里不选择）
-  *7、ADC1参数，ADC_Regular_ConversionMode-Enable Regular Conversions:Enabled
-  *8、ADC1参数，ADC_Regular_ConversionMode-Number of Conversion:4
-  *9、ADC1参数，ADC_Regular_ConversionMode-External Trigger Conversion Source:Regular Conversion launched by software
-  *10、ADC1参数，ADC_Regular_ConversionMode-Rank 1-Channel 13-55.5Cycles
-  *11、ADC1参数，ADC_Regular_ConversionMode-Rank 2-Channel 11-55.5Cycles
-  *12、ADC1参数，ADC_Regular_ConversionMode-Rank 3-Channel Temperature Sensor-55.5Cycles
-  *13、ADC1参数，ADC_Regular_ConversionMode-Rank 4-Channel 12-55.5Cycles
-  *14、ADC1参数，ADC_Injected_ConversionMode-Enabled Injected Conversions:Disable
-  *15、ADC1参数，WatchDog-Enable Analog WatchDog Mode:no selected
-  *16、DMA设置，ADC1-DMA1 Channel 1-Peripheral To Memory-Medium
-  *17、DMA设置，Mode:Circular-Increment Address:Memory-Data width:Half Word
-  *18、NVIC设置，DMA1 channel1 global interrupt:Enabled selected;Preemption Priority:5 ;Sub Priority:0
-  ******************************************************************************
-  **/
-  /* Header */
 #ifndef __TPSENSOR_H__
 #define __TPSENSOR_H__
 
@@ -129,7 +80,6 @@ typedef struct
     ubool_t ubTempMagErr;                               //Temperature Magnetron Err 磁控管温度传感器错误
     ubool_t ubTempMcuErr;                               //Temperature Mcu       Err MCU温度错误
     ubool_t ubPressSensorZeroErr;                       //Presure Sensor Zero Err  压力传感器相对零点异常
-    ubool_t ubPressSensorZeroParaTreat;                 //压力传感器零点参数设定 需要处理
     void (*Init)(void);                                 //初始化
     void (*Measure)(void);                              //测量温压
     float (*GetTempMag)(uint16_t);                      //获取磁控管温度

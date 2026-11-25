@@ -1,19 +1,3 @@
-/* Header */
-/**
-  ******************************************************************************
-  * @file           : cylrotate.c
-  * @brief          : cylrotate
-  ******************************************************************************
-  * @info
-  * @Version        :1.0
-  * @Author         :George.Xie.
-  * @Date           :2023.06
-  * @note           :罐盖旋转气缸
-  ******************************************************************************
-  */
-  /* Header */
-
-  /* Includes ------------------------------------------------------------------*/
 #include "myapp.h"
 
 /* Private variables----------------------------------------------------------*/
@@ -111,7 +95,7 @@ static ubool_t Diversion(void)
             if(Timer6.usCyl_Rotate_Timer > TIMER_5s) //超时
             {
                 CylRotate.ucErr = 2;                        //气缸伸出故障
-                Log_printf(TMPry.ubLogFun, "罐盖转开未到达\r\n");
+                // Log_printf(TMPry.ubLogFun, "罐盖转开未到达\r\n");
                 //return FALSE;
                 break;
             }
@@ -122,7 +106,7 @@ static ubool_t Diversion(void)
     }
     else                    //3-不具备指令执行条件
     {
-        Log_printf(TMPry.ubLogFun, "转开罐盖不具备执行条件\r\n");
+        // Log_printf(TMPry.ubLogFun, "转开罐盖不具备执行条件\r\n");
         return FALSE;
     }
 }
@@ -156,7 +140,7 @@ static ubool_t Regress(void)
             if(Timer6.usCyl_Rotate_Timer > TIMER_5s) //超时
             {
                 CylRotate.ucErr = 1;                        //气缸缩回故障
-                Log_printf(TMPry.ubLogFun, "罐盖归中未到达\r\n");
+                // Log_printf(TMPry.ubLogFun, "罐盖归中未到达\r\n");
                 //return FALSE;
                 break;
             }
@@ -167,7 +151,7 @@ static ubool_t Regress(void)
     }
     else                    //3-不具备指令执行条件
     {
-        Log_printf(TMPry.ubLogFun, "归中罐盖不具备执行条件\r\n");
+        // Log_printf(TMPry.ubLogFun, "归中罐盖不具备执行条件\r\n");
         return FALSE;
     }
 }

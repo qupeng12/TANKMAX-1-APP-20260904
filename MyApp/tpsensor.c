@@ -1,26 +1,5 @@
-/* Header */
-/**
-  ******************************************************************************
-  * @file           : tpsensor.c
-  * @brief          : tpsensor
-  ******************************************************************************
-  * @info
-  * @Version        :1.0
-  * @Author         :George.Xie.
-  * @Date           :2023.06
-  * @note           ：温压测量
-
-  ******************************************************************************
-  **/
-  /* Header */
-
-  /* Includes ------------------------------------------------------------------*/
 #include "myapp.h"
 
-/* Private define-------------------------------------------------------------*/
-
-
-/* Private variables----------------------------------------------------------*/
 static void Init(void);                     //初始化
 static void Measure(void);                  //测量温度
 static float GetTempMag(uint16_t);          //获取磁控管温度
@@ -94,7 +73,6 @@ TPSensor_t  TPSensor =
     FALSE,              //ubool_t ubTempMagErr;                               //Temperature Magnetron Err 磁控管温度传感器错误
     FALSE,              //ubool_t ubTempMcuErr;                               //Temperature Mcu       Err MCU温度错误
     FALSE,              //ubool_t ubPressSensorZeroErr;                       //Presure Sensor Zero Err  压力传感器相对零点异常
-    FALSE,              //ubool_t ubPressSensorZeroParaTreat;                 //压力传感器零点参数设定 需要处理
     Init,               //void (*Init)(void);                                 //初始化
     Measure,            //void (*Measure)(void);                              //测量温压
     GetTempMag,         //float (*GetTempMag)(uint16_t);                      //获取磁控管温度
@@ -155,14 +133,11 @@ static void Measure(void)
             //0MPa时4mA对应TPSensor.fPress=0；20MPa时20mA对应TPSensor.fPress=20；
             TPSensor.fPress = (float)(((TPSensor.fPressVol + tpsVPC) - tpsRTM * tpsCMIN) * tpsPMAX / (tpsRTM * tpsCMAX - tpsRTM * tpsCMIN) + tpsPC);    //通过数字量*分辨率3.3/4096即可以计算测量到的电压，进而计算压力
             //相对压力=实测绝对压力-相对压力零点（绝对压力最小值+压力传感器零点参数即TPSensor.fPressSensorMin+TPSensor.fPressSensorZeroPara)
-            TPSensor.fPress2 = (float)(TPSensor.fPress - TPSensor.fPress2SensorZero);
+            TPSensor.fPress2 = (float)(TPSensor.fPress - TPSensor.fPress2SensorZero - TPSensor.fPressSensorZeroPara);
             if(TPSensor.fPress2 < 0.0f)
                 TPSensor.fPress2 = 0.0f;
             //相对压力 显示
             TPSensor.fPress3 = TPSensor.fPress2;
-            //对显示相对压力的负值进行处理
-            if(TPSensor.fPress3 < 0.0f)
-                TPSensor.fPress3 = 0.0f;
             break;
 
         case 2://MCU温度
@@ -195,11 +170,9 @@ static void Measure(void)
     /************************************************1-温度传感器异常(超范围)************************************************/
     if(TPSensor.fTempLiq > tpsT_TS_MAX || TPSensor.fTempLiq < tpsT_TS_MIN)                           //不在测量范围 
     {
-        Log_printf(TMPry.ubLogFun, "温度传感器驱动侧异常:%d\r\n", TPSensor.ucNumTempSensorErr);
         TPSensor.ucNumTempSensorErr++;
         if(TPSensor.ucNumTempSensorErr > tpsNUM)                                                         //连续异常超过tpsNUM次
         {
-            Log_printf(TMPry.ubLogFun, "温度传感器异常00\r\n");
             TPSensor.ubTempSensorErr = TRUE;
             TPSensor.ucNumTempSensorErr = 0;
         }
@@ -212,7 +185,6 @@ static void Measure(void)
     /************************************************2-压力传感器异常(超范围)************************************************/
     if(TPSensor.fPress > tpsP_PS_MAX || TPSensor.fPress < tpsP_PS_MIN)                                //不在测量范围  
     {
-        Log_printf(TMPry.ubLogFun, "驱动压力测量值不在范围次数:%d \r\n", TPSensor.ucNumPressSensorErr);
         TPSensor.ucNumPressSensorErr++;
         if(TPSensor.ucNumPressSensorErr > tpsNUM)                                                         //连续异常超过tpsNUM次
         {
@@ -323,20 +295,19 @@ static ubool_t PressSensorZero(void)
     Timer6.usPSZero_Timer = 0;
     //把当前采集到的压力值赋值给压力传感器最小值
     TPSensor.fPressSensorMin = TPSensor.fPress;
-    Log_printf(TMPry.ubLogFun, "PressSensorZero ing....1\r\n");
     do
     {
         //如果采集值小于压力传感器最小值，把采集到的小值赋值给压力传感器最小值
         if(TPSensor.fPress < TPSensor.fPressSensorMin)
         {
             TPSensor.fPressSensorMin = TPSensor.fPress;
-            Log_printf(TMPry.ubLogFun, "New Temp-Value：%3.2f\r\n", TPSensor.fPressSensorMin);
+            // Log_printf(TMPry.ubLogFun, "New Temp-Value：%3.2f\r\n", TPSensor.fPressSensorMin);
         }
         osDelay(1000);//把HAL_Delay(1000)改成阻塞式延时osDelay(1000)释放CPU
 
     } while(Timer6.usPSZero_Timer < 12 * TIMER_1s);   //!ubTmp
     //找到绝对压力最小值后，计算相对压力零点 =绝对压力最小值+压力传感器零点参数
-    TPSensor.fPress2SensorZero = TPSensor.fPressSensorMin + TPSensor.fPressSensorZeroPara;
+    TPSensor.fPress2SensorZero = TPSensor.fPressSensorMin;
     return TRUE;
 }
 /********************************************************

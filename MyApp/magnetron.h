@@ -1,23 +1,9 @@
-/* Header */
-/**
-  ******************************************************************************
-  * @file           : magnetron.h
-  * @brief          : magnetron
-  ******************************************************************************
-  * @info
-  * @Version        :1.0
-  * @Author         :George.Xie.
-  * @Date           :2023.06
-  * @note           :控制磁控管
-  ******************************************************************************
-**/
-/* Header */
 #ifndef __MAGNETRON_H__
 #define __MAGNETRON_H__
 
 #include "myapp.h"
 
-  //宏定义 
+//宏定义 
 #define magVSTD     ((uint16_t)3600)                //定义磁控管 标准 “最大电压”（放大1000倍，3.6v对应1530w）
 #define magVC       ((uint8_t)0)                    //Voltage compensation定义磁控管电压补偿0.07V即70mv (20241007针对新电路板v1.420240830补偿值需要修改为零)
 #define magVMAX     ((uint16_t)(magVSTD+magVC))     //定义磁控管 实际 “最大电压”
@@ -65,9 +51,6 @@ typedef struct
     uint8_t ucMagWorkTotalTime_LL;      //磁控管总工工作时间 最低位
     uint16_t usHeatTimeLimitPara;       //单次加热时间限制（单位min）
     uint16_t usTempMaxLimitPara;        //最大加热温度极限
-    ubool_t ubMagWorkCurTimeTreat;      //本次磁控管加热时间指令 需要处理
-    ubool_t ubMagWorkTotalTimeTreat;    //总磁控管加热时间指令 需要处理
-    ubool_t ubHeatTimeLimitTreat;       //单次加热时间限制设定指令 需要处理
     ubool_t ubTempUpErr;                //unsigned char Temperature Up Err 温升异常
     float   fLastTempPrs;               //float Last Temperature Process 上次测量温度值
     ubool_t ubTempDownErr;              //unsigned char Temperature Down Err  冷却速率异常
@@ -77,7 +60,6 @@ typedef struct
     ubool_t ubHeatOnTreat;              //开始加热指令需要处理
     ubool_t ubHeatOffTreat;             //停止加热指令需要处理
     ubool_t ubHeatPauseTreat;           //暂停加热指令需要处理
-    ubool_t ubTempMaxLimitTreat;        //最高加热温度限制设定指令 需要处理
     ubool_t ubTempMaxLimitErrTreat;     //最高温度超限故障  需要处理
     ubool_t ubHeatTempChkFun;           //升温检测功能
     uint8_t ucHeatUpRate;               //升温速率值，实际值*100取整
@@ -86,9 +68,6 @@ typedef struct
     uint8_t ucPressChkHeatKeepPara;     //保温阶段压力参数，实际值*100取整
     ubool_t ubCoolTempChkFun;           //冷却检测功能
     uint8_t ucCoolDownRate;             //冷却速率值，实际值*100取整
-    ubool_t ubHeatTempChkFunTreat;      //升温检测功能设置及参数设定 需要处理
-    ubool_t ubPressChkFunTreat;         //压力检测功能设置及参数设定 需要处理
-    ubool_t ubCoolTempChkFunTreat;      //冷却检测功能设置及参数设定 需要处理
     void (*Init)(void);                 //初始化
     void (*ChangeVol)(uint16_t);        //修改电压
     void (*UpdatePower)(uint16_t);      //更新当前功率

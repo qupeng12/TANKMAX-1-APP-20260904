@@ -1,17 +1,3 @@
-/* Header */
-/**
-  ******************************************************************************
-  * @file           : flowsensor.h
-  * @brief          : flowsensor
-  ******************************************************************************
-  * @info
-  * @Version        :1.0
-  * @Author         :George.Xie.
-  * @Date           :2023.06
-  * @note           :监控冷却液流量传感器
-  ******************************************************************************
-  */
-  /* Header */
 #ifndef __FLOWSENSOR_H__
 #define __FLOWSENSOR_H__
 
@@ -36,8 +22,6 @@ typedef struct
     ubool_t ubErr;              //FALSE-无故障 TRUE-故障
     ubool_t ubOverTreat;        //流量过大故障 需要处理
     ubool_t ubLowTreat;         //流量不足故障 需要处理
-    ubool_t ubCoolingHLTreat;   //冷却流量上限设定指令 需要处理
-    ubool_t ubCoolingLLTreat;   //冷却流量下限设定指令 需要处理
     uint8_t ucNumLow;           //流量不足计数器,用于屏蔽信号干扰
     uint8_t ucNumOver;          //流量过大计数器,用于屏蔽信号干扰
     uint8_t ucNum2Low;          //流量不足计数器2，用于屏蔽连续多次报警

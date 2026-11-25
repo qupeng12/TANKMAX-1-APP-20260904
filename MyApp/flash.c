@@ -1,25 +1,4 @@
-/* Header */
-/**
-  ******************************************************************************
-  * @file           : flash.c
-  * @brief          : flash
-  ******************************************************************************
-  * @info
-  * @Version        :1.0
-  * @Author         :George.Xie.
-  * @Date           :2023.06
-  * @note
-  *
-  *
-  ******************************************************************************
-  */
-  /* Header */
-  /* Includes ------------------------------------------------------------------*/
 #include "myapp.h"
-
-/* Private define-------------------------------------------------------------*/
-
-/* Private variables----------------------------------------------------------*/
 
 /* Private function prototypes------------------------------------------------*/
 static ubool_t STMFLASH_Write(uint32_t, uint16_t*, uint32_t); //从指定地址开始写入指定长度的数据
@@ -30,7 +9,6 @@ STMFLASH_t  STMFLASH =
 {
     { 0 },                //uint16_t Buf[STMFLASH_HALFPAGE_SIZE];                 //最大STM32_FlASH_PAGE_SIZE,由于纯的是半字，故容量也为最大STM32_FlASH_PAGE_SIZE/2
     { 0xFFFF,0xFFFF },    //uint16_t Data[2];                                     //存取开机启动模式
-    FALSE,              //ubool_t ubBLONTreat;                                  //Flash-BL-ON指令需要处理
     FALSE,              //ubool_t ubBLOFFTreat;                                 //Flash-BL-OFF指令需要处理
     STMFLASH_Write,     //ubool_t (*Write)(uint32_t, uint16_t *, uint32_t);     //从指定地址开始写入指定长度的数据
     STMFLASH_Restart,   //void (*Restart)(void);                                //软复位
@@ -102,7 +80,7 @@ ubool_t STMFLASH_Write(uint32_t WriteAddr, uint16_t* pBuffer, uint32_t NumToWrit
     {
         if((Cnt++) == 10)
         {
-            Log_printf(TMPry.ubLogFun, "错误：页面地址-0x%8x擦除错误达到10次\r\n", WriteAddr);
+            // Log_printf(TMPry.ubLogFun, "错误：页面地址-0x%8x擦除错误达到10次\r\n", WriteAddr);
             return FALSE;
             //            System.Error_Handler();
         }
@@ -130,7 +108,7 @@ ubool_t STMFLASH_Write(uint32_t WriteAddr, uint16_t* pBuffer, uint32_t NumToWrit
                 Check_Flag = FALSE;
                 if((Cnt++) == 10)
                 {
-                    Log_printf(TMPry.ubLogFun, "错误：页面地址-0x%8x写入错误达到10次\r\n", WriteAddr);
+                    // Log_printf(TMPry.ubLogFun, "错误：页面地址-0x%8x写入错误达到10次\r\n", WriteAddr);
                     return FALSE;
                     //                    System.Error_Handler();
                 }

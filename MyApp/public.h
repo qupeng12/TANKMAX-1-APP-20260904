@@ -1,59 +1,3 @@
-/* Header */
-/**
-  ******************************************************************************
-  * @file           : public.h
-  * @brief          : public
-  ******************************************************************************
-  * @info
-  * @Version        :1.0
-  * @Author         :George.Xie.
-  * @Date           :2023.06
-  * @note           本项目常用英文缩写
-  *                 Def         Default
-  *                 Det         Detect
-  *                 Temp        Temperature
-  *                 Press       Pressure
-  *                 Mag         Magnetron
-  *                 Mcu         Micro Chip Unit
-  *                 Hum         Humidty
-  *                 Ent         Environment
-  *                 CMD         Command
-  *                 EC          Error Code
-  *                 Err         Error
-  *                 Pwd         Password
-  *                 Chk         Check
-  *                 Pos         Position
-  *                 Plat        Platform
-  *                 EM          Emergency
-  *                 Btn         Button
-  *                 Ref         Reference
-  *                 SN          Serial Number
-  *                 SV          Sensor Valve
-  *                 Arr         Array
-  *                 Str         String
-  *                 Pry         Property
-  *                 TM          Tank Max
-  *                 Addr        Address
-  *                 Para        Parameter
-  *                 Fun         Function
-  *                 En          Enable
-  *                 Vol         Voltage
-  *                 Liq         Liquid
-  *                 Tar         Target
-  *                 Cur         Current
-  *                 Con         Compensation
-  *                 Sec         Second
-  *                 Cnt         Count
-  *                 Abs         Absolute
-  *                 Rel         Relative
-  *                 uc          unsigned char(uint8_t)
-  *                 us          unsigned short(uint16_t)
-  *                 ul          unsigned long(uint32_t)
-  *                 ub          (ubool_t)User-defined
-
-  ******************************************************************************
-  */
-  /* Header */
 #ifndef __PUBLIC_H_
 #define __PUBLIC_H_
 #include "myapp.h"
@@ -123,7 +67,7 @@ static const char TMSN[18] = "PS1217B292xxxx";      //26沈阳化工研究院PS1217B292
 #define pubCOOLDOWNCHKFUN_DEFVALUE          ((uint8_t)1)                            //Cooling Down Check Function         冷却检测功能设置，储长度4字节，初始1默认打开
 #define pubCOOLDOWNCHKPARA_DEFVALUE         ((uint8_t)10)                           //Cooling Down Check Parameter        冷却检测参数设定，存储长度4字节，单位C/Min，初始值为10（实际0.1C/Min）
 #define pubPRESSSENSORZEROPARA_DEFVALUE     ((uint8_t)5)                            //Pressure Sensor Zero Parameter      压力传感器零点参数设定，存储长度4字节，单位MPa,初始值为5（实际0.05MPa）
-#define pubLOGFUN_DEFVALUE                  ((uint8_t)1)                            //Log function                        打印日志功能设置，存储长度4字节
+#define pubLOGFUN_DEFVALUE                  ((uint8_t)0)                            //Log function                        打印日志功能设置，存储长度4字节
 
 //用于测试代码时间
 #define pubNS_PER_SYS_TICK                  (13.8889f)                              //1000/72MHZ~=13.889us
@@ -193,16 +137,9 @@ typedef struct
     ubool_t ubSVTreat;                  //传感器及电磁阀查询指令是否已处理，0-不需要处理，1-需要处理
     ubool_t ubSNTreat;                  //序列号查询指令是否已处理，0-不需要处理，1-需要处理
     ubool_t ubVerTreat;                 //固件版本号查询指令是否已处理，0-不需要处理，1-需要处理
-    ubool_t ubDefTempOfResetTreat;      //仪器属性默认复位开罐温度设定指令 需要处理
-    ubool_t ubHandShakeTreat;           //仪器握手指令是否已处理，0-不需要处理，1-需要处理
-    ubool_t ubDateSetTreat;             //仪器设定日期指令是否已经处理，0-不需要处理，1-需要处理
     ubool_t ubPrintEEPRomTreat;         //仪器黑匣子打印指令是否已经处理，0-不需要处理，1-需要处理
     ubool_t ubClosePosChkTreat;         //查询初始位置指令是否已经处理，0-不需要处理，1-需要处理
-    ubool_t ubEmBtnChkTreat;            //查询急停开罐指令是否已经处理，0-不需要处理，1-需要处理
-    ubool_t ubCrossChkOnTreat;          //打开位置互锁指令是否已经处理，0-不需要处理，1-需要处理
-    ubool_t ubCrossChkOffTreat;         //关闭位置互锁指令是否已经被处理，0-不需要处理，1-需要处理
     ubool_t ubLogFun;                   //打印日志功能是否启用，0-不启用，1-启用
-    ubool_t ubLogFunTreat;              //打印日志功能设置需要处理
     ubool_t ubAliveHeat;                //上位机状态加热标志
     uint8_t ucAliveCnt;                 //上位机状态计数器
     void(*Update)(void);                //刷新所有气缸位置传感器状态

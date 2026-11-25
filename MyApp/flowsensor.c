@@ -1,22 +1,5 @@
-/* Header */
-/**
-  ******************************************************************************
-  * @file           : flowsensor.c
-  * @brief          : flowsensor
-  ******************************************************************************
-  * @info
-  * @Version        :1.0
-  * @Author         :George.Xie.
-  * @Date           :2023.06
-  * @note           :监控冷却液流量传感器
-  ******************************************************************************
-  */
-  /* Header */
-
-  /* Includes ------------------------------------------------------------------*/
 #include "myapp.h"
 
-/* Private define-------------------------------------------------------------*/
 /* Private variables----------------------------------------------------------*/
 static void Init(void);                  //初始化
 static void FlowChk(void);               //测量PWM信息
@@ -33,8 +16,6 @@ FlowSensor_t  FlowSensor =
     TRUE,       //ubool_t ubErr;              //FALSE-无故障 TRUE-故障
     FALSE,      //ubool_t ubOverTreat;        //流量过大警告 需要处理
     FALSE,      //ubool_t ubLowTreat;         //流量不足故障 需要处理
-    FALSE,      //ubool_t ubCoolingHLTreat;   //冷却流量上限设定指令 需要处理
-    FALSE,      //ubool_t ubCoolingLLTreat;   //冷却流量下限设定指令 需要处理
     0,          //uint8_t ucNumLow;           //流量不足计数器,用于屏蔽信号干扰
     0,          //uint8_t ucNumOver;          //流量过大计数器,用于屏蔽信号干扰
     0,          //uint8_t ucNum2Low;          //流量不足计数器2，用于屏蔽连续多次报警
@@ -82,7 +63,7 @@ static void FlowChk(void)
     //对流量进行检测
     if(FlowSensor.ucFlowRate < FlowSensor.ucCoolingLL)                                          //流量不足 floFSLL
     {
-        Log_printf(TMPry.ubLogFun, "驱动侧水流量不足次数%d\r\n", FlowSensor.ucNumLow);
+        // Log_printf(TMPry.ubLogFun, "驱动侧水流量不足次数%d\r\n", FlowSensor.ucNumLow);
         FlowSensor.ucNumLow++;
         if(FlowSensor.ucNumLow > floNUM)                                                //持续超过floNUM次
         {
@@ -98,7 +79,7 @@ static void FlowChk(void)
     }
     else if(FlowSensor.ucFlowRate > FlowSensor.ucCoolingHL)                                      //流量过大 floFSHL
     {
-        Log_printf(TMPry.ubLogFun, "水流量过大次数%d\r\n", FlowSensor.ucNumOver);
+        // Log_printf(TMPry.ubLogFun, "水流量过大次数%d\r\n", FlowSensor.ucNumOver);
         FlowSensor.ucNumOver++;
         if(FlowSensor.ucNumOver > floNUM)                                                 //持续超过floNUM次
         {

@@ -1,19 +1,3 @@
-/* Header */
-/**
-  ******************************************************************************
-  * @file           : flash.h
-  * @brief          : flash
-  ******************************************************************************
-  * @info
-  * @Version        :1.0
-  * @Author         :George.Xie.
-  * @Date           :2023.06
-  * @note
-  *
-  *
-  ******************************************************************************
-  */
-  /* Header */
 #ifndef __Flash_H__
 #define __Flash_H__
 #include "myapp.h"
@@ -34,7 +18,6 @@ typedef struct
 {
     uint16_t Buf[STMFLASH_HALFPAGE_SIZE];               //最大STM32_FlASH_PAGE_SIZE,由于纯的是半字，故容量也为最大STM32_FlASH_PAGE_SIZE/2
     uint16_t Data[2];                                   //存取开机启动模式
-    ubool_t ubBLONTreat;                                //Flash-BL-ON指令需要处理
     ubool_t ubBLOFFTreat;                               //Flash-BL-OFF指令需要处理
     ubool_t(*Write)(uint32_t, uint16_t*, uint32_t);   //从指定地址开始写入指定长度的数据
     void (*Restart)(void);                              //软复位

@@ -1,23 +1,4 @@
-/* Header */
-/**
-  ******************************************************************************
-  * @file           : cyllock.c
-  * @brief          : cyllock
-  ******************************************************************************
-  * @info
-  * @Version        :1.0
-  * @Author         :George.Xie.
-  * @Date           :2023.06
-  * @note           :安全上锁气缸
-  ******************************************************************************
-  */
-  /* Header */
-
-  /* Includes ------------------------------------------------------------------*/
 #include "myapp.h"
-
-/* Private define-------------------------------------------------------------*/
-
 
 /* Private variables----------------------------------------------------------*/
 static ubool_t ChkInOk(void);                         //检测气缸是否缩回达到
@@ -114,7 +95,7 @@ static ubool_t Lock(void)
             if(Timer6.usCyl_Lock_Timer > TIMER_5s) //超时
             {
                 CylLock.ucErr = 1;                        //气缸缩回故障
-                Log_printf(TMPry.ubLogFun, "上锁未到达\r\n");
+                // Log_printf(TMPry.ubLogFun, "上锁未到达\r\n");
                 //return FALSE;
                 break;
             }
@@ -124,7 +105,7 @@ static ubool_t Lock(void)
     }
     else                    //3- 不具备指令执行条件
     {
-        Log_printf(TMPry.ubLogFun, "上锁不具备执行条件\r\n");
+        // Log_printf(TMPry.ubLogFun, "上锁不具备执行条件\r\n");
         return FALSE;
     }
 }
@@ -158,7 +139,7 @@ static ubool_t Unlock(void)
             if(Timer6.usCyl_Lock_Timer > TIMER_5s) //超时
             {
                 CylLock.ucErr = 2;                        //气缸伸出故障
-                Log_printf(TMPry.ubLogFun, "解锁未到达\r\n");
+                // Log_printf(TMPry.ubLogFun, "解锁未到达\r\n");
                 //return FALSE;
                 break;
             }
@@ -168,7 +149,7 @@ static ubool_t Unlock(void)
     }
     else                    //3-不具备指令执行条件
     {
-        Log_printf(TMPry.ubLogFun, "解锁不具备执行条件\r\n");
+        // Log_printf(TMPry.ubLogFun, "解锁不具备执行条件\r\n");
         return FALSE;
     }
 }

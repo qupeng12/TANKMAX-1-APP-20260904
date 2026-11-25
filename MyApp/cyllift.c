@@ -1,23 +1,4 @@
-/* Header */
-/**
-  ******************************************************************************
-  * @file           : cyllift.c
-  * @brief          : cyllift
-  ************************************************************  ******************
-  * @info
-  * @Version        :1.0
-  * @Author         :George.Xie.
-  * @Date           :2023.06
-  * @note           :罐盖提升气缸
-  ******************************************************************************
-  */
-  /* Header */
-
-  /* Includes ------------------------------------------------------------------*/
 #include "myapp.h"
-
-/* Private define-------------------------------------------------------------*/
-
 
 /* Private variables----------------------------------------------------------*/
 static ubool_t ChkInOk(void);                         //检测气缸是否缩回达到
@@ -115,7 +96,7 @@ static ubool_t Up(void)
             if(Timer6.usCyl_Lift_Timer > TIMER_10s) //超时
             {
                 CylLift.ucErr = 2;                        //气缸伸出故障
-                Log_printf(TMPry.ubLogFun, "罐盖提升未到达\r\n");
+                // Log_printf(TMPry.ubLogFun, "罐盖提升未到达\r\n");
                 //return FALSE;
                 break;
             }
@@ -127,7 +108,7 @@ static ubool_t Up(void)
     else                    //3-不具备运行条件
     {
         //不具备指令执行条件
-        Log_printf(TMPry.ubLogFun, "提升罐盖不具备执行条件\r\n");
+        // Log_printf(TMPry.ubLogFun, "提升罐盖不具备执行条件\r\n");
         return FALSE;
     }
 }
@@ -162,7 +143,7 @@ static ubool_t Down(void)
             if(Timer6.usCyl_Lift_Timer > TIMER_10s) //超时
             {
                 CylLift.ucErr = 1;                        //气缸缩回故障
-                Log_printf(TMPry.ubLogFun, "罐盖下降未到达\r\n");
+                // Log_printf(TMPry.ubLogFun, "罐盖下降未到达\r\n");
                 //return FALSE;
                 break;
             }
@@ -172,7 +153,7 @@ static ubool_t Down(void)
     }
     else                  //3-不具备指令执行条件
     {
-        Log_printf(TMPry.ubLogFun, "下降罐盖不具备执行条件\r\n");
+        // Log_printf(TMPry.ubLogFun, "下降罐盖不具备执行条件\r\n");
         return FALSE;
     }
 }
