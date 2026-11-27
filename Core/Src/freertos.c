@@ -6,7 +6,7 @@
   ******************************************************************************
   * @attention
   *
-  * Copyright (c) 2023 STMicroelectronics.
+  * Copyright (c) 2026 STMicroelectronics.
   * All rights reserved.
   *
   * This software is licensed under terms that can be found in the LICENSE file
@@ -40,7 +40,7 @@
 
 /* Private macro -------------------------------------------------------------*/
 /* USER CODE BEGIN PM */
-
+// uint32_t times_run_os[15] = { 0 }; //记录任务运行次数
 /* USER CODE END PM */
 
 /* Private variables ---------------------------------------------------------*/
@@ -275,6 +275,7 @@ void LED0_Task(void const* argument)
         LED.Flip(LED0);
         //设置事件标志
         xEventGroupSetBits(MyEvent01Handle, BIT_LED0TASK08_EVENT);
+        // times_run_os[0]++;
     }
     /* USER CODE END LED0_Task */
 }
@@ -301,6 +302,7 @@ void HMI_TASK(void const* argument)
             LED.Flip(LED1);
         }
         osDelay(10);
+        // times_run_os[1]++;
         //设置事件标志（不能加，因为二值信号量长时间等待）
   //      xEventGroupSetBits(MyEvent01Handle,BIT_HMITASK01_EVENT);
     }
@@ -314,6 +316,19 @@ void HMI_TASK(void const* argument)
 * @retval None
 */
 /* USER CODE END Header_CPUINFO_TASK */
+// uint8_t sendBuf[256];
+
+// static void HMI_SendTimesRun(void)
+// {
+//     uint16_t offset = 0;
+//     for(uint8_t i = 0; i < 15; i++)
+//     {
+//         // 格式化：数字加逗号分隔
+//         offset += sprintf((char*)(sendBuf + offset), "%lu,", times_run_os[i]);
+//     }
+//     // 发送文本
+//     HMI.SendStr(sendBuf, offset);
+// }
 void CPUINFO_TASK(void const* argument)
 {
     /* USER CODE BEGIN CPUINFO_TASK */
@@ -332,7 +347,10 @@ void CPUINFO_TASK(void const* argument)
         // Log_printf(TMPry.ubLogFun, "TaskName                 RunningCounting        UtilizationRate\r\n");
         // Log_printf(TMPry.ubLogFun, "%s", CPU_RunInfo);
         // Log_printf(TMPry.ubLogFun, "---------------------------------\r\n");
+
+        // HMI_SendTimesRun();
         osDelay(1500);
+        // times_run_os[2]++;
     }
     /* USER CODE END CPUINFO_TASK */
 }
@@ -363,10 +381,10 @@ void TPM_TASK(void const* argument)
     for(;;)
     {
         xEventGroupWaitBits(
-            MyEvent02Handle,   //事件句柄
-            BIT_TPM_EVENT, //事件
-            pdTRUE,            //退出时清除事件位
-            pdTRUE,            //"逻辑与" - 满足所有事件
+            MyEvent02Handle,    //事件句柄
+            BIT_TPM_EVENT,      //事件
+            pdTRUE,             //退出时清除事件位
+            pdTRUE,             //"逻辑与" - 满足所有事件
             portMAX_DELAY       //等待时间
         );
         //主动上报机器参数
@@ -397,7 +415,7 @@ void TPM_TASK(void const* argument)
         }
 
         /********************************************2-压力极限********************************************/
-        if((uint16_t)(TPSensor.fPress2 * 10.0f) > (uint16_t)(TPSensor.usPressMaxLimitPara * 10.0f))
+        if((uint16_t)(TPSensor.fPress2 * 10) > (uint16_t)(TPSensor.usPressMaxLimitPara * 10))
         {
             SldRelay.WavePowerOff();//1.停止微波电源
             CylPreChg.PreChargeOff();//2.关闭预加压阀
@@ -604,11 +622,10 @@ void TPM_TASK(void const* argument)
         }
 
         /********************************************15-风机异常********************************************/
-        if(FanExhaust.ubExhaustErrTreat && FanExhaust.ubErr)
+        if(FanExhaust.ubErr)
         {
             SendHmiMsg(hmiPOSTALARMBIT1, 0x0C, (uint16_t)(hmiECFANERR << 8 | hmiECALARM4));
             FanExhaust.ExhaustOff();
-            FanExhaust.ubExhaustErrTreat = FALSE;
         }
 
         /********************************************16-压力传感器相对零点异常********************************************/
@@ -680,6 +697,7 @@ void TPM_TASK(void const* argument)
         }
         osDelay(10);
         xEventGroupSetBits(MyEvent01Handle, BIT_TPMTASK02_EVENT);
+        // times_run_os[3]++;
     }
     /* USER CODE END TPM_TASK */
 }
@@ -695,15 +713,14 @@ void HEAT_TASK(void const* argument)
 {
     /* USER CODE BEGIN HEAT_TASK */
     uint16_t usCntDoorAlarm = 0;    //加热过程舱门打开警告上报计数器
-    BaseType_t xResult;
     /* Infinite loop */
     for(;;)
     {
         xEventGroupWaitBits(
-            MyEvent02Handle,   //事件句柄
-            BIT_HEAT_EVENT, //事件
-            pdTRUE,            //退出时清除事件位
-            pdTRUE,            //"逻辑与" - 满足所有事件
+            MyEvent02Handle,    //事件句柄
+            BIT_HEAT_EVENT,     //事件
+            pdTRUE,             //退出时清除事件位
+            pdTRUE,             //"逻辑与" - 满足所有事件
             portMAX_DELAY       //等待时间
         );
 
@@ -712,7 +729,7 @@ void HEAT_TASK(void const* argument)
         Magnetron.fCurTemp = TPSensor.fTempLiq2;//赋值当前温度
         Magnetron.fCurPress = TPSensor.fPress2;//赋值当前压力
 
-        if(xResult != pdTRUE || EmStop.ubErr)
+        if(EmStop.ubErr)
         {
             osDelay(10);
             xEventGroupSetBits(MyEvent01Handle, BIT_HEATTASK04_EVENT);
@@ -850,6 +867,7 @@ void HEAT_TASK(void const* argument)
 
         osDelay(10);
         xEventGroupSetBits(MyEvent01Handle, BIT_HEATTASK04_EVENT);
+        // times_run_os[4]++;
     }
     /* USER CODE END HEAT_TASK */
 }
@@ -873,6 +891,7 @@ void STA_TASK(void const* argument)
         //设置事件标志
         xEventGroupSetBits(MyEvent01Handle, BIT_STATASK05_EVENT);
         xEventGroupSetBits(MyEvent02Handle, BIT_TPH_EVENT);
+        // times_run_os[5]++;
     }
     /* USER CODE END STA_TASK */
 }
@@ -894,32 +913,18 @@ void LIGHT_TASK(void const* argument)
         {
         case 0:
             LightLed.RGB(255, 0, 0); //红色故障
-            if(LightLed.ubRedTreat)
-            {
-                SendHmiMsg(hmiLEDREDBIT1, 0x0B, 0x0000);
-                LightLed.ubRedTreat = FALSE;
-            }
             break;
         case 1:
             LightLed.RGB(0, 128, 0);//绿色运行
-            if(LightLed.ubGreenTreat)
-            {
-                SendHmiMsg(hmiLEDGREENBIT1, 0x0B, 0x0000);
-                LightLed.ubGreenTreat = FALSE;
-            }
             break;
         default:
             LightLed.RGB(0, 0, 255);//蓝色待机
-            if(LightLed.ubBlueTreat)
-            {
-                SendHmiMsg(hmiLEDBLUEBIT1, 0x0B, 0x0000);
-                LightLed.ubBlueTreat = FALSE;
-            }
             break;
         }
 
         osDelay(3000);
         xEventGroupSetBits(MyEvent01Handle, BIT_LIGHTTASK10_EVENT);
+        // times_run_os[6]++;
     }
     /* USER CODE END LIGHT_TASK */
 }
@@ -957,9 +962,9 @@ void EMSTOP_TASK(void const* argument)
                 EmStop.ubUpTreat = FALSE;
             }
         }
-
-        osDelay(500);
+        osDelay(300);
         xEventGroupSetBits(MyEvent01Handle, BIT_EMSTOPTASK01_EVENT);
+        // times_run_os[7]++;
     }
     /* USER CODE END EMSTOP_TASK */
 }
@@ -986,6 +991,7 @@ void FTH_TASK(void const* argument)
         osDelay(10);
         //设置事件标志
         xEventGroupSetBits(MyEvent01Handle, BIT_FTHTASK06_EVENT);
+        // times_run_os[8]++;
     }
     /* USER CODE END FTH_TASK */
 }
@@ -1340,6 +1346,7 @@ void MOVE_TASK(void const* argument)
 
         osDelay(10);
         xEventGroupSetBits(MyEvent01Handle, BIT_MOVETASK07_EVENT);
+        // times_run_os[9]++;
     }
     /* USER CODE END MOVE_TASK */
 }
@@ -1363,7 +1370,7 @@ void DEV_TASK(void const* argument)
         if(AirPress.ubAirPressOnTreat)
         {
             TPSensor.ubPSSuper = FALSE;
-            // TMPry.Update();
+            TMPry.Update();
             if(AirPress.AirPressOn())
             {
                 SendHmiMsg(hmiAIRPRESSONBIT1, 0x0B, 0x0000);
@@ -1378,7 +1385,7 @@ void DEV_TASK(void const* argument)
         //==================== 0x41 关闭低压气源 ====================
         if(AirPress.ubAirPressOffTreat)
         {
-            // TMPry.Update();
+            TMPry.Update();
             if(AirPress.AirPressOff())
             {
                 SendHmiMsg(hmiAIRPRESSOFFBIT1, 0x0B, 0x0000);
@@ -1491,6 +1498,7 @@ void DEV_TASK(void const* argument)
 
         osDelay(10);
         xEventGroupSetBits(MyEvent01Handle, BIT_DEVTASK09_EVENT);
+        // times_run_os[10]++;
     }
     /* USER CODE END DEV_TASK */
 }
@@ -1578,6 +1586,7 @@ void CHK_TASK(void const* argument)
 
         osDelay(10);
         xEventGroupSetBits(MyEvent01Handle, BIT_CHKTASK03_EVENT);
+        // times_run_os[11]++;
     }
     /* USER CODE END CHK_TASK */
 }
@@ -1715,6 +1724,7 @@ void PRS_TASK(void const* argument)
         }
 
         osDelay(10);
+        // times_run_os[12]++;
         //注释保留：流程运行时间较长，禁止设置事件标志
         //xEventGroupSetBits(MyEvent01Handle,BIT_PRSTASK13_EVENT);
     }
@@ -1748,9 +1758,7 @@ void MYIWDG_TASK(void const* argument)
         {
             MyIWDG.FeedDog();
         }
-        else
-        {
-        }
+        // times_run_os[13]++;
     }
     /* USER CODE END MYIWDG_TASK */
 }
@@ -1809,6 +1817,7 @@ void BUZZER_TASK(void const* argument)
             osDelay(1000);
             STMFLASH.Restart(); //重启
         }
+        // times_run_os[14]++;
     }
     /* USER CODE END BUZZER_TASK */
 }

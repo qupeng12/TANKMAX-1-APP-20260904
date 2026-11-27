@@ -10,16 +10,12 @@
 #define magVMIN     ((uint16_t)600)                 //Voltage min磁控管最小电压(为了迅速起震)900
 #define magTHL      ((uint16_t)(magVMAX/5))         //Pid.ROut总输出的最大限幅
 #define magTLL      ((uint16_t)(magVMIN/5))         //Pid.Rout总输出的最小限幅
-#define magSUR      ((uint8_t)20)                   //Speed up relay
 #define magHUPT     ((uint8_t)30)                   //Heating Up PID times 升温阶段每多少次进入PID参数的调整(30次约半分钟)
 #define magHUT      ((uint8_t)120)                  //Heating Up times 升温阶段每多少次进入检测(120次约2分钟)
 #define magHKT      ((uint8_t)60)                   //Heating Keep times 保温阶段每多少次进入检测(60次约1分钟)
 #define magCDT      ((uint8_t)60)                   //Cooling down times 冷却阶段每多少次进入温降速率检查(60次1分钟)
 #define magCDDT     ((uint8_t)120)                  //Cooling down delay times 冷却阶段后延迟多少次后开始检查(120次2分钟)
 #define magHUTTT    ((uint8_t)30)                    //Heating Up temperature to target 距离目标温度多少度后不检测压升
-
-//定义枚举类型
-
 
 //定义结构体类型
 typedef struct
@@ -32,7 +28,6 @@ typedef struct
     uint8_t ucMRun;                     //0-停止 1-加热 2-暂停
     ubool_t ubHRun;                     //Holding Run在加热指令运行下是否已经进入保温阶段
     ubool_t ubEnFlag;                   //可持续加热标志,用于多段加热的时候给 加热时间限制 清零的标志
-    uint8_t ucTimeOfSpeedUp;            //启动加速阶段运行次数
     uint16_t usTarTemp;                 //目标温度
     float fCurTemp;                     //当前温度
     float fCurPress;                    //当前罐内压力
@@ -60,7 +55,6 @@ typedef struct
     ubool_t ubHeatOnTreat;              //开始加热指令需要处理
     ubool_t ubHeatOffTreat;             //停止加热指令需要处理
     ubool_t ubHeatPauseTreat;           //暂停加热指令需要处理
-    ubool_t ubTempMaxLimitErrTreat;     //最高温度超限故障  需要处理
     ubool_t ubHeatTempChkFun;           //升温检测功能
     uint8_t ucHeatUpRate;               //升温速率值，实际值*100取整
     ubool_t ubPressChkFun;              //压力检测功能
@@ -69,7 +63,6 @@ typedef struct
     ubool_t ubCoolTempChkFun;           //冷却检测功能
     uint8_t ucCoolDownRate;             //冷却速率值，实际值*100取整
     void (*Init)(void);                 //初始化
-    void (*ChangeVol)(uint16_t);        //修改电压
     void (*UpdatePower)(uint16_t);      //更新当前功率
     void (*HeatOn)(void);               //开始加热
     void (*HeatPause)(void);            //暂停加热
@@ -80,19 +73,15 @@ typedef struct
 {
     uint16_t Sv;                        //目标温度
     float Pv;                           //当前测量温度，存在小数
-
     float Kp;                           //比例项系数
     float Ki;                           //积分项系数
-
     float T;                            //采样时间间隔
     float Ti;                           //积分时间系数
-
     float SEk;                          //累计误差
     float Ka;                           //新增1
     float Kb;                           //新增2
     float Kc;                           //新增3
     uint8_t Kd;                         //跳跃等级
-
     int Pout;                           //比例项输出
     int Iout;                           //积分项输出
     int Rout;                           //总输出
@@ -101,9 +90,5 @@ typedef struct
 extern Magnetron_t  Magnetron;
 extern Pid_t Pid;
 
-/* extern function prototypes-------------------------------------------------*/
-
 #endif
-/********************************************************
-  End Of File
-********************************************************/
+

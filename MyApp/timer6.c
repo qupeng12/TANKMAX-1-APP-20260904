@@ -6,7 +6,6 @@ static void Timer6_Start_IT(void);                                      //定时器
 
 Timer6_t Timer6 =
 {
-    0,                      //uint16_t volatile usMCU_Run_Timer;          //系统运行定时器
     0,                      //uint16_t volatile usTHS_Measure_Timeout;    //sht30温湿度传感器定时器
     0,                      //uint16_t volatile usCyl_Lock_Timer;         //上锁延时
     0,                      //uint16_t volatile usCyl_Clamp_Timer;        //夹紧延时
@@ -41,6 +40,4 @@ static void Timer6_Start_IT(void)
     HAL_TIM_Base_Start_IT(&htim6);                                        //启动定时器6
 }
 
-/********************************************************
-  End Of File
-********************************************************/
+

@@ -3,7 +3,7 @@
 Compiler Full Name: Component: ARM Compiler 5.06 update 7 (build 960)
 Compiler Version: 5.06
 Builder Mode: Incremental
-The amount of C files: 33
+The amount of C files: 3
 The amount of C++ files: 0
 The amount of Asm files: 0
 
@@ -15,9 +15,11 @@ The amount of Asm files: 0
 
 
 
+
+
 >>> ld
 
-Program Size: Code=66428 RO-data=3236 RW-data=6308 ZI-data=24788  
+Program Size: Code=65500 RO-data=3168 RW-data=3604 ZI-data=24788  
 
 
 >>> postbuild

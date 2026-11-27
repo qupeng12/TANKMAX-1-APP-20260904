@@ -8,7 +8,6 @@
 //定义结构体类型
 typedef struct
 {
-    uint8_t FeedDog_Flag;  //喂狗标志位
     void (*FeedDog)(void); //喂狗
 } MyIWDG_t;
 
@@ -17,6 +16,4 @@ extern  MyIWDG_t  MyIWDG;
 /* extern function prototypes-------------------------------------------------*/
 
 #endif
-/********************************************************
-  End Of File
-********************************************************/
+

@@ -40,26 +40,21 @@ static void Measure_PeriodMode(void)
     //写地址
     I2C_Th.Write_Byte(thsADDR & thsWRITE_CMD);
     //发命令：设置每秒测量的次数measurements per second,即mps，设置为10（MSB:0x27 LSB:0x37）
-    I2C_Th.Write_Byte(0x27); //MSB 高8位
-    I2C_Th.Write_Byte(0x37); //LSB 低8位
-    //再次启动，改变数据方向
-    I2C_Th.Start();
+    I2C_Th.Write_Byte(0x2C); //MSB 高8位
+    I2C_Th.Write_Byte(0x06); //LSB 低8位
+    I2C_Th.Stop();
+    HAL_Delay(40);
     //周期性测量定时器清零
     Timer6.usTHS_Measure_Timeout = 0;
     do
     {
         if(Timer6.usTHS_Measure_Timeout >= TIMER_2s) //2s内没有获得数据，退出循环
             break;
-        //启动软件I2C
         I2C_Th.Start();
-        //写地址
-        I2C_Th.Write_Byte(thsADDR & thsWRITE_CMD);
-        //发命令，读数据（MSB:0xE0 LSB:0x00）
-        I2C_Th.Write_Byte(0xE0);
-        I2C_Th.Write_Byte(0x00);
-        //再次启动，改变数据方向
-        I2C_Th.Start();
-    } while(I2C_Th.Write_Byte(thsADDR | thsREAD_CMD) == NACK);//通过NACK来判断是否读取到数据（NACK代表无数据）
+        if(I2C_Th.Write_Byte(thsADDR | thsREAD_CMD) == ACK)
+            break;
+        I2C_Th.Stop();
+    } while(1);//通过NACK来判断是否读取到数据（NACK代表无数据）
     //开始接收测量数据，并计算
     if(Timer6.usTHS_Measure_Timeout < TIMER_2s)
     {
@@ -204,6 +199,4 @@ static uint8_t CRC_8(uint8_t* pucCrc_ptr, uint8_t ucLEN)
     }
     return ucCRC_Value;
 }
-/********************************************************
-  End Of File
-********************************************************/
+

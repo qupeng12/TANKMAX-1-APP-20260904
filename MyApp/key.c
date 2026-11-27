@@ -2,7 +2,7 @@
 
 /* 1 tick = 5ms */
 #define KEY_DEBOUNCE_TICK     2    // 10ms消抖
-#define KEY_LONG_TICK         600  // 3000ms长按 5ms定时器周期
+#define KEY_LONG_TICK         1200  // 6000ms长按 5ms定时器周期
 #define KEY_DOUBLE_WIN_TICK   60   // 300ms双击窗口
 
 void key_init(key_t* key, uint8_t(*read_fn)(void), key_callback_t cb)
@@ -54,7 +54,7 @@ void key_tick(key_t* key, uint8_t key_idx)
                 // 长按3s触发回调
                 if(key->cb != 0)
                 {
-                    key->cb(key_idx, KEY_EVT_LONG_PRESS_3S);
+                    key->cb(key_idx, KEY_EVT_LONG_PRESS_6S);
                 }
                 key->state = 3;
             }

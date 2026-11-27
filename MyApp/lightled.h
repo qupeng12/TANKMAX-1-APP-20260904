@@ -15,17 +15,11 @@ typedef struct
 {
     uint32_t usLed_buffer[ligNUM];          //定义为uint32_t，与DMA传输格式Word保持一致
     uint8_t ucColor;                        //0-red;1-green;2-blue
-    ubool_t ubRedTreat;                     //开红灯指令 需要处理
-    ubool_t ubGreenTreat;                   //开绿灯指令 需要处理
-    ubool_t ubBlueTreat;                    //开蓝灯指令 需要处理
-    void(*RGB)(uint8_t, uint8_t, uint8_t);    //显示灯
+    void(*RGB)(uint8_t, uint8_t, uint8_t);  //显示灯
     void(*Off)(void);                       //关闭灯
 }LightLed_t;
 /* extern variables-----------------------------------------------------------*/
 extern LightLed_t  LightLed;
-/* extern function prototypes-------------------------------------------------*/
 
 #endif
-/********************************************************
-  End Of File
-********************************************************/
+

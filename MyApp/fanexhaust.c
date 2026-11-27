@@ -11,7 +11,6 @@ FanExhaust_t  FanExhaust =
     0,          //uint8_t ucNumNG;                    //异常计数器
     FALSE,      //ubool_t ubErr;                      //FALSE-无故障；TRUE-故障
     FALSE,      //ubool_t ubValve;                    //FALSE-未激活；TRUE-激活
-    FALSE,      //ubool_t ubExhaustErrTreat;          //风机故障     需要处理
     ExhaustChk, //void (*ExhaustChk)(void);           //检查风机状态
     ExhaustOn,  //void (*ExhaustOn)(void);            //打开风机
     ExhaustOff  //void (*ExhaustOff)(void);           //关闭风机
@@ -85,6 +84,4 @@ static void ExhaustOff(void)
     COM_EXHAUST_OFF();
     FanExhaust.ubValve = FALSE;
 }
-/********************************************************
-  End Of File
-********************************************************/
+

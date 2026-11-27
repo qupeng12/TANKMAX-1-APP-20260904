@@ -62,6 +62,4 @@ void Flip(LED_enum_t LED_Num)
         //      case LED2: HAL_GPIO_TogglePin(LED2_GPIO_Port,LED2_Pin); break;
     }
 }
-/********************************************************
-  End Of File
-********************************************************/
+

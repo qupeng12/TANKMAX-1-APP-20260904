@@ -6,7 +6,6 @@ static ubool_t ISensorChk(void);                       //检测红外传感器状态
 
 ISensor_t  ISensor =
 {
-    FALSE,          //ubool_t ubTreat;                                  //FALSE-不需要处理；TRUE-需要处理
     FALSE,          //ubool_t ubErr;                                    //FALSE-无故障；TRUE-故障
     ISensorChk,     //ubool_t (*ISensorChk)(void);                      //检查红外传感器状态
 };
@@ -31,6 +30,4 @@ static ubool_t ISensorChk(void)
     }
 }
 
-/********************************************************
-  End Of File
-********************************************************/
+

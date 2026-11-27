@@ -8,7 +8,6 @@ uint8_t STMFLASH_IAP_set(uint16_t iap_data);
 STMFLASH_t  STMFLASH =
 {
     { 0 },                //uint16_t Buf[STMFLASH_HALFPAGE_SIZE];                 //最大STM32_FlASH_PAGE_SIZE,由于纯的是半字，故容量也为最大STM32_FlASH_PAGE_SIZE/2
-    { 0xFFFF,0xFFFF },    //uint16_t Data[2];                                     //存取开机启动模式
     FALSE,              //ubool_t ubBLOFFTreat;                                 //Flash-BL-OFF指令需要处理
     STMFLASH_Write,     //ubool_t (*Write)(uint32_t, uint16_t *, uint32_t);     //从指定地址开始写入指定长度的数据
     STMFLASH_Restart,   //void (*Restart)(void);                                //软复位
@@ -146,6 +145,4 @@ uint8_t STMFLASH_IAP_set(uint16_t iap_data)
     else
         return FALSE;
 }
-/********************************************************
-  End Of File
-********************************************************/
+

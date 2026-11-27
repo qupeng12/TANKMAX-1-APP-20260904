@@ -15,7 +15,6 @@
 //定义结构体类型
 typedef struct
 {
-    void(*Init)(void);//I2C初始化
     void(*Start)(void);//I2C起始信号
     void(*Stop)(void);//I2C停止信号
     ACK_enum_t(*Write_Byte)(uint8_t);//I2C写字节
@@ -26,9 +25,5 @@ typedef struct
 /* extern variables-----------------------------------------------------------*/
 extern I2C_At_t  I2C_At;
 
-/* extern function prototypes-------------------------------------------------*/
-
 #endif
-/********************************************************
-  End Of File
-********************************************************/
+

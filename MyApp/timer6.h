@@ -34,7 +34,6 @@ typedef enum
 //定义结构体类型
 typedef struct
 {
-    uint16_t volatile usMCU_Run_Timer;              //系统运行定时器
     uint16_t volatile usTHS_Measure_Timeout;        //sht30温湿度传感器定时器
     uint16_t volatile usCyl_Lock_Timer;             //上锁延时
     uint16_t volatile usCyl_Clamp_Timer;            //夹紧延时
@@ -62,6 +61,4 @@ extern Timer6_t  Timer6;
 /* extern function prototypes-------------------------------------------------*/
 
 #endif
-/********************************************************
-  End Of File
-********************************************************/
+

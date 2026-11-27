@@ -4,22 +4,10 @@
 #include "myapp.h"
 //宏定义
 #define hmiHUART_HMI       (huart2)          //定义UART2与HMI进行通讯(RS232)
-#define hmiREC_BUFF_SIZE   ((uint8_t)15)      //缓冲区接收指令最大条数
+#define hmiREC_BUFF_SIZE   ((uint8_t)5)      //缓冲区接收指令最大条数
 #define hmiREC_BUFF_LEN    ((uint8_t)60)      //接收缓冲区长度，目前上位机给下位机发送指令的最大长度是16(考虑三条指令同时发)
 #define hmiSEND_BUFF_LEN   ((uint8_t)63)      //发送（反馈）缓冲区长度 ，固定10个字节+最长的52个字节+1(预留)
 #define hmiSENDTIMEOVER    ((uint8_t)30)    //发送超时时间设定30ms
-
-//串口通讯协议：数据包由包头、包长度、命令、数据、校验和、包尾6部分组成，
-//AA 55 SIZE CMD DATA SUM CC 33 例如[AA 55] [00 0A] [00 01] [] [00 00] [CC 33]
-//包头：长度2字节，必须为AA 55；
-//包长度（SIZE）：长度2字节，高字节在前，低字节在后，整个数据包长度；
-//命令（CMD）：长度2字节，区分不同的功能；
-//数据（DATA）：长度为SIZE-0A；长度可为0；
-//校验和（SUM）：长度2字节，高字节在前，低字节在后(HH LL)，由SIZE、CMD、DATA三项逐字节按无符号数累加； 
-//包尾：长度2字节，必须为 CC 33
-
-//上位机发指令：hmiHEADBIT0 hmiHEADBIT1 SIZE hmiCMDHMIBIT0 hmiHANDSHAKEBIT1 SUM hmiTAILBIT0 hmiTAILBIT1
-//下位机发指令：hmiHEADBIT0 hmiHEADBIT1 SIZE hmiCMDMCUBIT0 hmiHANDSHAKEBIT1   00   SUM hmiTAILBIT0 hmiTAILBIT1
 
 /***********************************公共部分***********************************/
 #define hmiHEADBIT0          ((uint8_t)0xAA)       //串口通讯协议 包头1标志
@@ -292,7 +280,7 @@ typedef struct
     void(*Init)(void);                                                      //HMI初始化
     void(*Start)(void);                                                     //HMI启动
     void(*Stop)(void);                                                      //HMI停止
-    void(*SendArr)(uint8_t, uint8_t, uint16_t);                               //下位机反馈给HMI
+    void(*SendArr)(uint8_t, uint8_t, uint16_t);                             //下位机反馈给HMI
     void(*SendStr)(uint8_t*, uint16_t);                                     //发送字符串给HMI
     void(*Protocal)(void);                                                  //接口协议
     void(*Handler)(void);                                                   //数据处理
@@ -305,6 +293,4 @@ void SendHmiMsg(uint16_t usBit, uint8_t ucCmd, uint16_t usData); //发送数据给HMI
 /* extern function prototypes-------------------------------------------------*/
 
 #endif
-/********************************************************
-  End Of File
-********************************************************/
+

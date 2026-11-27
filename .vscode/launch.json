@@ -43,6 +43,28 @@
                     "ignoreFailures": true
                 }
             ]
+        },
+        {
+            "name": "STM32: . · ST-Link 调试",
+            "type": "cortex-debug",
+            "request": "launch",
+            "cwd": "${workspaceFolder}/",
+            "executable": "${command:stm32flash.prepareDebug}",
+            "stm32flashFolderName": "1-APP-20261126",
+            "stm32flashSource": ".",
+            "stm32flashManaged": true,
+            "runToEntryPoint": "main",
+            "gdbPath": "D:\\xpack-arm-none-eabi-gcc-15.2.1-1.1\\bin\\arm-none-eabi-gdb.exe",
+            "servertype": "openocd",
+            "serverpath": "D:\\OpenOCD-20260302-0.12.0\\bin\\openocd.exe",
+            "configFiles": [
+                "interface/stlink.cfg",
+                "target/stm32f1x.cfg"
+            ],
+            "openOCDLaunchCommands": [
+                "adapter speed 4000",
+                "adapter serial 39FF6E064246333556320857"
+            ]
         }
     ]
 }

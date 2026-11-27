@@ -18,7 +18,7 @@ static void HMI_Handler(void);                          //数据处理
 HMI_t HMI =
 {
     0,                                          //uint8_t ucRecX;
-    { { 0 },{ 0 },{ 0 },{ 0 },{ 0 },{ 0 },{ 0 },{ 0 },{ 0 },{ 0 },{ 0 },{ 0 },{ 0 },{ 0 },{ 0 } },  //uint8_t ucRec_Buff[hmiREC_BUFF_SIZE][hmiREC_BUFF_LEN];                //接收缓存
+    { { 0 },{ 0 },{ 0 },{ 0 },{ 0 } },          //uint8_t ucRec_Buff[hmiREC_BUFF_SIZE][hmiREC_BUFF_LEN];                //接收缓存
     HMI_Init,                                   //void(*Init)(void);                                                      //HMI初始化
     HMI_Start,                                  //void(*Start)(void);                                                     //HMI启动
     HMI_Stop,                                   //void(*Stop)(void);                                                      //HMI停止
@@ -927,17 +927,17 @@ static void HMI_Handler(void)
                 /***********************************0x80~0x8F***********************************/
             case hmiLEDREDBIT1:                                  //红色灯亮灭控制 0x80  
                 LightLed.ucColor = 0;
-                LightLed.ubRedTreat = TRUE;
+                SendHmiMsg(hmiLEDREDBIT1, 0x0B, 0x0000);
                 break;
 
             case hmiLEDGREENBIT1:                                //绿色灯亮灭控制 0x81
                 LightLed.ucColor = 1;
-                LightLed.ubGreenTreat = TRUE;
+                SendHmiMsg(hmiLEDGREENBIT1, 0x0B, 0x0000);
                 break;
 
             case hmiLEDBLUEBIT1:                                //蓝色灯亮灭控制 0x82
                 LightLed.ucColor = 2;
-                LightLed.ubBlueTreat = TRUE;
+                SendHmiMsg(hmiLEDBLUEBIT1, 0x0B, 0x0000);
                 break;
 
                 /***********************************default*************************************/
@@ -950,6 +950,4 @@ static void HMI_Handler(void)
         HMI.ucRec_Buff[ucI][0] = 0;
     }
 }
-/********************************************************
-  End Of File
-********************************************************/
+

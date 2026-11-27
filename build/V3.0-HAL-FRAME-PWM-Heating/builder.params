@@ -110,7 +110,14 @@
     "sourceParams": {},
     "options": {
         "version": 4,
-        "afterBuildTasks": [],
+        "afterBuildTasks": [
+            {
+                "name": "修改生成的hex和bin文件名",
+                "abortAfterFailed": false,
+                "command": "copy /B /Y \"${OutDir}\\${ProjectName}.hex\" \"${OutDir}\\TANK-MAX-V3.0.0-20261126.hex\" & copy /B /Y \"${OutDir}\\${ProjectName}.bin\" \"${OutDir}\\TANK-MAX-V3.0.0-20261126.bin\"\n",
+                "disable": false
+            }
+        ],
         "asm-compiler": {},
         "beforeBuildTasks": [],
         "c/cpp-compiler": {

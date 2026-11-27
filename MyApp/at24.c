@@ -6,8 +6,6 @@ static void Write_Byte(uint16_t, uint8_t);                               //向AT2
 static uint8_t Read_Byte(uint16_t);                                     //从AT24C04芯片的固定地址读取一个字节的数据
 static void Write_Multi_Bytes(uint16_t, uint32_t, uint8_t);               //向AT24C04芯片的特定地址写入一定长度的数据
 static uint32_t Read_Multi_Bytes(uint16_t, uint8_t);                     //从AT24C04芯片的特定地址读取一定长度的数据
-static void PWrite_Multi_Bytes(uint16_t, uint8_t*, uint16_t);             //从特定地址中提取数据后向AT24C04芯片的特定地址写入一定长度的数据
-static void PRead_Multi_Bytes(uint16_t, uint8_t*, uint16_t);              //从AT24C04芯片的特定地址读取一定长度的数据,并存放到相应的数据地址中
 static void AT24_Reset(uint8_t data_init_data);
 /* Public variables-----------------------------------------------------------*/
 
@@ -18,8 +16,6 @@ AT24_t AT24 =
     Read_Byte,          //uint8_t  (*Read_Byte)(uint16_t);                            //读取一个字节数据，形参为地址，返回值为一个字节的数据
     Write_Multi_Bytes,  //void    (*Write_Multi_Bytes)(uint16_t,uint32_t,uint8_t);   //向特定地址写入一定长度数据，形参1起始地址，形参2数据，形参3数据长度
     Read_Multi_Bytes,   //uint32_t (*Read_Multi_Bytes)(uint16_t,uint8_t);             //从特定地址读取一定长度数据，形参1起始地址，形参2数据长度
-    PWrite_Multi_Bytes, //void    (*PWrite_Multi_Bytes)(uint16_t,uint8_t*,uint16_t);  //向特定地址写入特定地址的数据，形参1起始地址，形参2数据的起始地址，形参3数据长度
-    PRead_Multi_Bytes,   //void    (*PRead_Multi_Bytes)(uint16_t,uint8_t*,uint16_t);   //从特定地址读取一定长度数据并存入特定地址中，形参1起始地址，形参2存放数据的起始地址，形参3数据长度
     AT24_Reset,         //void    (*AT24_Reset)(uint8_t data_init_data);                          //AT24C04芯片复位
 };
 
@@ -258,36 +254,4 @@ static uint32_t Read_Multi_Bytes(uint16_t usAddr, uint8_t ucLen)
     }
     return ulData;
 }
-/*
-    * @name   PWrite_Multi_Bytes
-    * @brief  向特定地址写入特定地址的数据，形参1起始地址，形参2数据的起始地址，形参3数据长度
-    * @param  usAddr->目标特定地址，pucAddr->要写入的数据首地址，usLen->数据长度(多少个字节)
-    * @retval None
-*/
-static void PWrite_Multi_Bytes(uint16_t usAddr, uint8_t* pucAddr, uint16_t usLen)
-{
-    while(usLen--)
-    {
-        AT24.Write_Byte(usAddr, *pucAddr);
-        usAddr++;
-        pucAddr++;
-    }
-}
-/*
-    * @name   PRead_Multi_Bytes
-    * @brief  从特定地址读取一定长度数据并存入特定地址中，形参1起始地址，形参2存放数据的起始地址，形参3数据长度
-    * @param  usAddr->要读取数据的特定地址，pucAddr->要写入的数据首地址，usLen->数据长度(多少个字节)
-    * @retval None
-*/
-static void PRead_Multi_Bytes(uint16_t usAddr, uint8_t* pucAddr, uint16_t usLen)
-{
-    while(usLen)
-    {
-        *pucAddr++ = AT24.Read_Byte(usAddr++);
-        usLen--;
-    }
-}
 
-/********************************************************
-  End Of File
-********************************************************/

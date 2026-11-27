@@ -11,9 +11,6 @@ LightLed_t LightLed =
 {
     { 0 },
     2,      //uint8_t ucColor;                        //0-red;1-green;2-blue      //默认蓝色
-    FALSE,  //ubool_t ubRedTreat;                     //开红灯指令 需要处理
-    FALSE,  //ubool_t ubGreenTreat;                   //开绿灯指令 需要处理
-    TRUE,  //ubool_t ubBlueTreat;                     //开蓝灯指令 需要处理      //默认蓝色
     RGB,    //void(*RGB)(uint8_t,uint8_t,uint8_t);    //显示灯
     Off     //void(*Off)(void);                       //关闭灯
 };
@@ -95,6 +92,4 @@ static void Off(void)
     //DMA模式启动并发送PWM数据(调用DMA将显存中的内容实时搬运至定时器的比较寄存器中)
     HAL_TIM_PWM_Start_DMA(&htim4, TIM_CHANNEL_3, LightLed.usLed_buffer, ligNUM);
 }
-/********************************************************
-  End Of File
-********************************************************/
+

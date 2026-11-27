@@ -9,7 +9,6 @@
 //定义结构体类型
 typedef struct
 {
-    ubool_t ubTreat;                                  //FALSE-不需要处理；TRUE-需要处理
     ubool_t ubErr;                                    //FALSE-无故障；TRUE-故障
     ubool_t(*ISensorChk)(void);                      //检查红外传感器状态
 } ISensor_t;
@@ -17,9 +16,5 @@ typedef struct
 /* extern variables-----------------------------------------------------------*/
 extern ISensor_t  ISensor;
 
-/* extern function prototypes-------------------------------------------------*/
-
 #endif
-/********************************************************
-  End Of File
-********************************************************/
+

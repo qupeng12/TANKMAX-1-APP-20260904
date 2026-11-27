@@ -9,8 +9,6 @@ FlowSensor_t  FlowSensor =
 {
     FALSE,      //ubool_t ubDone;             //获取计数值成功的标志
     0,          //uint8_t ucFlowRateValue;    //流量中间数值
-    0.0f,       //float fFlowRate;            //流量真实值
-    0,          //uint8_t ucFlowRate;         //流量真实值*10后取整数部分
     9,          //uint8_t ucCoolingHL;        //冷却流量上限，单位除以10L/Min(初始值9，0.9L/Min)
     3,          //uint8_t ucCoolingLL;        //冷却流量下限，单位除以10L/Min(初始值3，0.3L/Min)
     TRUE,       //ubool_t ubErr;              //FALSE-无故障 TRUE-故障
@@ -43,6 +41,8 @@ static void Init(void)
 */
 static void FlowChk(void)
 {
+    uint16_t ucFlowRateValue = 0;
+    float fFlowRate = 0.0f;
     //1.计数器清零
     __HAL_TIM_SET_COUNTER(&htim2, 0);
     //2.时间延时开始
@@ -52,9 +52,9 @@ static void FlowChk(void)
     {
         if(Timer6.usFlowSensor_Timer > TIMER_2s)
         {
-            FlowSensor.ucFlowRateValue = __HAL_TIM_GET_COUNTER(&htim2);           //数到的脉冲数
-            FlowSensor.fFlowRate = (float)((FlowSensor.ucFlowRateValue) / floFRC);  //转换成为流量数据L/Min
-            FlowSensor.ucFlowRate = (uint8_t)(FlowSensor.fFlowRate * 10 + 0.5f);      //当前冷却液流量*10的数值,+0.5实现四舍五入
+            ucFlowRateValue = __HAL_TIM_GET_COUNTER(&htim2);           //数到的脉冲数
+            fFlowRate = (float)ucFlowRateValue / floFRC;  //转换成为流量数据L/Min
+            FlowSensor.ucFlowRate = (uint8_t)(fFlowRate * 10 + 0.5f);      //当前冷却液流量*10的数值,+0.5实现四舍五入
             FlowSensor.ubDone = TRUE;
             break;
         }
@@ -104,6 +104,4 @@ static void FlowChk(void)
         FlowSensor.ucNum2Over = 0;
     }
 }
-/********************************************************
-  End Of File
-********************************************************/
+

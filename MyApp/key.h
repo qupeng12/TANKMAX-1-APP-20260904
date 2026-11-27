@@ -10,7 +10,7 @@ typedef enum
     KEY_EVT_NONE = 0,
     KEY_EVT_CLICK,
     KEY_EVT_DOUBLE_CLICK,
-    KEY_EVT_LONG_PRESS_3S
+    KEY_EVT_LONG_PRESS_6S
 } key_evt_t;
 
 // 回调函数原型：参数：按键序号、事件类型

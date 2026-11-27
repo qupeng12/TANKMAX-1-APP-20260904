@@ -1,14 +1,10 @@
 #ifndef __PUBLIC_H_
 #define __PUBLIC_H_
 #include "myapp.h"
-/* Public define-------------------------------------------------------------*/
-#define LOG_BOOL(name, cond)  Log_printf(TMPry.ubLogFun, "%-20s:%s\r\n", name, (cond) ? "On" : "Off")
-#define LOG_OKNG(name, cond)  Log_printf(TMPry.ubLogFun, "%-20s:%s\r\n", name, (cond) ? "OK" : "NG")
+
 //定义下位机软件固件版本号
-static const char TMVER[28] = "TANK-MAX-V2.3.8-20250911";
-//20250911-v2.3.8更新内容1-初始位置增加泄压阀位置为开的状态条件；2-泄压流程完成增加泄压阀位置为开的状态条件；3-更新AT24存储的默认参数，保持与上位机一致
-//20250407上位机发送开始加热指令之前发送一次上位机状态指令，之后，每三秒种发送上位机状态指令
-//20250327上位机发送开始加热指令之前发送一次上位机状态指令，之后，每一秒种发送上位机状态指令
+static const char TMVER[28] = "TANK-MAX-V3.0.0-20261126";
+
 //20250316升温速率由每一分钟检测频率修改为每两分钟
 static const char TMSN[18] = "PS1217B292xxxx";      //26沈阳化工研究院PS1217B29270002苏州海关xxx28苏州质检院 PS1217B29300001武汉海关
 #define pubHUART_DEBUG      (USART1)              //串口输出printf (ch340)
@@ -69,8 +65,6 @@ static const char TMSN[18] = "PS1217B292xxxx";      //26沈阳化工研究院PS1217B292
 #define pubPRESSSENSORZEROPARA_DEFVALUE     ((uint8_t)5)                            //Pressure Sensor Zero Parameter      压力传感器零点参数设定，存储长度4字节，单位MPa,初始值为5（实际0.05MPa）
 #define pubLOGFUN_DEFVALUE                  ((uint8_t)0)                            //Log function                        打印日志功能设置，存储长度4字节
 
-//用于测试代码时间
-#define pubNS_PER_SYS_TICK                  (13.8889f)                              //1000/72MHZ~=13.889us
 //上位机状态缓冲池宏定义
 #define pubALIVENUM                         ((uint8_t)15)                            //Alive Num 上位机状态缓冲池数值
 //封装printf函数
@@ -121,7 +115,7 @@ typedef enum
 typedef struct
 {
     ubool_t ubPost;                     //0-关闭主动上报；1-打开主动上报
-    ubool_t ubCrossChkFun;              //unsign char Cross Check Function 是否打开交叉检测功能 0-关闭；1-打开
+    ubool_t ubCrossChkFun;              //unsign char Cross Check Function 是否打开位置互锁功能 0-关闭；1-打开
     ubool_t ubUpdating;                 //正在刷新0-不在运行；1-正在运行
     uint16_t usYears;                   //仪器属性当前年份
     uint8_t  ucMouths;                  //仪器属性当前月份
@@ -152,10 +146,5 @@ typedef struct
 
 extern TMPry_t TMPry;
 
-/* extern variables-----------------------------------------------------------*/
-
-
 #endif
-/********************************************************
-  End Of File
-********************************************************/
+

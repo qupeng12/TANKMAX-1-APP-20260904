@@ -20,7 +20,6 @@ typedef struct
     uint8_t ucNumNG;                    //异常计数器
     ubool_t ubErr;                      //FALSE-无故障；TRUE-故障
     ubool_t ubValve;                    //FALSE-未激活；TRUE-激活
-    ubool_t ubExhaustErrTreat;          //风机故障     需要处理
     void (*ExhaustChk)(void);           //检查风机状态
     void (*ExhaustOn)(void);            //打开风机
     void (*ExhaustOff)(void);           //关闭风机
@@ -33,6 +32,4 @@ extern FanExhaust_t  FanExhaust;
 /* extern function prototypes-------------------------------------------------*/
 
 #endif
-/********************************************************
-  End Of File
-********************************************************/
+

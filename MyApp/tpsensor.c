@@ -34,13 +34,9 @@ TPSensor_t  TPSensor =
 {
     { 0x00 },             //uint16_t usRec_Buff[tpsADC_NCH*tpsADC_NM];          //接收DMA数据的缓冲区
     0.0f,               //float fTempLiq;                                     //载荷液温度
-    0.0f,               //float fTempVolLiq;                                  //测量到的载荷液温度电压
     0.0f,               //float fTempMcu;                                     //MCU温度
-    0.0f,               //float fTempVolMcu;                                  //测量到的MCU温度电压
     0.0f,               //float fPress;                                       //实测压力值
-    0.0f,               //float fPressVol;                                    //测量到的压力电压
     0.0f,               //float fTempMag;                                     //Magnetron温度
-    0.0f,               //float fTempVolMag;                                  //测量到的Magnetron温度电压
     tpsDZVOPS,          //float fPressSensorMin;                              //压力传感器绝对压力最小值数值
     0.05f,              //float fPressSensorZeroPara;                         //压力传感器零点参数
     -0.01f,             //float fPress2SensorZero;                            //压力传感器相对压力零点(初始值-0.01)
@@ -67,7 +63,6 @@ TPSensor_t  TPSensor =
     0,                  //uint8_t ucPressLimCal_H;                            //极限压力预警值*100后高字节数据
     0,                  //uint8_t ucPressLimCal_L;                            //极限压力预警值*100后低字节数据
     FALSE,              //ubool_t ubPressSensorZeroTreat;                     //压力传感器调零指令 需要处理
-    FALSE,              //ubool_t ubPressMaxLimitErrTreat;                    //最高压力超限故障  需要处理
     FALSE,              //ubool_t ubTempSensorErr;                            //Temperature Sensor Err 温度传感器错误
     FALSE,              //ubool_t ubPressSensorErr;                           //Pressure Sensor Err 压力传感器错误
     FALSE,              //ubool_t ubTempMagErr;                               //Temperature Magnetron Err 磁控管温度传感器错误
@@ -103,6 +98,7 @@ static void Measure(void)
 {
     uint8_t ucI, ucJ;
     uint32_t ulSum, ulTmp;
+    float fTempVolLiq = 0.0f, fPressVol = 0.0f, fTempVolMcu = 0.0f;
     //先停止DMA
     HAL_ADC_Stop_DMA(&hadc1);
     //把每个通道里面测量到的tpsADC_NCH个数值都加起来求平均值
@@ -119,9 +115,9 @@ static void Measure(void)
         switch(ucI)
         {
         case 0://罐内温度传感器 PC3
-            TPSensor.fTempVolLiq = (float)(ulTmp * (tpsV103 / tpsADCBIT));                         //测量到的电压
+            fTempVolLiq = (float)(ulTmp * (tpsV103 / tpsADCBIT));                         //测量到的电压
             //0℃时4mA对应TPSensor.fTempLiq=0；500℃时20mA对应TPSensor.fTempLiq=500；
-            TPSensor.fTempLiq = (float)(((TPSensor.fTempVolLiq + tpsVTC) - tpsRTM * tpsCMIN) * tpsTMAX / (tpsRTM * tpsCMAX - tpsRTM * tpsCMIN) + tpsTC); //通过数字量*分辨率3.3/4096即可以计算测量到的电压，进而计算温度
+            TPSensor.fTempLiq = (float)(((fTempVolLiq + tpsVTC) - tpsRTM * tpsCMIN) * tpsTMAX / (tpsRTM * tpsCMAX - tpsRTM * tpsCMIN) + tpsTC); //通过数字量*分辨率3.3/4096即可以计算测量到的电压，进而计算温度
             TPSensor.fTempLiq2 = (1.0f - tpsTALPHA) * TPSensor.fTempLiq + tpsTALPHA * TPSensor.fLastTempLiq;
             if(TPSensor.fTempLiq2 < 0.0f)
                 TPSensor.fTempLiq2 = 0.0f;
@@ -129,9 +125,9 @@ static void Measure(void)
             break;
 
         case 1://罐内压力传感器 PC1
-            TPSensor.fPressVol = (float)(ulTmp * (tpsV103 / tpsADCBIT));                           //测量到的电压
+            fPressVol = (float)(ulTmp * (tpsV103 / tpsADCBIT));                           //测量到的电压
             //0MPa时4mA对应TPSensor.fPress=0；20MPa时20mA对应TPSensor.fPress=20；
-            TPSensor.fPress = (float)(((TPSensor.fPressVol + tpsVPC) - tpsRTM * tpsCMIN) * tpsPMAX / (tpsRTM * tpsCMAX - tpsRTM * tpsCMIN) + tpsPC);    //通过数字量*分辨率3.3/4096即可以计算测量到的电压，进而计算压力
+            TPSensor.fPress = (float)(((fPressVol + tpsVPC) - tpsRTM * tpsCMIN) * tpsPMAX / (tpsRTM * tpsCMAX - tpsRTM * tpsCMIN) + tpsPC);    //通过数字量*分辨率3.3/4096即可以计算测量到的电压，进而计算压力
             //相对压力=实测绝对压力-相对压力零点（绝对压力最小值+压力传感器零点参数即TPSensor.fPressSensorMin+TPSensor.fPressSensorZeroPara)
             TPSensor.fPress2 = (float)(TPSensor.fPress - TPSensor.fPress2SensorZero - TPSensor.fPressSensorZeroPara);
             if(TPSensor.fPress2 < 0.0f)
@@ -141,13 +137,12 @@ static void Measure(void)
             break;
 
         case 2://MCU温度
-            TPSensor.fTempVolMcu = (float)(ulTmp * (tpsV103 / tpsADCBIT));                       //测量到的MCU温度电压
-            TPSensor.fTempMcu = (float)((tpsV25 - TPSensor.fTempVolMcu) / (tpsAVG_SLOPE * 0.001f) + 25.0f);//通过数字量*分辨率3.3/4096即可以计算测量到的电压，进而计算温度;
+            fTempVolMcu = (float)(ulTmp * (tpsV103 / tpsADCBIT));                       //测量到的MCU温度电压
+            TPSensor.fTempMcu = (float)((tpsV25 - fTempVolMcu) / (tpsAVG_SLOPE * 0.001f) + 25.0f);//通过数字量*分辨率3.3/4096即可以计算测量到的电压，进而计算温度;
             //TPSensor.fTempMcu=(float)((V25-(sum*3.3/4096))/(tpsAVG_SLOPE/1000)+25);
             break;
 
         case 3://MAG磁控管温度  PC2
-            TPSensor.fTempVolMag = (float)(ulTmp * (tpsV103 / tpsADCBIT));                     //测量到的电压
             TPSensor.fTempMag = GetTempMag((uint16_t)ulTmp); //通过数字量*分辨率3.3/4096即可以计算测量到的电压，进而计算温
             if(TPSensor.fTempMag < 0.0f)
                 TPSensor.fTempMag = 0.0f;
@@ -310,6 +305,4 @@ static ubool_t PressSensorZero(void)
     TPSensor.fPress2SensorZero = TPSensor.fPressSensorMin;
     return TRUE;
 }
-/********************************************************
-  End Of File
-********************************************************/
+

@@ -16,7 +16,6 @@
 #define tpsPZ_PS_MAX       (1.0f)                            //压力传感器相对零点最大值
 #define tpsPZ_PS_MIN       (-1.0f)                           //压力传感器相对零点最小值
 #define tpsDZVOPS          (-0.01f)                          //Default Zero Value of Pressure Sensor 压力传感器默认绝对压力最小值
-#define tpsPSSPARA         (0.05f)                           //Pressure Sensor Safety Parameter  压力传感器零点安全系数
 #define tpsADC_NCH         ((uint8_t)4)                      //0->载荷液温度1->罐内压力2->MCU内部压力，3->磁控管温度，共计4
 #define tpsADC_NM          ((uint8_t)100)                    //测量100次取平均值
 #define tpsV25             (1.43f)                           //F103ZET6 25摄氏度时候Vsense值为1.43
@@ -33,21 +32,16 @@
 #define tpsTC              (1.0f)                            //Temperature compensation 温度补偿
 #define tpsPC              (0.0f)                            //Pressure compensation压力补偿
 #define tpsTALPHA          (0.7f)                            //LowPass Filter 系数-温度
-#define tpsPALPHA          (0.7f)                            //LowPass Filter 系数-压力
 //定义个缓冲区用于存储DMA写过来的数据
 
 //定义结构体类型
 typedef struct
 {
-    uint16_t usRec_Buff[tpsADC_NCH * tpsADC_NM];          //接收DMA数据的缓冲区
+    uint16_t usRec_Buff[tpsADC_NCH * tpsADC_NM];        //接收DMA数据的缓冲区
     float fTempLiq;                                     //载荷液温度
-    float fTempVolLiq;                                  //测量到的载荷液温度电压
     float fTempMcu;                                     //MCU温度
-    float fTempVolMcu;                                  //测量到的MCU温度电压
     float fPress;                                       //实测压力值
-    float fPressVol;                                    //测量到的压力电压
-    float fTempMag;                                     //Magnetron温度
-    float fTempVolMag;                                  //测量到的Magnetron温度电压
+    float fTempMag;                                     //磁控管温度
     float fPressSensorMin;                              //压力传感器绝对压力最小值数值
     float fPressSensorZeroPara;                         //压力传感器零点参数
     float fPress2SensorZero;                            //压力传感器相对压力零点
@@ -74,7 +68,6 @@ typedef struct
     uint8_t ucPressLimCal_H;                            //极限压力预警值*100后高字节数据
     uint8_t ucPressLimCal_L;                            //极限压力预警值*100后低字节数据
     ubool_t ubPressSensorZeroTreat;                     //压力传感器调零指令 需要处理
-    ubool_t ubPressMaxLimitErrTreat;                    //最高压力超限故障  需要处理
     ubool_t ubTempSensorErr;                            //Temperature Sensor Err 温度传感器错误
     ubool_t ubPressSensorErr;                           //Pressure Sensor Err 压力传感器错误
     ubool_t ubTempMagErr;                               //Temperature Magnetron Err 磁控管温度传感器错误
@@ -83,15 +76,11 @@ typedef struct
     void (*Init)(void);                                 //初始化
     void (*Measure)(void);                              //测量温压
     float (*GetTempMag)(uint16_t);                      //获取磁控管温度
-    ubool_t(*PressSensorZero)(void);                   //压力传感器调零
+    ubool_t(*PressSensorZero)(void);                    //压力传感器调零
 } TPSensor_t;
 
 /* extern variables-----------------------------------------------------------*/
 extern TPSensor_t  TPSensor;
 
-/* extern function prototypes-------------------------------------------------*/
-
 #endif
-/********************************************************
-  End Of File
-********************************************************/
+

@@ -12,14 +12,12 @@
 //定义结构体类型
 typedef struct
 {
-    void    (*Init)(void);                                     //初始化
+    void    (*Init)(void);                                      //初始化
     void    (*Write_Byte)(uint16_t, uint8_t);                   //写一个字节，形参1地址，形参2为一个字节的数据
-    uint8_t(*Read_Byte)(uint16_t);                            //读取一个字节数据，形参为地址，返回值为一个字节的数据
-    void    (*Write_Multi_Bytes)(uint16_t, uint32_t, uint8_t);   //向特定地址写入一定长度数据，形参1起始地址，形参2数据，形参3数据长度
+    uint8_t(*Read_Byte)(uint16_t);                              //读取一个字节数据，形参为地址，返回值为一个字节的数据
+    void    (*Write_Multi_Bytes)(uint16_t, uint32_t, uint8_t);  //向特定地址写入一定长度数据，形参1起始地址，形参2数据，形参3数据长度
     uint32_t(*Read_Multi_Bytes)(uint16_t, uint8_t);             //从特定地址读取一定长度数据，形参1起始地址，形参2数据长度
-    void    (*PWrite_Multi_Bytes)(uint16_t, uint8_t*, uint16_t);  //向特定地址写入特定地址的数据，形参1起始地址，形参2数据的起始地址，形参3数据长度
-    void    (*PRead_Multi_Bytes)(uint16_t, uint8_t*, uint16_t);   //从特定地址读取一定长度数据并存入特定地址中，形参1起始地址，形参2存放数据的起始地址，形参3数据长度
-    void    (*AT24_Reset)(uint8_t data_init_data);                   //复位
+    void    (*AT24_Reset)(uint8_t data_init_data);              //复位
 }AT24_t;
 
 /* extern variables-----------------------------------------------------------*/
@@ -28,6 +26,4 @@ extern AT24_t AT24;
 /* extern function prototypes-------------------------------------------------*/
 
 #endif
-/********************************************************
-  End Of File
-********************************************************/
+

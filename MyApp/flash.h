@@ -7,7 +7,7 @@
 #define STMFLASH_TOTAL_SIZE       (512) 
 //页面尺寸  单位字节
 #define STMFLASH_PAGE_SIZE         (2048)
-#define STMFLASH_HALFPAGE_SIZE     (1024)
+#define STMFLASH_HALFPAGE_SIZE     (4)
 
 #define  flaAPPSEC_ADDR    FLASH_BASE+0x10000U       //APP分区起始地址=基地址（BL分区起始地址）+BL分区大小64k
 #define  flaBAKSEC_ADDR    flaAPPSEC_ADDR+0x37800U   //BAK分区起始地址=APP分区起始地址+APP分区大小222k
@@ -17,7 +17,6 @@
 typedef struct
 {
     uint16_t Buf[STMFLASH_HALFPAGE_SIZE];               //最大STM32_FlASH_PAGE_SIZE,由于纯的是半字，故容量也为最大STM32_FlASH_PAGE_SIZE/2
-    uint16_t Data[2];                                   //存取开机启动模式
     ubool_t ubBLOFFTreat;                               //Flash-BL-OFF指令需要处理
     ubool_t(*Write)(uint32_t, uint16_t*, uint32_t);   //从指定地址开始写入指定长度的数据
     void (*Restart)(void);                              //软复位
@@ -29,6 +28,4 @@ extern STMFLASH_t  STMFLASH;
 /* extern function prototypes-------------------------------------------------*/
 
 #endif
-/********************************************************
-  End Of File
-********************************************************/
+

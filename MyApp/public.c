@@ -35,7 +35,7 @@ static ubool_t ChgPosChk(void);
 TMPry_t TMPry =
 {
     TRUE,           //ubool_t ubPost;                           //0-关闭主动上报；1-打开主动上报
-    TRUE,           //ubool_t ubCrossChkFun;                    //unsign char Cross Check Function 是否打开交叉检测功能 0-关闭；1-打开
+    TRUE,           //ubool_t ubCrossChkFun;                    //unsign char Cross Check Function 是否打开位置互锁功能 0-关闭；1-打开
     FALSE,          //ubool_t ubUpdating;                       //正在刷新0-不在运行；1-正在运行
     2023,           //uint16_t usYears;                         //仪器属性当前年份
     12,             //uint8_t  ucMouths;                        //仪器属性当前月份
@@ -115,16 +115,14 @@ static void Update(void)
     //根据检测后的各组件状态，刷新指令运行的前提条件是否具备
     //1-非急停:!EmStop.ubErr
     //2-低压气源:!AirPres.Err
-    //3-低压气源电磁阀开:AirPress.ubValve(多余了)
+    //3-低压气源电磁阀开:AirPress.ubValve
     const uint8_t bBaseEnable = (!EmStop.ubErr && !AirPress.ubErr && AirPress.ubValve);
     //如果开启位置互锁功能
     if(TMPry.ubCrossChkFun)
     {
         /*******************************A-转开罐盖指令执行条件*******************************/
-        //4-提升气缸到位:CylLift.ubOutOk
         CylRotate.ubComOut = (ubool_t)(bBaseEnable && CylLift.ubOutOk);
         /*******************************B-归中罐盖指令执行条件*******************************/
-        //4-提升气缸到位:CylLift.ubOutOk
         CylRotate.ubComIn = (ubool_t)(bBaseEnable && CylLift.ubOutOk);
         /*******************************C-提升罐盖指令执行条件*******************************/
         //4-夹紧气缸松开位置:CylClamp.ubInOk
@@ -178,7 +176,6 @@ static void Update(void)
             CylLift.ubComIn = TRUE;
             //提升
             CylLift.ubComOut = TRUE;
-            //松开 必须检查压力（相对压力小于等于0 且 大于-2.0）或压力传感器的超级权限 (TPSensor.fPress2 <=0.0f && TPSensor.fPress2>-2.0f)||TPSensor.ubPSSuper
             //松开 必须检查泄压流程是否完成 或 压力传感器超级权限 (CylDrain.ubDone||TPSensor.ubPSSuper)
             if(CylDrain.ubDone || TPSensor.ubPSSuper)
                 CylClamp.ubComIn = TRUE;
@@ -188,7 +185,6 @@ static void Update(void)
             CylClamp.ubComOut = TRUE;
             //上锁
             CylLock.ubComIn = TRUE;
-            //解锁 必须检查压力（相对压力小于等于0 且 大于-2.0）或压力传感器的超级权限
             //解锁 必须检查泄压流程是否完成 或 压力传感器超级权限 (CylDrain.ubDone||TPSensor.ubPSSuper)
             if(CylDrain.ubDone || TPSensor.ubPSSuper)
                 CylLock.ubComOut = TRUE;
@@ -252,11 +248,6 @@ static void Update(void)
         if(!(CylDrain.ubErrPrs == FALSE && CylDrain.ubAlarmPrs == TRUE)) //如果不属于异常开罐警告
             CylDrain.ubDone = FALSE;
 
-    }
-    else
-    {
-        //只用于调试
-        // Log_printf(TMPry.ubLogFun, "EmStop.ubErr:%d--AirPress.ubErr:%d--TPSensor.fPress2:%3.3f---TPSensor.fPress2SensorZero:%3.3f\r\n", EmStop.ubErr, AirPress.ubErr, TPSensor.fPress2, TPSensor.fPress2SensorZero);
     }
 
     /*******************************O-是否满足吹罐条件*******************************/
@@ -436,6 +427,4 @@ static ubool_t EnHeating(void)
     }
 }
 
-/********************************************************
-  End Of File
-********************************************************/
+

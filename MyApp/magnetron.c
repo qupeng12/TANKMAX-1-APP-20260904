@@ -2,7 +2,6 @@
 
 /* Private variables----------------------------------------------------------*/
 static void Init(void);                     //初始化
-static void ChangeVol(uint16_t);            //修改电压
 static void UpdatePower(uint16_t);          //更新当前功率
 static void HeatOn(void);                   //加热
 static void HeatPause(void);                //暂停加热
@@ -19,7 +18,6 @@ Magnetron_t  Magnetron =
     6,                      //uint8_t ucMRun;                     //0-停止 1-加热 2-暂停 （默认值为0-1-2以外的数值）
     FALSE,                  //ubool_t ubHRun;                     //Holding Run在加热指令运行下是否已经进入保温阶段
     FALSE,                  //ubool_t ubEnFlag;                   //可持续加热标志,用于多段加热的时候给 加热时间限制 清零的标志
-    0,                      //uint8_t ucTimeOfSpeedUp;            //启动加速阶段运行次数
     0,                      //uint16_t usTarTemp;                 //目标温度
     0.0f,                   //float fCurTemp;                     //当前温度
     0.0f,                   //float fCurPress;                    //当前罐内压力
@@ -47,7 +45,6 @@ Magnetron_t  Magnetron =
     FALSE,                  //ubool_t ubHeatOnTreat;              //开始加热指令需要处理
     FALSE,                  //ubool_t ubHeatOffTreat;             //停止加热指令需要处理
     FALSE,                  //ubool_t ubHeatPauseTreat;           //暂停加热指令需要处理
-    FALSE,                  //ubool_t ubTempMaxLimitErrTreat;     //最高温度超限故障  需要处理
     TRUE,                   //ubool_t ubHeatTempChkFun;           //升温检测功能
     1,                      //uint8_t ucHeatUpRate;               //升温速率值，实际值*100取整
     TRUE,                   //ubool_t ubPressChkFun;              //压力检测功能
@@ -56,7 +53,6 @@ Magnetron_t  Magnetron =
     TRUE,                   //ubool_t ubCoolTempChkFun;           //冷却检测功能
     10,                     //uint8_t ucCoolDownRate;             //冷却速率值，0.1C/min实际值*100取整后为10
     Init,                   //void (*Init)(void);                 //初始化
-    ChangeVol,              //void (*ChangeVol)(uint16_t);        //修改电压
     UpdatePower,            //void (*UpdatePower)(uint16_t);      //更新当前功率
     HeatOn,                 //void (*HeatOn)(void);               //开始加热
     HeatPause,              //void (*HeatPause)(void);            //暂停加热
@@ -99,22 +95,6 @@ static void Init(void)
     //启动通用定时器3(TIM3_CH4)
     HAL_TIM_PWM_Start(&htim3, TIM_CHANNEL_4);
 
-}
-
-/*
-    * @name   ChangeVol
-    * @brief  修改磁控管的输入模拟电压
-    * @param  usVol输入电压（放大1000倍，输入范围>=0 和<3600 即最大3.6v）
-    * @retval None
-    * @note 仅用于调试
-*/
-static void ChangeVol(uint16_t usVol)
-{
-    if((usVol + magVC) <= magVMAX)
-        //        TIM3->CCR4=(uint16_t)(1000*(usVol)/5000);  //直接操作寄存器
-        __HAL_TIM_SET_COMPARE(&htim3, TIM_CHANNEL_4, (uint16_t)(1000 * (usVol + magVC) / 5000));//设置TIM3通道4的比较值,加上电压补偿参数
-    else
-        __HAL_TIM_SET_COMPARE(&htim3, TIM_CHANNEL_4, (uint16_t)(1000 * (magVMAX) / 5000));//设置TIM3通道4的比较值,以 实际  最大电压输出
 }
 
 /*
@@ -376,12 +356,12 @@ static void HeatOn(void)
         //每加热次数达到30次后，调整一次目标值（包括第一次）Pid.Sv
         if((Magnetron.usHTime % 30) == 0)
         {
-            if((Magnetron.usHSec - Magnetron.usHTime) <= 300)                            //如果加热时长距离终点小于5分钟（300秒）
+            if((Magnetron.usHSec - Magnetron.usHTime) <= 300)           //如果加热时长距离终点小于5分钟（300秒）
             {
                 //PID的目标温度就应该等于设定的目标问题
                 Pid.Sv = Magnetron.usTarTemp;
             }
-            else                                                                //否则PID的目标温度就应该按计算所得进行赋值
+            else                                                        //否则PID的目标温度就应该按计算所得进行赋值
             {
                 //如果实际温度小于90时，每30次在当前温度基础上增加15度
                 if(Pid.Pv < 90)
@@ -442,10 +422,10 @@ static void HeatOn(void)
         Pid.Rout = magTLL;
     else if(Pid.Rout > magTHL)
         Pid.Rout = magTHL;
-    //输出计算后的模拟电压(直接修改模拟电压，未使用ChangeVol)
+    //输出计算后的模拟电压
     __HAL_TIM_SET_COMPARE(&htim3, TIM_CHANNEL_4, Pid.Rout);
     //通过电压转换成功率
-    UpdatePower(Pid.Rout * 5);
+    Magnetron.UpdatePower(Pid.Rout * 5);
 
     /*************************升温阶段-开始-（保温阶段排除）****************************************************/
     if(!Magnetron.ubHRun)
@@ -511,7 +491,6 @@ static void HeatOn(void)
 */
 static void HeatPause(void)
 {
-    Magnetron.ucTimeOfSpeedUp = 0;              //归零
     Pid.Sv = Magnetron.usTarTemp;               //赋值
     Pid.Pv = Magnetron.fCurTemp;                //赋值
     Pid.Pout = 0;
@@ -522,7 +501,7 @@ static void HeatPause(void)
     //PWM最小值运行
     __HAL_TIM_SET_COMPARE(&htim3, TIM_CHANNEL_4, Pid.Rout);
     //通过电压转换成功率
-    UpdatePower(Pid.Rout * 5);
+    Magnetron.UpdatePower(Pid.Rout * 5);
 }
 /*
     * @name   HeatingOff
@@ -532,7 +511,6 @@ static void HeatPause(void)
 */
 static void HeatOff(void)
 {
-    Magnetron.ucTimeOfSpeedUp = 0;                        //归零
     Magnetron.usTarTemp = Magnetron.fCurTemp;            //目标值等于当前值
     //当前压力与温度 实时被更新，故注释掉以下两行
     //    Magnetron.fCurPress=0.0;
@@ -547,7 +525,7 @@ static void HeatOff(void)
     //PWM清零
     __HAL_TIM_SET_COMPARE(&htim3, TIM_CHANNEL_4, 0);
     //通过电压转换成功率
-    UpdatePower(Pid.Rout * 5);
+    Magnetron.UpdatePower(Pid.Rout * 5);
     //判定冷却速率
     if(Magnetron.usCTime == 0)                                     //第一次进入时，给上一次测量值赋值
     {
@@ -564,6 +542,4 @@ static void HeatOff(void)
     if(Magnetron.usCTime >= 21600)  //如果大于21600（等价于6个小时），清0
         Magnetron.usCTime = 0;
 }
-/********************************************************
-  End Of File
-********************************************************/
+

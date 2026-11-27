@@ -6,7 +6,7 @@
   ******************************************************************************
   * @attention
   *
-  * Copyright (c) 2023 STMicroelectronics.
+  * Copyright (c) 2026 STMicroelectronics.
   * All rights reserved.
   *
   * This software is licensed under terms that can be found in the LICENSE file
@@ -61,8 +61,8 @@ void key_callback(uint8_t key_idx, key_evt_t evt)
         // xEventGroupSetBitsFromISR(MyEvent03Handle, BIT_BUT_DCLK_EVENT, &xHigherPriorityTaskWoken);
         // portYIELD_FROM_ISR(xHigherPriorityTaskWoken);
         break;
-    case KEY_EVT_LONG_PRESS_3S:
-        // key_idx号按键长按3s
+    case KEY_EVT_LONG_PRESS_6S:
+        // key_idx号按键长按6s
         xEventGroupSetBitsFromISR(MyEvent03Handle, BIT_BUT_LCLK_EVENT, &xHigherPriorityTaskWoken);
         portYIELD_FROM_ISR(xHigherPriorityTaskWoken);
         break;
@@ -249,8 +249,7 @@ void HAL_TIM_PeriodElapsedCallback(TIM_HandleTypeDef* htim)
     if(htim->Instance == htim6.Instance)    //5ms中断
     {
         Timer6.usTHS_Measure_Timeout++;
-        Timer6.usMCU_Run_Timer++;
-        Timer6.usCyl_Lock_Timer++;      //
+        Timer6.usCyl_Lock_Timer++;
         Timer6.usCyl_Clamp_Timer++;
         Timer6.usCyl_Lift_Timer++;
         Timer6.usCyl_Rotate_Timer++;
